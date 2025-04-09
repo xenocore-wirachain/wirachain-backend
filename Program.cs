@@ -1,0 +1,82 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+using wirachain_backend.Shared.Persistence.Context;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1",
+        new OpenApiInfo
+        {
+            Title = "Wirachain API", Version = "v0.1", Description = "Wirachain API"
+        });
+    options.EnableAnnotations();
+});
+
+
+var connectionString = builder.Configuration.GetConnectionString("WiraChainDbConnection");
+
+// Add DB Context
+builder.Services.AddDbContext<AppDbContext>(optionsBuilder =>
+{
+    if (!string.IsNullOrEmpty(connectionString))
+    {
+        optionsBuilder
+            .UseMySQL(connectionString)
+            .LogTo(Console.WriteLine, LogLevel.Information)
+            .EnableDetailedErrors()
+            .EnableSensitiveDataLogging();
+    }
+});
+
+
+builder.Services.AddRouting(options => options.LowercaseUrls = true);
+
+// Add Controllers
+builder.Services.AddControllers();
+
+// CORS
+builder.Services.AddCors();
+
+// Services and Dependency Injection
+
+var app = builder.Build();
+
+// Validating database creation
+using (var scope = app.Services.CreateScope())
+using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
+{
+    if (app.Environment.IsDevelopment())
+    {
+        context.Database.EnsureDeleted();
+        context.Database.EnsureCreated();
+    }
+    else if (app.Environment.IsProduction())
+    {
+        context.Database.Migrate();
+    }
+}
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
+        options.RoutePrefix = "swagger";
+    });
+}
+
+app.UseCors(policyBuilder => policyBuilder
+    .AllowAnyOrigin()
+    .AllowAnyHeader()
+    .AllowAnyMethod());
+
+app.MapControllers();
+app.UseHttpsRedirection();
+app.Run();

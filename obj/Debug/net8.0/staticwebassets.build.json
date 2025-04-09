@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "CCEmAAwzgugZ3cVQlb6FdJCsJeP8ltGsT1pWshgH2+w=",
+  "Source": "wirachain-backend",
+  "BasePath": "_content/wirachain-backend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
