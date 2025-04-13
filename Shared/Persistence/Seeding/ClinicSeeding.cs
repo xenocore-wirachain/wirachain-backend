@@ -1,0 +1,25 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using wirachain_backend.Clinics.Domain.Models;
+
+namespace wirachain_backend.Shared.Persistence.Seeding;
+
+public class ClinicSeeding : IEntityTypeConfiguration<Clinic>
+{
+    public void Configure(EntityTypeBuilder<Clinic> builder)
+    {
+        builder.HasData(
+            new Clinic {
+            Id = 1,
+            Address = "123 Main Street",
+            Name = "Wirachain",
+            Ruc = "20293929192"
+        }, new Clinic
+        {
+            Id = 2,
+            Address = "234 Main Street",
+            Name = "Wirachain",
+            Ruc = "20293929192"
+        });
+    }
+}

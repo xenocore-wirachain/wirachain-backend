@@ -22,14 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Clinics\Controllers\" />
-      <Folder Include="Clinics\Domain\Repositories\" />
-      <Folder Include="Clinics\Domain\Services\Communication\" />
-      <Folder Include="Clinics\Repositories\" />
-      <Folder Include="Clinics\Resources\" />
-      <Folder Include="Clinics\Services\" />
-      <Folder Include="Mapping\" />
-      <Folder Include="Shared\Extensions\" />
+      <Folder Include="Auth\" />
     </ItemGroup>
     
 </Project>

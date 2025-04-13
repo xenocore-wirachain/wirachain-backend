@@ -1,6 +1,19 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Clinics.Domain.Repositories;
+using wirachain_backend.Clinics.Domain.Services;
+using wirachain_backend.Clinics.Repositories;
+using wirachain_backend.Clinics.Services;
+using wirachain_backend.Mapping;
+using wirachain_backend.People.Domain.Models;
+using wirachain_backend.People.Domain.Repositories;
+using wirachain_backend.People.Domain.Services;
+using wirachain_backend.People.Repositories;
+using wirachain_backend.People.Services;
+using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Persistence.Context;
+using wirachain_backend.Shared.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,8 +41,8 @@ builder.Services.AddDbContext<AppDbContext>(optionsBuilder =>
         optionsBuilder
             .UseMySQL(connectionString)
             .LogTo(Console.WriteLine, LogLevel.Information)
-            .EnableDetailedErrors()
-            .EnableSensitiveDataLogging();
+            .EnableSensitiveDataLogging(false)
+            .EnableDetailedErrors();
     }
 });
 
@@ -43,6 +56,22 @@ builder.Services.AddControllers();
 builder.Services.AddCors();
 
 // Services and Dependency Injection
+// -- Clinic --
+builder.Services.AddScoped<IClinicRepository, ClinicRepository>();
+builder.Services.AddScoped<IBaseRepository<Clinic, long>, ClinicRepository>();
+builder.Services.AddScoped<IClinicService, ClinicService>();
+
+builder.Services.AddScoped<IPersonRepository, PersonRepository>();
+builder.Services.AddScoped<IBaseRepository<Person, long>, PersonRepository>();
+builder.Services.AddScoped<IPersonService, PersonService>();
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+
+
+// Mapper
+builder.Services.AddAutoMapper(
+    typeof(ModelToResourceProfile));
 
 var app = builder.Build();
 
@@ -52,6 +81,7 @@ using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
 {
     if (app.Environment.IsDevelopment())
     {
+        Console.WriteLine("Development");
         context.Database.EnsureDeleted();
         context.Database.EnsureCreated();
     }
