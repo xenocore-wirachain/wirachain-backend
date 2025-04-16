@@ -8,6 +8,11 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
 {
     private IDbContextTransaction? _transaction;
 
+    // public UnitOfWork(AppDbContext context) : this(context)
+    // {
+    //     _co
+    // }
+
     public async Task BeginTransactionAsync()
     {
         _transaction = await context.Database.BeginTransactionAsync();
@@ -20,14 +25,14 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
             await context.SaveChangesAsync();
             await _transaction!.CommitAsync();
         }
-        catch (Exception e)
+        catch
         {
             await _transaction!.RollbackAsync();
             throw;
         }
         finally
         {
-            _transaction!.Dispose();
+            await _transaction!.DisposeAsync();
         }
     }
 

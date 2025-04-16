@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "dN+xhWRNGX4=",
+  "dgSpecHash": "92TaTz6Or8A=",
   "success": true,
-  "projectFilePath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\wirachain-backend.csproj",
+  "projectFilePath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\leona\\.nuget\\packages\\automapper\\14.0.0\\automapper.14.0.0.nupkg.sha512",
     "C:\\Users\\leona\\.nuget\\packages\\bouncycastle.cryptography\\2.3.1\\bouncycastle.cryptography.2.3.1.nupkg.sha512",

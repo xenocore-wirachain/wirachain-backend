@@ -25,7 +25,9 @@ builder.Services.AddSwaggerGen(options =>
     options.SwaggerDoc("v1",
         new OpenApiInfo
         {
-            Title = "Wirachain API", Version = "v0.1", Description = "Wirachain API"
+            Title = "Wirachain API",
+            Version = "v0.1",
+            Description = "Wirachain API"
         });
     options.EnableAnnotations();
 });
@@ -79,28 +81,19 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
 {
-    if (app.Environment.IsDevelopment())
-    {
-        Console.WriteLine("Development");
-        context.Database.EnsureDeleted();
-        context.Database.EnsureCreated();
-    }
-    else if (app.Environment.IsProduction())
-    {
-        context.Database.Migrate();
-    }
+    Console.WriteLine("Development");
+    context.Database.EnsureDeleted();
+    context.Database.EnsureCreated();
 }
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+
+// Using Swagger
+app.UseSwagger();
+app.UseSwaggerUI(options =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
-        options.RoutePrefix = "swagger";
-    });
-}
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
+    options.RoutePrefix = "swagger";
+});
 
 app.UseCors(policyBuilder => policyBuilder
     .AllowAnyOrigin()

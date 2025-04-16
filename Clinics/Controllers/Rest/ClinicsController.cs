@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
+using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Show;
+using wirachain_backend.Clinics.Resources.Update;
 
 namespace wirachain_backend.Clinics.Controllers.Rest;
 
@@ -27,6 +29,35 @@ public class ClinicsController : ControllerBase
     public async Task<IActionResult> GetClinicById([FromRoute] long id)
     {
         var result = await _clinicService.FindAsync(id);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(_mapper.Map<Clinic, ClinicResource>(result.Data!));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> CreateClinicById([FromBody] CreateClinicResource createClinic)
+    {
+        var mappedClinic = _mapper.Map<Clinic>(createClinic);
+        var result = await _clinicService.AddAsync(mappedClinic);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(_mapper.Map<Clinic, ClinicResource>(result.Data!));
+    }
+    
+    [HttpPut("{id:long}")]
+    public async Task<IActionResult> UpdateClinicById([FromRoute] long id,[FromBody] UpdateClinicResource updatedClinic)
+    {
+        var mappedClinic = _mapper.Map<Clinic>(updatedClinic);
+        var result = await _clinicService.UpdateAsync(id, mappedClinic);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(_mapper.Map<Clinic, ClinicResource>(result.Data!));
+    }
+    
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> RemoveClinicById([FromRoute] long id)
+    {
+        var result = await _clinicService.RemoveAsync(id);
         if (!result.Success)
             return BadRequest(result.Message);
         return Ok(_mapper.Map<Clinic, ClinicResource>(result.Data!));

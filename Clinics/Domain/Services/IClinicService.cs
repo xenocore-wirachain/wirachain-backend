@@ -10,6 +10,6 @@ public interface IClinicService
 {
     Task<ClinicResponse> FindAsync(long id);
     Task<ClinicResponse> RemoveAsync(long id);
-    Task<ClinicResponse> AddAsync(long id);
-    Task<ClinicResponse> UpdateAsync(long id);
+    Task<ClinicResponse> AddAsync(Clinic clinic);
+    Task<ClinicResponse> UpdateAsync(long id, Clinic clinic);
 }

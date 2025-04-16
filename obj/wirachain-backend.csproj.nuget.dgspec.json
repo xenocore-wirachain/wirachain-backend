@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\wirachain-backend.csproj": {}
+    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj": {}
   },
   "projects": {
-    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\wirachain-backend.csproj": {
+    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\wirachain-backend.csproj",
+        "projectUniqueName": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj",
         "projectName": "wirachain-backend",
-        "projectPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\wirachain-backend.csproj",
+        "projectPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj",
         "packagesPath": "C:\\Users\\leona\\.nuget\\packages\\",
-        "outputPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend\\obj\\",
+        "outputPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\leona\\AppData\\Roaming\\NuGet\\NuGet.Config"
