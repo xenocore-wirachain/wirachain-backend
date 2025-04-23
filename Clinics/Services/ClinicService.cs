@@ -1,3 +1,4 @@
+using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
@@ -56,6 +57,9 @@ public class ClinicService : IClinicService
         try
         {
             await _unitOfWork.BeginTransactionAsync();
+            
+            // Creating User
+            
             await _clinicRepository.AddAsync(newClinic);
             await _unitOfWork.CommitTransactionAsync();
             return new ClinicResponse(newClinic);

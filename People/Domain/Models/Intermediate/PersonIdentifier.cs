@@ -7,6 +7,6 @@ public class PersonIdentifier
     public Guid Id { get; set; }
     public IdentificationType IdentificationType { get; set; }
     
-    public long PersonId { get; set; }
+    public Guid PersonId { get; set; }
     public Person Person { get; set; }
 }

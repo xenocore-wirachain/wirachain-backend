@@ -9,11 +9,23 @@ public static partial class AppDbContextConfiguration
     {
         modelBuilder.Entity<Clinic>().ToTable("Clinics");
         modelBuilder.Entity<Clinic>().HasKey(c => c.Id);
-        // modelBuilder.Entity<Clinic>().Property(c => c.Id).IsRequired();
-        // modelBuilder.Entity<Clinic>().Property(c => c.Address);
-        modelBuilder.Entity<Clinic>().Property(c => c.Ruc);
-        modelBuilder.Entity<Clinic>().Property(c => c.Name);
+        modelBuilder.Entity<Clinic>().Property(c => c.Id).ValueGeneratedOnAdd();
+        modelBuilder.Entity<Clinic>().Property(c => c.Name).IsRequired().HasMaxLength(50);
+        
+        modelBuilder.Entity<ClinicAdministrator>().ToTable("ClinicAdministrators");
+        
         
         return modelBuilder;
     }
+
+    public static ModelBuilder SetClinicsRelations(this ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ClinicAdministrator>()
+            .HasMany(ca => ca.Clinics)
+            .WithOne(c => c.Administrator)
+            .HasForeignKey(c => c.AdministratorId);
+        return modelBuilder;
+    }
+
+
 }

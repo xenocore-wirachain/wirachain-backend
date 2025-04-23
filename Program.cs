@@ -1,5 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Auth.Domain.Repositories;
+using wirachain_backend.Auth.Domain.Services;
+using wirachain_backend.Auth.Repositories;
+using wirachain_backend.Auth.Services;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
@@ -62,10 +67,14 @@ builder.Services.AddCors();
 builder.Services.AddScoped<IClinicRepository, ClinicRepository>();
 builder.Services.AddScoped<IBaseRepository<Clinic, long>, ClinicRepository>();
 builder.Services.AddScoped<IClinicService, ClinicService>();
-
+// -- Person
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 builder.Services.AddScoped<IBaseRepository<Person, long>, PersonRepository>();
 builder.Services.AddScoped<IPersonService, PersonService>();
+// -- User
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IBaseRepository<User, Guid>, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 

@@ -8,30 +8,30 @@ namespace wirachain_backend.Shared.Persistence.Repositories;
 public class BaseRepository<TEntity, TKey>(AppDbContext context) : IBaseRepository<TEntity, TKey>
     where TEntity : class
 {
-    private readonly DbSet<TEntity> _dbSet = context.Set<TEntity>();
+    protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
 
-    public async Task<TEntity?> FindAsync(TKey id)
+    public virtual async Task<TEntity?> FindAsync(TKey id)
     {
-        return await _dbSet.FindAsync(id);
+        return await DbSet.FindAsync(id);
     }
 
-    public async Task AddAsync(TEntity entity)
+    public virtual async Task AddAsync(TEntity entity)
     {
-        await _dbSet.AddAsync(entity);
+        await DbSet.AddAsync(entity);
     }
 
-    public void Update(TEntity entity)
+    public virtual void Update(TEntity entity)
     {
-        _dbSet.Update(entity);
+        DbSet.Update(entity);
     }
 
-    public void Remove(TEntity entity)
+    public virtual void Remove(TEntity entity)
     {
-        _dbSet.Remove(entity);
+        DbSet.Remove(entity);
     }
 
-    public async Task<bool> Exists(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<bool> Exists(Expression<Func<TEntity, bool>> predicate)
     {
-        return await _dbSet.AnyAsync(predicate);
+        return await DbSet.AnyAsync(predicate);
     }
 }

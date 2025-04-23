@@ -1,8 +1,5 @@
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services.Communication;
-using wirachain_backend.People.Domain.Services.Communication;
-using wirachain_backend.Shared.Domain.Repositories;
-using wirachain_backend.Shared.Persistence.Repositories;
 
 namespace wirachain_backend.Clinics.Domain.Services;
 

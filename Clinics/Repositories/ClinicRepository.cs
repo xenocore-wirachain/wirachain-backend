@@ -7,5 +7,4 @@ namespace wirachain_backend.Clinics.Repositories;
 
 public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, long>(context), IClinicRepository
 {
-    
 }

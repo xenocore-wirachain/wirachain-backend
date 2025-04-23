@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
@@ -11,6 +13,8 @@ public class AppDbContext : DbContext
 {
     public DbSet<Clinic> Clinics { get; set; }
     public DbSet<Person> People { get; set; }
+    public DbSet<Doctor> Doctors { get; set; }
+    public DbSet<Patient> Patients { get; set; }
     
     public AppDbContext(DbContextOptions options) : base(options)
     {
@@ -22,16 +26,24 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         
         
-        // Clinics
+        // ModelBuilder
         modelBuilder
+            .SetUserTableAttributes()
+            .SetUserRelations()
+            .SetPatientsTableAttributes()
+            .SetPatientsRelations()
+            .SetDoctorsTableAttributes()
             .SetClinicTableAttributes()
+            .SetClinicsRelations()
             .SetPeopleTableAttributes()
             .SetPeopleRelations();
         
         // Seeding
         modelBuilder
-            .ApplyConfiguration(new ClinicSeeding())
-            .ApplyConfiguration(new PeopleSeeding());
+            .ApplyConfiguration(new UserSeeding())
+            .ApplyConfiguration(new PeopleSeeding())
+            .ApplyConfiguration(new ClinicAdministratorsSeeding())
+            .ApplyConfiguration(new ClinicSeeding());
         
         // Convert to snake case.
         modelBuilder.ConvertAllToSnakeCase();

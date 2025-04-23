@@ -7,12 +7,7 @@ namespace wirachain_backend.Shared.Persistence.Repositories;
 public class UnitOfWork(AppDbContext context) : IUnitOfWork
 {
     private IDbContextTransaction? _transaction;
-
-    // public UnitOfWork(AppDbContext context) : this(context)
-    // {
-    //     _co
-    // }
-
+    
     public async Task BeginTransactionAsync()
     {
         _transaction = await context.Database.BeginTransactionAsync();

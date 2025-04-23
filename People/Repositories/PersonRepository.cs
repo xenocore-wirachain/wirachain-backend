@@ -1,5 +1,3 @@
-using wirachain_backend.Clinics.Domain.Models;
-using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.People.Domain.Repositories;
 using wirachain_backend.Shared.Persistence.Context;

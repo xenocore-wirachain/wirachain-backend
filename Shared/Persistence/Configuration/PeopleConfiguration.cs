@@ -17,7 +17,7 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<Person>().Property(c => c.LastName);
         modelBuilder.Entity<Person>().Property(c => c.Gender)
             .HasConversion<EnumConverter<Gender>>();
-        modelBuilder.Entity<Person>().Property(c => c.Birthday);
+        modelBuilder.Entity<Person>().Property(c => c.DateOfBirth);
 
         return modelBuilder;
     }

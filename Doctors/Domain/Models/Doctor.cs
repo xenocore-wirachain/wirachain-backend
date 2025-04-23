@@ -1,0 +1,11 @@
+using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.People.Domain.Models;
+
+namespace wirachain_backend.Doctors.Domain.Models;
+
+public class Doctor : Person
+{
+    // Foreign Key
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+}
