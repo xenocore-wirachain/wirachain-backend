@@ -1,0 +1,114 @@
+using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Doctors.Domain.Repositories;
+using wirachain_backend.Doctors.Domain.Services;
+using wirachain_backend.Doctors.Domain.Services.Communication;
+using wirachain_backend.Doctors.Resources.Request;
+using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
+
+namespace wirachain_backend.Doctors.Services;
+
+public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepository) : IDoctorService
+{
+    
+    public async Task<DoctorResponse> FindAsync(Guid id)
+    {
+        var existingDoctor = await doctorRepository.FindAsync(id);
+        if (existingDoctor == null)
+            return new DoctorResponse("Doctor not found");
+        return new DoctorResponse(existingDoctor);
+    }
+
+    public async Task<DoctorResponse> AddAsync(CreateDoctorRequest doctor)
+    {
+        try
+        {
+            var existingDoctor = await doctorRepository.FindByEmailAsync(doctor.Email);
+            if (existingDoctor != null)
+                throw new ApplicationException("Doctor with this email already exists");
+
+            await unitOfWork.BeginTransactionAsync();
+
+            // Generating New Doctor
+            var newDoctor = new Doctor
+            {
+                FirstName = doctor.FirstName,
+                LastName = doctor.LastName,
+                Gender = doctor.Gender,
+                User = new User
+                {
+                    Email = doctor.Email,
+                    HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
+                    Phone = doctor.Phone,
+                    Name = doctor.FirstName + " " + doctor.LastName,
+                    Type = doctor.Type,
+                }
+            };
+            
+            await doctorRepository.AddAsync(newDoctor);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new DoctorResponse(newDoctor);
+        }
+        catch (Exception e)
+        {
+            return new DoctorResponse(e.Message);
+        }
+    }
+
+
+    public async Task<DoctorResponse> UpdateAsync(Guid doctorId, Doctor doctor)
+    {
+        try
+        {
+            var existingDoctor = await doctorRepository.FindAsync(doctorId);
+            if (existingDoctor == null)
+                throw new ApplicationException("Doctor not found");
+
+            existingDoctor.User.Email = doctor.User.Email;
+            existingDoctor.User.Name = doctor.FirstName + " " + doctor.LastName;
+            existingDoctor.FirstName = doctor.FirstName;
+            existingDoctor.LastName = doctor.LastName;
+            existingDoctor.UpdatedAt = DateTime.Now;
+            existingDoctor.Gender = doctor.Gender;
+
+            await unitOfWork.BeginTransactionAsync();
+
+            doctorRepository.Update(existingDoctor);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new DoctorResponse(existingDoctor);
+        }
+        catch (Exception e)
+        {
+            return new DoctorResponse(e.Message);
+        }
+    }
+
+    public async Task<DoctorResponse> RemoveAsync(Guid doctorId)
+    {
+        try
+        {
+            var existingDoctor = await doctorRepository.FindAsync(doctorId);
+            if (existingDoctor == null)
+                throw new ApplicationException("Doctor not found");
+
+            await unitOfWork.BeginTransactionAsync();
+
+            doctorRepository.Remove(existingDoctor);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new DoctorResponse(existingDoctor);
+        }
+        catch (Exception e)
+        {
+            return new DoctorResponse(e.Message);
+        }
+    }
+
+    public async Task<PageResult<Doctor>> FindByPageAsync(int pageIndex, int pageSize)
+    {
+        return await doctorRepository.ListByPageAsync(pageIndex, pageSize);
+    }
+}

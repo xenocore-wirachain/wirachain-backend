@@ -1,0 +1,65 @@
+using System.Net.Mime;
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Clinics.Domain.Services;
+using wirachain_backend.Clinics.Resources.Create;
+using wirachain_backend.Clinics.Resources.Request;
+using wirachain_backend.Clinics.Resources.Show;
+using wirachain_backend.Clinics.Resources.Update;
+using wirachain_backend.Shared.Domain.Services.Communication;
+
+namespace wirachain_backend.Clinics.Controllers.Rest;
+
+[ApiController]
+[Route("api/v0/[controller]")]
+[Produces(MediaTypeNames.Application.Json)]
+[SwaggerTag("CRUD Clinic Admins")]
+public class ClinicAdministratorsController(IClinicAdministratorService clinicAdministratorService, IMapper mapper) : ControllerBase
+{
+
+    [HttpGet("page")]
+    public async Task<PageResult<ClinicAdministratorResource>> ListByPageAsync(int pageIndex, int pageSize)
+    {
+        return mapper.Map<PageResult<ClinicAdministratorResource>>(await clinicAdministratorService.ListByPageAsync(pageIndex, pageSize));
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetClinicAdministratorById([FromRoute] Guid id)
+    {
+        var result = await clinicAdministratorService.FindAsync(id);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> CreateClinicAdministratorById([FromBody] CreateClinicAdministratorResource createClinicAdmin)
+    {
+        var mappedClinicAdmin = mapper.Map<CreateClinicAdministratorRequest>(createClinicAdmin);
+        var result = await clinicAdministratorService.AddAsync(mappedClinicAdmin);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+    
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> UpdateClinicAdministratorById([FromRoute] Guid id,[FromBody] UpdateClinicAdministratorResource updatedClinicAdmin)
+    {
+        var mappedClinic = mapper.Map<ClinicAdministrator>(updatedClinicAdmin);
+        var result = await clinicAdministratorService.UpdateAsync(id, mappedClinic);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+    
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> RemoveClinicAdministratorById([FromRoute] Guid id)
+    {
+        var result = await clinicAdministratorService.RemoveAsync(id);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+}

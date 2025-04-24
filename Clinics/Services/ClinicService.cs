@@ -4,6 +4,7 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
 using wirachain_backend.Shared.Extensions.Exceptions;
 
 namespace wirachain_backend.Clinics.Services;
@@ -93,5 +94,10 @@ public class ClinicService : IClinicService
             await _unitOfWork.RollbackTrasactionAsync();
             return new ClinicResponse($"Not handled error: {e.Message}");
         }
+    }
+
+    public async Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize)
+    {
+        return await _clinicRepository.ListByPageAsync(pageIndex, pageSize);
     }
 }

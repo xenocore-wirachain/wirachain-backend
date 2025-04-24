@@ -10,6 +10,11 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Repositories;
 using wirachain_backend.Clinics.Services;
+using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Doctors.Domain.Repositories;
+using wirachain_backend.Doctors.Domain.Services;
+using wirachain_backend.Doctors.Repositories;
+using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.People.Domain.Repositories;
@@ -75,7 +80,15 @@ builder.Services.AddScoped<IPersonService, PersonService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBaseRepository<User, Guid>, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
-
+// -- Doctor
+builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+builder.Services.AddScoped<IBaseRepository<Doctor, Guid>, DoctorRepository>();
+builder.Services.AddScoped<IDoctorService, DoctorService>();
+// -- Clinic Administrator
+builder.Services.AddScoped<IClinicAdministratorRepository, ClinicAdministratorRepository>();
+builder.Services.AddScoped<IBaseRepository<ClinicAdministrator, Guid>, ClinicAdministratorRepository>();
+builder.Services.AddScoped<IClinicAdministratorService, ClinicAdministratorService>();
+// -- Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 

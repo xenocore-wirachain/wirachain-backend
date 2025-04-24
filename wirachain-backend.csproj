@@ -24,10 +24,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Doctors\Controllers\" />
-      <Folder Include="Doctors\Repositories\" />
-      <Folder Include="Doctors\Resources\" />
-      <Folder Include="Doctors\Services\" />
       <Folder Include="Patients\Controllers\" />
       <Folder Include="Patients\Domain\Repositories\" />
       <Folder Include="Patients\Domain\Services\" />

@@ -1,0 +1,41 @@
+using Microsoft.EntityFrameworkCore;
+using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Doctors.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
+using wirachain_backend.Shared.Persistence.Context;
+using wirachain_backend.Shared.Persistence.Repositories;
+
+namespace wirachain_backend.Doctors.Repositories;
+
+public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Guid>(context), IDoctorRepository
+{
+    public override async Task<Doctor?> FindAsync(Guid id)
+    {
+        return await DbSet.Where(c => c.Id == id).Include(doctor => doctor.User).FirstOrDefaultAsync();
+    }
+
+    public async Task<Doctor?> FindByEmailAsync(string email)
+    {
+        return await DbSet
+            .Where(doctor => doctor.User.Email == email)
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize)
+    {
+        var query = DbSet
+            .OrderBy(doctor => doctor.Id)
+            .AsQueryable();
+
+        var totalCount = await query.CountAsync();
+
+        var items = query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
+
+        var pageResult = new PageResult<Doctor>
+        {
+            Count = totalCount,
+            Results = items,
+        };
+        return pageResult;
+    }
+}

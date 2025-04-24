@@ -19,18 +19,26 @@ public class UserService(IUnitOfWork unitOfWork, IUserRepository userRepository)
     {
         try
         {
+            var existingUser = await userRepository.FindByEmailAsync(registerRequest.Email);
+            if (existingUser != null)
+                throw new ApplicationException("Email already exists. You want to register an other type of account?.");
+            
             await unitOfWork.BeginTransactionAsync();
             var user = new User
             {
                 Name = registerRequest.Name,
                 Phone = registerRequest.Phone,
                 Email = registerRequest.Email,
-                HashedPassword = BCrypt.Net.BCrypt.HashPassword(registerRequest.Password)
+                HashedPassword = BCrypt.Net.BCrypt.HashPassword(registerRequest.Password),
+                Type = (UserType)registerRequest.Type.ToEnum<UserType>()!
             };
 
             var dividedString = registerRequest.Name.Split(" ", 2, StringSplitOptions.RemoveEmptyEntries);
             var firstName = dividedString[0];
             var lastName = dividedString[1];
+            
+            Console.WriteLine($"{registerRequest.Type}");
+            
             switch (registerRequest.Type.ToEnum<UserType>())
             {
                 case UserType.Patient:
@@ -41,10 +49,10 @@ public class UserService(IUnitOfWork unitOfWork, IUserRepository userRepository)
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow,
                         DateOfBirth = registerRequest.DateOfBirth,
+                        Gender = (Gender)registerRequest.Gender.ToEnum<Gender>()!,
                     };
                     break;
                 case UserType.Doctor:
-                    Console.WriteLine("JAJAJAJ");
                     user.Doctor = new Doctor
                     {
                         FirstName = firstName,
@@ -52,6 +60,7 @@ public class UserService(IUnitOfWork unitOfWork, IUserRepository userRepository)
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow,
                         DateOfBirth = registerRequest.DateOfBirth,
+                        Gender = (Gender)registerRequest.Gender.ToEnum<Gender>()!
                     };
                     break;
                 case UserType.ClinicAdministrator:
@@ -62,7 +71,7 @@ public class UserService(IUnitOfWork unitOfWork, IUserRepository userRepository)
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow,
                         DateOfBirth = registerRequest.DateOfBirth,
-                        Gender = registerRequest.Gender
+                        Gender = (Gender)registerRequest.Gender.ToEnum<Gender>()!
                     };
                     break;
             }

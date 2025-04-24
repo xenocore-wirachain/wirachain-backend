@@ -1,5 +1,7 @@
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services.Communication;
+using wirachain_backend.Clinics.Resources.Show;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Clinics.Domain.Services;
 
@@ -9,4 +11,5 @@ public interface IClinicService
     Task<ClinicResponse> RemoveAsync(long id);
     Task<ClinicResponse> AddAsync(Clinic clinic);
     Task<ClinicResponse> UpdateAsync(long id, Clinic clinic);
+    Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize);
 }
