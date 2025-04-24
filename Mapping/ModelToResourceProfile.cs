@@ -21,6 +21,7 @@ public class ModelToResourceProfile : Profile
         CreateMap<Clinic, ClinicResource>();
         CreateMap<Clinic, CreateClinicResource>();
         CreateMap<Clinic, UpdateClinicResource>();
+        CreateMap<PageResult<Clinic>, PageResult<ClinicResource>>();
         
         // Person
         CreateMap<Person, PersonResource>();
