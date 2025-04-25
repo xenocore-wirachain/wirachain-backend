@@ -58,9 +58,6 @@ public class ClinicService : IClinicService
         try
         {
             await _unitOfWork.BeginTransactionAsync();
-            
-            // Creating User
-            
             await _clinicRepository.AddAsync(newClinic);
             await _unitOfWork.CommitTransactionAsync();
             return new ClinicResponse(newClinic);
