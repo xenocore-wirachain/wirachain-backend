@@ -6,5 +6,5 @@ namespace wirachain_backend.Clinics.Domain.Repositories;
 
 public interface IClinicRepository : IBaseRepository<Clinic, long>
 {
-    Task<PageResult<Clinic>> ListByPageAsync(int page = 1, int pageSize = 10, string search = "");
+    Task<PageResult<Clinic>> ListByPageAsync(int page = 1, int pageSize = 10, string? search = "");
 }

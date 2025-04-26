@@ -11,5 +11,5 @@ public interface IClinicService
     Task<ClinicResponse> RemoveAsync(long id);
     Task<ClinicResponse> AddAsync(Clinic clinic);
     Task<ClinicResponse> UpdateAsync(long id, Clinic clinic);
-    Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string search = "");
+    Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string? search = "");
 }

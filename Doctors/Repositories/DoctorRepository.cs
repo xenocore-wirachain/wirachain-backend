@@ -21,11 +21,11 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm)
+    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm = "")
     {
         var query = DbSet
-            .Where(doctor => doctor.FirstName.Contains(searchTerm) || doctor.LastName.Contains(searchTerm) ||
-                             doctor.User.Email.Contains(searchTerm))
+            .Where(doctor => doctor.FirstName.Contains(searchTerm!) || doctor.LastName.Contains(searchTerm!) ||
+                             doctor.User.Email.Contains(searchTerm!))
             .OrderBy(doctor => doctor.Id)
             .AsQueryable();
 

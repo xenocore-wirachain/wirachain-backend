@@ -21,9 +21,9 @@ namespace wirachain_backend.Doctors.Controllers.Rest;
 public class DoctorsController(IDoctorService doctorService, IMapper mapper) : ControllerBase
 {
     [HttpGet("page")]
-    public async Task<PageResult<Doctor>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize, [FromQuery] string searchTerm)
+    public async Task<PageResult<Doctor>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize, [FromQuery] string? searchTerm)
     {
-        return await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm);
+        return await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm!);
     }
 
 
