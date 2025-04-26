@@ -7,5 +7,5 @@ namespace wirachain_backend.Clinics.Domain.Repositories;
 public interface IClinicAdministratorRepository : IBaseRepository<ClinicAdministrator, Guid>
 {
     Task<ClinicAdministrator?> FindByEmailAsync(string email);
-    Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize);
+    Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
 }

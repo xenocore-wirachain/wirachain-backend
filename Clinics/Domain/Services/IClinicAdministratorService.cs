@@ -7,7 +7,7 @@ namespace wirachain_backend.Clinics.Domain.Services;
 
 public interface IClinicAdministratorService
 {
-    Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize);
+    Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<ClinicAdministratorResponse> FindAsync(Guid id);
     Task<ClinicAdministratorResponse> RemoveAsync(Guid id);
     Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorRequest admin);

@@ -77,7 +77,7 @@ public class ClinicService : IClinicService
             if (existingClinic is null)
                 throw new NotFoundException("Clinic not found", 404);
             await _unitOfWork.BeginTransactionAsync();
-            
+
             // Updating
             existingClinic.Address = updateClinic.Address;
             existingClinic.Name = updateClinic.Name;
@@ -93,8 +93,8 @@ public class ClinicService : IClinicService
         }
     }
 
-    public async Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize)
+    public async Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string search = "")
     {
-        return await _clinicRepository.ListByPageAsync(pageIndex, pageSize);
+        return await _clinicRepository.ListByPageAsync(pageIndex, pageSize, search);
     }
 }
