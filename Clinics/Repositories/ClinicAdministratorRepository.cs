@@ -20,14 +20,15 @@ public class ClinicAdministratorRepository(AppDbContext context)
         return await DbSet.Where(administrator => administrator.User.Email == email).FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm)
-    {
+    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
+        string searchTerm)
+    {   
         var query = DbSet
-                .Where(administrator => administrator.FirstName.Contains(searchTerm!) ||
-                                        administrator.LastName.Contains(searchTerm!) ||
-                                        administrator.User.Email.Contains(searchTerm!))
+            .Where(administrator => administrator.FirstName.Contains(searchTerm) ||
+                                    administrator.LastName.Contains(searchTerm))
             .OrderBy(a => a.Id)
             .AsQueryable();
+        
         var totalCount = await query.CountAsync();
         var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
 

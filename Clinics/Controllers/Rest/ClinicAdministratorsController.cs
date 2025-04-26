@@ -21,10 +21,10 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
 {
     [HttpGet("page")]
     public async Task<PageResult<ClinicAdministratorResource>> ListByPageAsync([FromQuery] int pageIndex,
-        [FromQuery] int pageSize, [FromQuery] string? searchTerm)
+        [FromQuery] int pageSize, [FromQuery] string? searchTerm = "")
     {
         return mapper.Map<PageResult<ClinicAdministratorResource>>(
-            await clinicAdministratorService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
+            await clinicAdministratorService.ListByPageAsync(pageIndex, pageSize, searchTerm));
     }
 
     [HttpGet("{id:guid}")]

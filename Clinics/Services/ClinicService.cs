@@ -93,8 +93,8 @@ public class ClinicService : IClinicService
         }
     }
 
-    public async Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string? search = "")
+    public async Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm)
     {
-        return await _clinicRepository.ListByPageAsync(pageIndex, pageSize, search);
+        return await _clinicRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
     }
 }

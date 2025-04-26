@@ -13,7 +13,7 @@ namespace wirachain_backend.Clinics.Services;
 public class ClinicAdministratorService(IUnitOfWork unitOfWork, IClinicAdministratorRepository clinicAdministratorRepository)
     : IClinicAdministratorService
 {
-    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm)
+    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm = "")
     {
        return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm); 
     }
