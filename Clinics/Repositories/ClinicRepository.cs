@@ -9,7 +9,7 @@ namespace wirachain_backend.Clinics.Repositories;
 
 public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, long>(context), IClinicRepository
 {
-    public async Task<PageResult<Clinic>> ListByPageAsync(int page = 1, int pageSize = 10, string searchTerm)
+    public async Task<PageResult<Clinic>> ListByPageAsync(int page, int pageSize, string searchTerm)
     {
         var query = DbSet.OrderBy(c => c.Id).Where(c => c.Ruc.Contains(searchTerm)).AsQueryable();
         var totalCount = await query.CountAsync();

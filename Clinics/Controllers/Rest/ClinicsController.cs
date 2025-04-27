@@ -28,10 +28,10 @@ public class ClinicsController : ControllerBase
 
     [HttpGet("page")]
     public async Task<PageResult<ClinicResource>> ListByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
-        [FromQuery] string search)
+        [FromQuery] string? searchTerm = "")
     {
         return _mapper.Map<PageResult<ClinicResource>>(
-            await _clinicService.ListByPageAsync(pageIndex, pageSize, search));
+            await _clinicService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 
     [HttpGet("{id:long}")]

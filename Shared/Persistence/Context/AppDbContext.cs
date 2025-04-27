@@ -42,6 +42,7 @@ public class AppDbContext : DbContext
         modelBuilder
             .ApplyConfiguration(new UserSeeding())
             .ApplyConfiguration(new PeopleSeeding())
+            .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding());
         

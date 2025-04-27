@@ -21,7 +21,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm = "")
+    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm)
     {
         var query = DbSet
             .Where(doctor => doctor.FirstName.Contains(searchTerm!) || doctor.LastName.Contains(searchTerm!) ||

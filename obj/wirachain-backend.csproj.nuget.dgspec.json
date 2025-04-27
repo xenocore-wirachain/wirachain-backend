@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/devmynuts/Documents/Wirachain/wirachain-backend/wirachain-backend.csproj": {}
+    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj": {}
   },
   "projects": {
-    "/home/devmynuts/Documents/Wirachain/wirachain-backend/wirachain-backend.csproj": {
+    "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/devmynuts/Documents/Wirachain/wirachain-backend/wirachain-backend.csproj",
+        "projectUniqueName": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj",
         "projectName": "wirachain-backend",
-        "projectPath": "/home/devmynuts/Documents/Wirachain/wirachain-backend/wirachain-backend.csproj",
-        "packagesPath": "/home/devmynuts/.nuget/packages/",
-        "outputPath": "/home/devmynuts/Documents/Wirachain/wirachain-backend/obj/",
+        "projectPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wirachain-backend.csproj",
+        "packagesPath": "C:\\Users\\leona\\.nuget\\packages\\",
+        "outputPath": "D:\\Xenocore\\WiraChain\\wirachain-backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/devmynuts/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\leona\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,6 +32,11 @@
           "warnAsError": [
             "NU1605"
           ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -96,7 +101,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/8.0.114/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.407/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
