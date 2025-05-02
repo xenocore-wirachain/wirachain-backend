@@ -9,9 +9,29 @@ namespace wirachain_backend.Clinics.Repositories;
 
 public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, long>(context), IClinicRepository
 {
+    public override async Task<Clinic?> FindAsync(long id)
+    {
+        return await DbSet.Where(clinic => clinic.Id == id)
+            .Include(c => c.Administrator)
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<PageResult<Clinic>> ListByPageAsync(int page, int pageSize, string searchTerm)
     {
         var query = DbSet.OrderBy(c => c.Id).Where(c => c.Ruc.Contains(searchTerm)).AsQueryable();
+        var totalCount = await query.CountAsync();
+        var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        var pageResult = new PageResult<Clinic>
+        {
+            Count = totalCount,
+            Results = items
+        };
+        return pageResult;
+    }
+
+    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int page, int pageSize, Guid adminId)
+    {
+        var query = DbSet.OrderBy(c => c.Id).Where(c => c.AdministratorId == adminId).AsQueryable();
         var totalCount = await query.CountAsync();
         var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
         var pageResult = new PageResult<Clinic>

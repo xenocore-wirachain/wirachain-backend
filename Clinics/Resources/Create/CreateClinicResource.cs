@@ -1,3 +1,5 @@
+using wirachain_backend.Clinics.Domain.Models;
+
 namespace wirachain_backend.Clinics.Resources.Create;
 
 public class CreateClinicResource

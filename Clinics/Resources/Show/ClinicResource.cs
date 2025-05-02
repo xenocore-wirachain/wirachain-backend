@@ -1,3 +1,5 @@
+using wirachain_backend.Clinics.Domain.Models;
+
 namespace wirachain_backend.Clinics.Resources.Show;
 
 public class ClinicResource
@@ -6,4 +8,5 @@ public class ClinicResource
     public string Ruc { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
+    public ClinicAdministrator Administrator { get; set; }
 }

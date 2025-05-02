@@ -34,6 +34,14 @@ public class ClinicsController : ControllerBase
             await _clinicService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 
+    [HttpGet("page/{adminId:guid}")]
+    public async Task<PageResult<ClinicResource>> PageByAdminIdAsync([FromQuery] int pageIndex,
+        [FromQuery] int pageSize, Guid adminId)
+    {
+        return _mapper.Map<PageResult<ClinicResource>>(
+            await _clinicService.PageByAdminIdAsync(pageIndex, pageSize, adminId));
+    }
+
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetClinicById([FromRoute] long id)
     {

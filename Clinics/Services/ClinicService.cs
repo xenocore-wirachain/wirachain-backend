@@ -97,4 +97,9 @@ public class ClinicService : IClinicService
     {
         return await _clinicRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
     }
+
+    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int pageIndex, int pageSize, Guid adminId)
+    {
+        return await _clinicRepository.PageByAdminIdAsync(pageIndex, pageSize, adminId);
+    }
 }
