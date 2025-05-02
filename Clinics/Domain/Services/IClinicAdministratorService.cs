@@ -1,3 +1,5 @@
+using wirachain_backend.Auth.Domain.Services.Communication;
+using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Clinics.Resources.Request;
@@ -12,4 +14,5 @@ public interface IClinicAdministratorService
     Task<ClinicAdministratorResponse> RemoveAsync(Guid id);
     Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorRequest admin);
     Task<ClinicAdministratorResponse> UpdateAsync(Guid id, ClinicAdministrator admin);
+    Task ChangePasswordAsync(Guid id, PatchPasswordResource patchPasswordResource);
 }

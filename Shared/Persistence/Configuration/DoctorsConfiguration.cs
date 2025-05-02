@@ -10,6 +10,7 @@ public static partial class AppDbContextConfiguration
 {
     public static ModelBuilder SetDoctorsTableAttributes(this ModelBuilder modelBuilder)
     {
+        // Doctors
         modelBuilder.Entity<Doctor>().ToTable("Doctors");
         modelBuilder.Entity<Doctor>().Property(c => c.FirstName);
         modelBuilder.Entity<Doctor>().Property(c => c.LastName);
@@ -17,11 +18,22 @@ public static partial class AppDbContextConfiguration
             .HasConversion<EnumConverter<Gender>>();
         modelBuilder.Entity<Doctor>().Property(c => c.DateOfBirth);
 
+        // DoctorClinics (I did on this context, could be in the other, but whatever)
+        modelBuilder.Entity<DoctorClinic>().ToTable("DoctorClinics");
+        modelBuilder.Entity<DoctorClinic>().HasKey(c => new { c.DoctorId, c.ClinicId });
+            
+        
         return modelBuilder;
     }
 
     public static ModelBuilder SetDoctorsRelations(this ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Doctor>()
+            .HasMany(c => c.DoctorClinics)
+            .WithOne(dc => dc.Doctor)
+            .HasForeignKey(dc => dc.DoctorId);
+            
+            
         return modelBuilder;
     }
 }

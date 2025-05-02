@@ -2,6 +2,7 @@ using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Services;
 using wirachain_backend.Doctors.Domain.Services.Communication;
@@ -26,7 +27,12 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
         return await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm!);
     }
 
-
+    [HttpGet("page/admin/{adminId:guid}")]
+    public async Task<PageResult<Doctor>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize, Guid adminId)
+    {
+        return await doctorService.PageByAdminIdAsync(pageIndex, pageSize, adminId);
+    }
+    
     [HttpGet("{doctorId:guid}")]
     public async Task<IActionResult> FindDoctorAsync(Guid doctorId)
     {
@@ -64,5 +70,12 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
         if (!response.Success)
             return BadRequest(response);
         return Ok(mapper.Map<DoctorResource>(response.Data));
+    }
+    
+    [HttpPatch("{id:guid}/password")]
+    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordResource passwordResource)
+    {
+        await doctorService.ChangePasswordAsync(id, passwordResource);
+        return Ok(new {message = "Password changed successfully"});
     }
 }

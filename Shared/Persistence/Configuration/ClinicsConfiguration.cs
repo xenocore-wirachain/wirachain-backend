@@ -20,6 +20,11 @@ public static partial class AppDbContextConfiguration
 
     public static ModelBuilder SetClinicsRelations(this ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Clinic>()
+            .HasMany(c => c.DoctorClinics)
+            .WithOne(c => c.Clinic)
+            .HasForeignKey(c => c.ClinicId);
+        
         modelBuilder.Entity<ClinicAdministrator>()
             .HasMany(ca => ca.Clinics)
             .WithOne(c => c.Administrator)

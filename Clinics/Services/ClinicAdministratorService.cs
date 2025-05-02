@@ -3,6 +3,8 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Auth.Domain.Services.Communication;
+using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Resources.Request;
 using wirachain_backend.Doctors.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Repositories;
@@ -10,12 +12,15 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Clinics.Services;
 
-public class ClinicAdministratorService(IUnitOfWork unitOfWork, IClinicAdministratorRepository clinicAdministratorRepository)
+public class ClinicAdministratorService(
+    IUnitOfWork unitOfWork,
+    IClinicAdministratorRepository clinicAdministratorRepository)
     : IClinicAdministratorService
 {
-    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string? searchTerm = "")
+    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
+        string? searchTerm = "")
     {
-       return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm); 
+        return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
     }
 
     public async Task<ClinicAdministratorResponse> FindAsync(Guid id)
@@ -72,7 +77,7 @@ public class ClinicAdministratorService(IUnitOfWork unitOfWork, IClinicAdministr
                     Type = admin.Type,
                 }
             };
-            
+
             await clinicAdministratorRepository.AddAsync(newAdmin);
 
             await unitOfWork.CommitTransactionAsync();
@@ -109,6 +114,24 @@ public class ClinicAdministratorService(IUnitOfWork unitOfWork, IClinicAdministr
         catch (Exception e)
         {
             return new ClinicAdministratorResponse(e.Message);
+        }
+    }
+
+    public async Task ChangePasswordAsync(Guid id, PatchPasswordResource patchPasswordResource)
+    {
+        var existingAdmin = await clinicAdministratorRepository.FindAsync(id);
+        if (existingAdmin == null)
+            throw new KeyNotFoundException("Admin not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            existingAdmin.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordResource.Password);
+            await unitOfWork.CommitTransactionAsync();
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException($"Changes have not been saved. An error has occurred: {e.Message}");
         }
     }
 }

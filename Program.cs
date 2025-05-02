@@ -10,9 +10,11 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Repositories;
 using wirachain_backend.Clinics.Services;
+using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Services;
+using wirachain_backend.Doctors.Facade;
 using wirachain_backend.Doctors.Repositories;
 using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
@@ -22,6 +24,7 @@ using wirachain_backend.People.Domain.Services;
 using wirachain_backend.People.Repositories;
 using wirachain_backend.People.Services;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Middleware;
 using wirachain_backend.Shared.Persistence.Context;
 using wirachain_backend.Shared.Persistence.Repositories;
 
@@ -84,6 +87,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IBaseRepository<Doctor, Guid>, DoctorRepository>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
+builder.Services.AddScoped<IDoctorFacade, DoctorFacade>();
 // -- Clinic Administrator
 builder.Services.AddScoped<IClinicAdministratorRepository, ClinicAdministratorRepository>();
 builder.Services.AddScoped<IBaseRepository<ClinicAdministrator, Guid>, ClinicAdministratorRepository>();
@@ -117,11 +121,14 @@ app.UseSwaggerUI(options =>
     options.RoutePrefix = "swagger";
 });
 
+// Middleware
+app.UseMiddleware<ExceptionHandlerMiddleware>();
+
 app.UseCors(policyBuilder => policyBuilder
     .AllowAnyOrigin()
     .AllowAnyHeader()
     .AllowAnyMethod());
 
-app.MapControllers();
 app.UseHttpsRedirection();
+app.MapControllers();
 app.Run();

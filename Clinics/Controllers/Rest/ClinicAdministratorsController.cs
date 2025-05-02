@@ -2,6 +2,7 @@ using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Resources.Create;
@@ -65,5 +66,12 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         if (!result.Success)
             return BadRequest(result.Message);
         return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+
+    [HttpPatch("{id:guid}/password")]
+    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordResource passwordResource)
+    {
+        await clinicAdministratorService.ChangePasswordAsync(id, passwordResource);
+        return Ok(new { message = "Password changed successfully!" });
     }
 }

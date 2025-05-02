@@ -1,4 +1,7 @@
 using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Auth.Domain.Services.Communication;
+using wirachain_backend.Auth.Resources.Patch;
+using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Services;
@@ -9,7 +12,7 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Doctors.Services;
 
-public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepository) : IDoctorService
+public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepository, IDoctorFacade doctorFacade) : IDoctorService
 {
     
     public async Task<DoctorResponse> FindAsync(Guid id)
@@ -27,7 +30,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             var existingDoctor = await doctorRepository.FindByEmailAsync(doctor.Email);
             if (existingDoctor != null)
                 throw new ApplicationException("Doctor with this email already exists");
-
+            
+            
             await unitOfWork.BeginTransactionAsync();
 
             // Generating New Doctor
@@ -45,6 +49,9 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                     Type = doctor.Type,
                 }
             };
+
+            // Assigning Clinic
+            await doctorFacade.AssignClinic(newDoctor, doctor.ClinicId);
             
             await doctorRepository.AddAsync(newDoctor);
 
@@ -110,5 +117,44 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
     public async Task<PageResult<Doctor>> FindByPageAsync(int pageIndex, int pageSize, string searchTerm)
     {
         return await doctorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
+    }
+
+    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, Guid adminId)
+    {
+        return await doctorRepository.PageByAdminIdAsync(pageIndex, pageSize, adminId);
+    }
+
+    public async Task<DoctorResponse> AssignDoctorToClinicAsync(Guid doctorId, long clinicId)
+    {
+        var existingDoctor = await doctorRepository.FindAsync(doctorId);
+        if (existingDoctor == null)
+            throw new ApplicationException("Doctor not found");
+        try
+        {
+            await doctorFacade.AssignClinic(existingDoctor, clinicId);
+            return new DoctorResponse(existingDoctor);
+        }
+        catch (Exception e)
+        {
+           throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task ChangePasswordAsync(Guid doctorId, PatchPasswordResource patchPasswordResource)
+    {
+        var existingDoctor = await doctorRepository.FindAsync(doctorId);
+        if(existingDoctor == null)
+            throw new KeyNotFoundException("Doctor not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            existingDoctor.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordResource.Password);
+            await unitOfWork.CommitTransactionAsync();
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException($"{e.Message}");
+        }
     }
 }

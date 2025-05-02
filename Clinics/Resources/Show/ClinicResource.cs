@@ -8,5 +8,5 @@ public class ClinicResource
     public string Ruc { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
-    public ClinicAdministrator Administrator { get; set; }
+    public ClinicAdministratorResource Administrator { get; set; }
 }

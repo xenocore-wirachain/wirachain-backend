@@ -34,7 +34,7 @@ public class ClinicsController : ControllerBase
             await _clinicService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 
-    [HttpGet("page/{adminId:guid}")]
+    [HttpGet("page/admin/{adminId:guid}")]
     public async Task<PageResult<ClinicResource>> PageByAdminIdAsync([FromQuery] int pageIndex,
         [FromQuery] int pageSize, Guid adminId)
     {

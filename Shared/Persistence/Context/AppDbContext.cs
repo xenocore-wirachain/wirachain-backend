@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
 {
     public DbSet<Clinic> Clinics { get; set; }
     public DbSet<Person> People { get; set; }
+    public DbSet<DoctorClinic> DoctorClinics { get; set; }
     public DbSet<Doctor> Doctors { get; set; }
     public DbSet<Patient> Patients { get; set; }
     
@@ -44,7 +45,8 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new PeopleSeeding())
             .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
-            .ApplyConfiguration(new ClinicSeeding());
+            .ApplyConfiguration(new ClinicSeeding())
+            .ApplyConfiguration(new DoctorClinicSeeding());
         
         // Convert to snake case.
         modelBuilder.ConvertAllToSnakeCase();

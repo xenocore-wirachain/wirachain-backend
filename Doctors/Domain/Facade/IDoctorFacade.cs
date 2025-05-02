@@ -1,0 +1,8 @@
+using wirachain_backend.Doctors.Domain.Models;
+
+namespace wirachain_backend.Doctors.Domain.Facade;
+
+public interface IDoctorFacade
+{
+    Task AssignClinic(Doctor existingDoctor, long clinicId);
+}
