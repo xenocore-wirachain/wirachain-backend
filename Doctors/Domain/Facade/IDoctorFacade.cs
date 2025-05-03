@@ -5,4 +5,5 @@ namespace wirachain_backend.Doctors.Domain.Facade;
 public interface IDoctorFacade
 {
     Task AssignClinic(Doctor existingDoctor, long clinicId);
+    Task UpdateFirstClinic(Doctor existingDoctor, long clinicId); // Temporary
 }

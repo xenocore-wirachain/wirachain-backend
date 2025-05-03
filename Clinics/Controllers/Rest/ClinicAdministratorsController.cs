@@ -5,6 +5,7 @@ using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
+using wirachain_backend.Clinics.Resources.Basic;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Request;
 using wirachain_backend.Clinics.Resources.Show;
@@ -21,10 +22,10 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
     : ControllerBase
 {
     [HttpGet("page")]
-    public async Task<PageResult<ClinicAdministratorResource>> ListByPageAsync([FromQuery] int pageIndex,
+    public async Task<PageResult<BasicClinicAdministratorResource>> ListByPageAsync([FromQuery] int pageIndex,
         [FromQuery] int pageSize, [FromQuery] string? searchTerm = "")
     {
-        return mapper.Map<PageResult<ClinicAdministratorResource>>(
+        return mapper.Map<PageResult<BasicClinicAdministratorResource>>(
             await clinicAdministratorService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 

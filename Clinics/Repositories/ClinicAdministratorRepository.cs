@@ -22,13 +22,14 @@ public class ClinicAdministratorRepository(AppDbContext context)
 
     public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
         string searchTerm)
-    {   
+    {
         var query = DbSet
             .Where(administrator => administrator.FirstName.Contains(searchTerm) ||
                                     administrator.LastName.Contains(searchTerm))
+            .Include(administrator => administrator.User)
             .OrderBy(a => a.Id)
             .AsQueryable();
-        
+
         var totalCount = await query.CountAsync();
         var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
 

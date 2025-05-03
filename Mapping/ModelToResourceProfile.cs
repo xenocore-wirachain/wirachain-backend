@@ -2,6 +2,7 @@ using AutoMapper;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Show;
 using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Clinics.Resources.Basic;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Clinics.Resources.Update;
@@ -32,7 +33,12 @@ public class ModelToResourceProfile : Profile
         
         // ClinicAdministrator
         CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
+        CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
+            .ForMember(resource => resource.Email, opt => opt.MapFrom(entity => entity.User.Email))
+            .ForMember(resource => resource.Phone, opt => opt.MapFrom(entity => entity.User.Phone))
+            .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id));
         CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
+        CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
         
         // User
         CreateMap<User, UserResource>();

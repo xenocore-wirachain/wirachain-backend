@@ -41,4 +41,9 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
         };
         return pageResult;
     }
+
+    public async Task<IEnumerable<Clinic>> GetClinicsByListIdAsync(List<long> clinicIds)
+    {
+        return await DbSet.Where(clinic => clinicIds.Contains(clinic.Id)).ToListAsync(); 
+    }
 }

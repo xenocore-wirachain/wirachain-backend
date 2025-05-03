@@ -8,4 +8,5 @@ public interface IClinicRepository : IBaseRepository<Clinic, long>
 {
     Task<PageResult<Clinic>> ListByPageAsync(int page, int pageSize, string searchTerm);
     Task<PageResult<Clinic>> PageByAdminIdAsync(int page, int pageSize, Guid adminId);
+    Task<IEnumerable<Clinic>> GetClinicsByListIdAsync(List<long> clinicIds);
 }

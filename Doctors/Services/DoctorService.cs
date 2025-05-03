@@ -52,7 +52,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
 
             // Assigning Clinic
             await doctorFacade.AssignClinic(newDoctor, doctor.ClinicId);
-            
+                
             await doctorRepository.AddAsync(newDoctor);
 
             await unitOfWork.CommitTransactionAsync();
@@ -79,6 +79,10 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             existingDoctor.LastName = doctor.LastName;
             existingDoctor.UpdatedAt = DateTime.Now;
             existingDoctor.Gender = doctor.Gender;
+            
+            
+            // Just for this moment.
+            // doctorFacade.UpdateFirstClinic(existingDoctor, doctorId);
 
             await unitOfWork.BeginTransactionAsync();
 
