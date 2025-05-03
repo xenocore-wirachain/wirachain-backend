@@ -23,7 +23,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         return new DoctorResponse(existingDoctor);
     }
 
-    public async Task<DoctorResponse> AddAsync(CreateDoctorRequest doctor)
+    public async Task<DoctorResponse> AddAsync(CreateDoctorCommand doctor)
     {
         try
         {
@@ -65,7 +65,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
     }
 
 
-    public async Task<DoctorResponse> UpdateAsync(Guid doctorId, Doctor doctor)
+    public async Task<DoctorResponse> UpdateAsync(Guid doctorId, UpdateDoctorCommand doctor)
     {
         try
         {
@@ -73,7 +73,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             if (existingDoctor == null)
                 throw new ApplicationException("Doctor not found");
 
-            existingDoctor.User.Email = doctor.User.Email;
+            existingDoctor.User.Email = doctor.Email;
             existingDoctor.User.Name = doctor.FirstName + " " + doctor.LastName;
             existingDoctor.FirstName = doctor.FirstName;
             existingDoctor.LastName = doctor.LastName;
@@ -82,7 +82,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             
             
             // Just for this moment.
-            // doctorFacade.UpdateFirstClinic(existingDoctor, doctorId);
+            await doctorFacade.UpdateFirstClinic(existingDoctor, doctor.ClinicId);
 
             await unitOfWork.BeginTransactionAsync();
 
@@ -144,7 +144,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         }
     }
 
-    public async Task ChangePasswordAsync(Guid doctorId, PatchPasswordResource patchPasswordResource)
+    public async Task ChangePasswordAsync(Guid doctorId, PatchPasswordRequest patchPasswordRequest)
     {
         var existingDoctor = await doctorRepository.FindAsync(doctorId);
         if(existingDoctor == null)
@@ -152,7 +152,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            existingDoctor.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordResource.Password);
+            existingDoctor.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
             await unitOfWork.CommitTransactionAsync();
         }
         catch (Exception e)

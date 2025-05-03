@@ -3,14 +3,14 @@ using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
+using wirachain_backend.Clinics.Application.Commands;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Resources.Basic;
-using wirachain_backend.Clinics.Resources.Create;
-using wirachain_backend.Clinics.Resources.Request;
 using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Shared.Domain.Services.Communication;
+using CreateClinicAdministratorRequest = wirachain_backend.Clinics.Application.Requests.Create.CreateClinicAdministratorRequest;
 
 namespace wirachain_backend.Clinics.Controllers.Rest;
 
@@ -40,9 +40,9 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
 
     [HttpPost]
     public async Task<IActionResult> CreateClinicAdministratorById(
-        [FromBody] CreateClinicAdministratorResource createClinicAdmin)
+        [FromBody] CreateClinicAdministratorRequest createClinicAdmin)
     {
-        var mappedClinicAdmin = mapper.Map<CreateClinicAdministratorRequest>(createClinicAdmin);
+        var mappedClinicAdmin = mapper.Map<CreateClinicAdministratorCommand>(createClinicAdmin);
         var result = await clinicAdministratorService.AddAsync(mappedClinicAdmin);
         if (!result.Success)
             return BadRequest(result.Message);
@@ -70,9 +70,9 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
     }
 
     [HttpPatch("{id:guid}/password")]
-    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordResource passwordResource)
+    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordRequest passwordRequest)
     {
-        await clinicAdministratorService.ChangePasswordAsync(id, passwordResource);
+        await clinicAdministratorService.ChangePasswordAsync(id, passwordRequest);
         return Ok(new { message = "Password changed successfully!" });
     }
 }

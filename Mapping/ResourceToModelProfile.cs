@@ -2,15 +2,15 @@ using AutoMapper;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Create;
 using wirachain_backend.Auth.Resources.Update;
+using wirachain_backend.Clinics.Application.Commands;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Resources.Create;
-using wirachain_backend.Clinics.Resources.Request;
 using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Resources.Create;
 using wirachain_backend.Doctors.Resources.Request;
-using wirachain_backend.Doctors.Resources.Show;
 using wirachain_backend.Doctors.Resources.Update;
+using CreateClinicAdministratorRequest = wirachain_backend.Clinics.Application.Requests.Create.CreateClinicAdministratorRequest;
 
 namespace wirachain_backend.Mapping;
 
@@ -19,27 +19,28 @@ public class ResourceToModelProfile : Profile
     public ResourceToModelProfile()
     {
         // Clinic
-        CreateMap<CreateClinicResource, Clinic>();
+        CreateMap<CreateClinicRequest, Clinic>();
         CreateMap<UpdateClinicResource, Clinic>();
 
         // Doctor
-        CreateMap<CreateDoctorResource, CreateDoctorRequest>()
+        CreateMap<CreateDoctorRequest, CreateDoctorCommand>()
             .ForMember(request => request.Email, expression => expression.MapFrom(resource => resource.User.Email))
             .ForMember(request => request.Password,
                 expression => expression.MapFrom(resource => resource.User.Password))
             .ForMember(request => request.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
-        CreateMap<UpdateDoctorResource, Doctor>();
+        CreateMap<UpdateDoctorRequest, Doctor>();
+        CreateMap<UpdateDoctorRequest, UpdateDoctorCommand>();
 
         // ClinicAdministrator
-        CreateMap<CreateClinicAdministratorResource, CreateClinicAdministratorRequest>()
-            .ForMember(request => request.Email, expression => expression.MapFrom(resource => resource.User.Email))
-            .ForMember(request => request.Password,
+        CreateMap<CreateClinicAdministratorRequest, CreateClinicAdministratorCommand>()
+            .ForPath(request => request.User.Email, expression => expression.MapFrom(resource => resource.User.Email))
+            .ForPath(request => request.User.Password,
                 expression => expression.MapFrom(resource => resource.User.Password))
-            .ForMember(request => request.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
+            .ForPath(request => request.User.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
         CreateMap<UpdateClinicAdministratorResource, ClinicAdministrator>();
 
         // User
-        CreateMap<CreateUserResource, User>();
-        CreateMap<UpdateUserResource, User>();
+        CreateMap<CreateUserRequest, User>();
+        CreateMap<UpdateUserRequest, User>();
     }
 }

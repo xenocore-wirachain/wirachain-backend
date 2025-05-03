@@ -10,11 +10,11 @@ namespace wirachain_backend.Doctors.Domain.Services;
 public interface IDoctorService
 {
     Task<DoctorResponse> FindAsync(Guid id);
-    Task<DoctorResponse> AddAsync(CreateDoctorRequest doctor);
-    Task<DoctorResponse> UpdateAsync(Guid doctorId, Doctor doctor);
+    Task<DoctorResponse> AddAsync(CreateDoctorCommand doctor);
+    Task<DoctorResponse> UpdateAsync(Guid doctorId, UpdateDoctorCommand doctor);
     Task<DoctorResponse> RemoveAsync(Guid doctorId);
     Task<PageResult<Doctor>> FindByPageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, Guid adminId);
     Task<DoctorResponse> AssignDoctorToClinicAsync(Guid doctorId, long clinicId);
-    Task ChangePasswordAsync(Guid doctorId, PatchPasswordResource patchPasswordResource);
+    Task ChangePasswordAsync(Guid doctorId, PatchPasswordRequest patchPasswordRequest);
 }

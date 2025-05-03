@@ -3,10 +3,9 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Auth.Domain.Models;
-using wirachain_backend.Auth.Domain.Services.Communication;
 using wirachain_backend.Auth.Resources.Patch;
-using wirachain_backend.Clinics.Resources.Request;
-using wirachain_backend.Doctors.Domain.Services.Communication;
+using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
@@ -52,11 +51,11 @@ public class ClinicAdministratorService(
         }
     }
 
-    public async Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorRequest admin)
+    public async Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorCommand admin)
     {
         try
         {
-            var existingAdmin = await clinicAdministratorRepository.FindByEmailAsync(admin.Email);
+            var existingAdmin = await clinicAdministratorRepository.FindByEmailAsync(admin.User.Email);
             if (existingAdmin != null)
                 throw new ApplicationException("Admin with this email already exists");
 
@@ -70,11 +69,11 @@ public class ClinicAdministratorService(
                 Gender = admin.Gender,
                 User = new User
                 {
-                    Email = admin.Email,
-                    HashedPassword = BCrypt.Net.BCrypt.HashPassword(admin.Password),
-                    Phone = admin.Phone,
+                    Email = admin.User.Email,
+                    HashedPassword = BCrypt.Net.BCrypt.HashPassword(admin.User.Password),
+                    Phone = admin.User.Phone,
                     Name = admin.FirstName + " " + admin.LastName,
-                    Type = admin.Type,
+                    Type = UserType.ClinicAdministrator,
                 }
             };
 
@@ -117,7 +116,7 @@ public class ClinicAdministratorService(
         }
     }
 
-    public async Task ChangePasswordAsync(Guid id, PatchPasswordResource patchPasswordResource)
+    public async Task ChangePasswordAsync(Guid id, PatchPasswordRequest patchPasswordRequest)
     {
         var existingAdmin = await clinicAdministratorRepository.FindAsync(id);
         if (existingAdmin == null)
@@ -125,7 +124,7 @@ public class ClinicAdministratorService(
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            existingAdmin.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordResource.Password);
+            existingAdmin.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
             await unitOfWork.CommitTransactionAsync();
         }
         catch (Exception e)

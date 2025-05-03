@@ -52,7 +52,7 @@ public class ClinicsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateClinicById([FromBody] CreateClinicResource createClinic)
+    public async Task<IActionResult> CreateClinicById([FromBody] CreateClinicRequest createClinic)
     {
         var mappedClinic = _mapper.Map<Clinic>(createClinic);
         var result = await _clinicService.AddAsync(mappedClinic);

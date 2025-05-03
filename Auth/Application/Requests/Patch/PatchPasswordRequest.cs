@@ -1,6 +1,6 @@
 namespace wirachain_backend.Auth.Resources.Patch;
 
-public class PatchPasswordResource
+public class PatchPasswordRequest
 {
     public string Password { get; set; } = String.Empty;
 }

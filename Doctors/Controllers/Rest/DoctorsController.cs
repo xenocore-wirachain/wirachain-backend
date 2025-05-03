@@ -43,9 +43,9 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateDoctorAsync(CreateDoctorResource createDoctor)
+    public async Task<IActionResult> CreateDoctorAsync(CreateDoctorRequest createDoctor)
     {
-        var mappedDoctor = mapper.Map<CreateDoctorRequest>(createDoctor);
+        var mappedDoctor = mapper.Map<CreateDoctorCommand>(createDoctor);
         var response = await doctorService.AddAsync(mappedDoctor);
         if (!response.Success)
             return BadRequest(response);
@@ -54,9 +54,9 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
 
     [HttpPut("{doctorId:guid}")]
     public async Task<IActionResult> UpdateDoctorAsync([FromRoute(Name = "doctorId")] Guid doctorId,
-        [FromBody] UpdateDoctorResource updateDoctor)
+        [FromBody] UpdateDoctorRequest updateDoctor)
     {
-        var mappedDoctor = mapper.Map<Doctor>(updateDoctor);
+        var mappedDoctor = mapper.Map<UpdateDoctorCommand>(updateDoctor);
         var response = await doctorService.UpdateAsync(doctorId, mappedDoctor);
         if (!response.Success)
             return BadRequest(response);
@@ -73,9 +73,9 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
     }
     
     [HttpPatch("{id:guid}/password")]
-    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordResource passwordResource)
+    public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordRequest passwordRequest)
     {
-        await doctorService.ChangePasswordAsync(id, passwordResource);
+        await doctorService.ChangePasswordAsync(id, passwordRequest);
         return Ok(new {message = "Password changed successfully"});
     }
 }

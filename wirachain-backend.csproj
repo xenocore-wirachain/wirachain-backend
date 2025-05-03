@@ -24,6 +24,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Auth\Application\Requests\" />
       <Folder Include="Patients\Controllers\" />
       <Folder Include="Patients\Domain\Repositories\" />
       <Folder Include="Patients\Domain\Services\" />

@@ -5,7 +5,7 @@ namespace wirachain_backend.Clinics.Domain.Models;
 
 public class ClinicAdministrator : Person
 {
-    public IList<Clinic> Clinics { get; set; }
+    public IList<Clinic> Clinics { get; set; } = new List<Clinic>();
     
     // Foreign
     public User User { get; set; } = null!;

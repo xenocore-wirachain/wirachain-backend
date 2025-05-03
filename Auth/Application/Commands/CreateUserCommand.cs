@@ -1,6 +1,6 @@
-namespace wirachain_backend.Auth.Resources.Create;
+namespace wirachain_backend.Auth.Application.Commands;
 
-public class CreateUserResource
+public class CreateUserCommand
 {
     public string Phone { get; set; }
     public string Email { get; set; }
