@@ -20,7 +20,7 @@ public class ClinicAdministratorService(
     public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
         string? searchTerm = "")
     {
-        return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
+        return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm!);
     }
 
     public async Task<ClinicAdministratorResponse> FindAsync(Guid id)
@@ -95,7 +95,7 @@ public class ClinicAdministratorService(
         {
             var existingAdmin = await clinicAdministratorRepository.FindAsync(id);
             if (existingAdmin == null)
-                throw new ApplicationException("Doctor not found");
+                throw new KeyNotFoundException("Doctor not found");
 
             existingAdmin.User.Email = admin.User.Email;
             existingAdmin.User.Name = admin.FirstName + " " + admin.LastName;
