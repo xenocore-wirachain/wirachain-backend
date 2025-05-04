@@ -96,6 +96,7 @@ builder.Services.AddScoped<IClinicAdministratorService, ClinicAdministratorServi
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 // -- Doctor Clinic
 builder.Services.AddScoped<IDoctorClinicRepository, DoctorClinicRepository>();
+builder.Services.AddScoped<IBaseRepository<DoctorClinic, Guid>, DoctorClinicRepository>();
 
 
 // Mapper

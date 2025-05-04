@@ -20,7 +20,7 @@ public static partial class AppDbContextConfiguration
 
         // DoctorClinics (I did on this context, could be in the other, but whatever)
         modelBuilder.Entity<DoctorClinic>().ToTable("DoctorClinics");
-        modelBuilder.Entity<DoctorClinic>().HasKey(c => new { c.DoctorId, c.ClinicId });
+        modelBuilder.Entity<DoctorClinic>().HasKey(c => c.Id);
             
         
         return modelBuilder;

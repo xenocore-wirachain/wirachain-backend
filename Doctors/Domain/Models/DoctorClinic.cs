@@ -4,6 +4,7 @@ namespace wirachain_backend.Doctors.Domain.Models;
 
 public class DoctorClinic
 {
+    public Guid Id { get; set; }
     public Guid DoctorId { get; set; }
     public Doctor Doctor { get; set; }
     

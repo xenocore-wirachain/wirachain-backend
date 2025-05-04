@@ -28,7 +28,7 @@ public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepos
         var existingDoctorClinics = await doctorClinicRepository.GetDoctorClinicsByDoctorId(existingDoctor.Id);
         var enumerable = existingDoctorClinics.ToList();
         var doctorClinics = existingDoctorClinics as DoctorClinic[] ?? enumerable.ToArray();
-        Console.WriteLine(doctorClinics.Count());
+        Console.WriteLine(doctorClinics.Length);
         if(!doctorClinics.Any())
             await AssignClinic(existingDoctor, clinicId);
         enumerable.First().Clinic = existingClinic;

@@ -10,6 +10,7 @@ public class DoctorClinicSeeding : IEntityTypeConfiguration<DoctorClinic>
     {
         builder.HasData(new DoctorClinic
         {
+            Id = Guid.NewGuid(),
             DoctorId = new Guid("51ddfd30-d8e3-4df7-905e-07065f2bd440"),
             ClinicId = 1,
         });
