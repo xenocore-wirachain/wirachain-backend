@@ -63,7 +63,7 @@ public class ClinicsController : ControllerBase
 
     [HttpPut("{id:long}")]
     public async Task<IActionResult> UpdateClinicById([FromRoute] long id,
-        [FromBody] UpdateClinicResource updatedClinic)
+        [FromBody] UpdateClinicRequest updatedClinic)
     {
         var mappedClinic = _mapper.Map<Clinic>(updatedClinic);
         var result = await _clinicService.UpdateAsync(id, mappedClinic);

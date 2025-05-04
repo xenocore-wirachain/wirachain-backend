@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Resources.Basic;
@@ -51,7 +52,7 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
 
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> UpdateClinicAdministratorById([FromRoute] Guid id,
-        [FromBody] UpdateClinicAdministratorResource updatedClinicAdmin)
+        [FromBody] UpdateClinicAdministratorRequest updatedClinicAdmin)
     {
         var mappedClinic = mapper.Map<ClinicAdministrator>(updatedClinicAdmin);
         var result = await clinicAdministratorService.UpdateAsync(id, mappedClinic);

@@ -1,15 +1,16 @@
 using AutoMapper;
+using wirachain_backend.Auth.Application.Requests.Update;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Create;
-using wirachain_backend.Auth.Resources.Update;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Update;
+using wirachain_backend.Doctors.Application.Requests.Update;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Resources.Create;
 using wirachain_backend.Doctors.Resources.Request;
-using wirachain_backend.Doctors.Resources.Update;
 using CreateClinicAdministratorRequest = wirachain_backend.Clinics.Application.Requests.Create.CreateClinicAdministratorRequest;
 
 namespace wirachain_backend.Mapping;
@@ -20,7 +21,7 @@ public class ResourceToModelProfile : Profile
     {
         // Clinic
         CreateMap<CreateClinicRequest, Clinic>();
-        CreateMap<UpdateClinicResource, Clinic>();
+        CreateMap<UpdateClinicRequest, Clinic>();
 
         // Doctor
         CreateMap<CreateDoctorRequest, CreateDoctorCommand>()
@@ -37,7 +38,7 @@ public class ResourceToModelProfile : Profile
             .ForPath(request => request.User.Password,
                 expression => expression.MapFrom(resource => resource.User.Password))
             .ForPath(request => request.User.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
-        CreateMap<UpdateClinicAdministratorResource, ClinicAdministrator>();
+        CreateMap<UpdateClinicAdministratorRequest, ClinicAdministrator>();
 
         // User
         CreateMap<CreateUserRequest, User>();

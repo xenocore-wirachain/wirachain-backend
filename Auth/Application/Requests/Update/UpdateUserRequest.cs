@@ -1,4 +1,4 @@
-namespace wirachain_backend.Auth.Resources.Update;
+namespace wirachain_backend.Auth.Application.Requests.Update;
 
 public class UpdateUserRequest
 {

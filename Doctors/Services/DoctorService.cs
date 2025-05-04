@@ -73,7 +73,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             if (existingDoctor == null)
                 throw new ApplicationException("Doctor not found");
 
-            existingDoctor.User.Email = doctor.Email;
+            existingDoctor.User.Email = doctor.User.Email;
+            existingDoctor.User.Phone = doctor.User.Phone;
             existingDoctor.User.Name = doctor.FirstName + " " + doctor.LastName;
             existingDoctor.FirstName = doctor.FirstName;
             existingDoctor.LastName = doctor.LastName;

@@ -94,12 +94,16 @@ builder.Services.AddScoped<IBaseRepository<ClinicAdministrator, Guid>, ClinicAdm
 builder.Services.AddScoped<IClinicAdministratorService, ClinicAdministratorService>();
 // -- Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
+// -- Doctor Clinic
+builder.Services.AddScoped<IDoctorClinicRepository, DoctorClinicRepository>();
 
 
 // Mapper
 builder.Services.AddAutoMapper(
-    typeof(ModelToResourceProfile));
+    typeof(ModelToResourceProfile),
+    typeof(ResourceToCommandProfile),
+    typeof(ResourceToModelProfile)
+);
 
 var app = builder.Build();
 

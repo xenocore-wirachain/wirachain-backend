@@ -1,6 +1,6 @@
 namespace wirachain_backend.Clinics.Resources.Update;
 
-public class UpdateClinicResource
+public class UpdateClinicRequest
 {
     public string Ruc { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
