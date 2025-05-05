@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
+using wirachain_backend.Patients.Facade;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
@@ -46,6 +47,7 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding())
+            .ApplyConfiguration(new PatientSeeding())
             .ApplyConfiguration(new DoctorClinicSeeding());
         
         // Convert to snake case.

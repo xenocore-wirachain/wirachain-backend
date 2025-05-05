@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.Shared.Domain.Enumerations;

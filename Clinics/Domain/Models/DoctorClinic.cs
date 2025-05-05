@@ -1,6 +1,6 @@
-using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Doctors.Domain.Models;
 
-namespace wirachain_backend.Doctors.Domain.Models;
+namespace wirachain_backend.Clinics.Domain.Models;
 
 public class DoctorClinic
 {

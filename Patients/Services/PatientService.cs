@@ -1,0 +1,86 @@
+using wirachain_backend.Patients.Application.Commands.Create;
+using wirachain_backend.Patients.Application.Commands.Update;
+using wirachain_backend.Patients.Domain.Facade;
+using wirachain_backend.Patients.Domain.Models;
+using wirachain_backend.Patients.Domain.Repositories;
+using wirachain_backend.Patients.Domain.Services;
+using wirachain_backend.Patients.Domain.Services.Communication;
+using wirachain_backend.Patients.Repositories;
+using wirachain_backend.Shared.Domain.Repositories;
+
+namespace wirachain_backend.Patients.Services;
+
+public class PatientService(IPatientRepository patientRepository, IPatientFacade patientFacade, IUnitOfWork unitOfWork)
+    : IPatientService
+{
+    public async Task<PatientResponse> FindAsync(Guid id)
+    {
+        var existingPatient = await patientRepository.FindAsync(id);
+        if (existingPatient == null)
+            throw new KeyNotFoundException("Patient not found");
+        return new PatientResponse(existingPatient);
+    }
+
+    public async Task<PatientResponse> AddAsync(CreatePatientCommand command)
+    {
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            
+            // Building Patient
+            var newPatient = patientFacade.BuildPatientFromCommand(command);
+            
+            await patientRepository.AddAsync(newPatient);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(newPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task<PatientResponse> UpdateAsync(Guid id, UpdatePatientCommand command)
+    {
+        var existingPatient = await patientRepository.FindAsync(id);
+        if (existingPatient == null)
+            throw new KeyNotFoundException("Patient not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+
+            // Updating Patient
+            patientFacade.UpdatePatientFromCommand(existingPatient, command);
+            // existingPatient.FirstName = command.FirstName;
+            
+            patientRepository.Update(existingPatient);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(existingPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task<PatientResponse> RemoveAsync(Guid id)
+    {
+        var existingPatient = await patientRepository.FindAsync(id);
+        if (existingPatient == null)
+            throw new KeyNotFoundException("Patient not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            patientRepository.Remove(existingPatient);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(existingPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+}

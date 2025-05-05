@@ -38,7 +38,7 @@ public class ResourceToModelProfile : Profile
             .ForPath(request => request.User.Password,
                 expression => expression.MapFrom(resource => resource.User.Password))
             .ForPath(request => request.User.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
-        CreateMap<UpdateClinicAdministratorRequest, ClinicAdministrator>();
+        CreateMap<UpdateClinicAdministratorRequest, AdministratorClinic>();
 
         // User
         CreateMap<CreateUserRequest, User>();

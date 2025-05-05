@@ -12,7 +12,7 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<Clinic>().Property(c => c.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Clinic>().Property(c => c.Name).IsRequired().HasMaxLength(50);
         
-        modelBuilder.Entity<ClinicAdministrator>().ToTable("ClinicAdministrators");
+        modelBuilder.Entity<AdministratorClinic>().ToTable("ClinicAdministrators");
         
         
         return modelBuilder;
@@ -25,7 +25,7 @@ public static partial class AppDbContextConfiguration
             .WithOne(c => c.Clinic)
             .HasForeignKey(c => c.ClinicId);
         
-        modelBuilder.Entity<ClinicAdministrator>()
+        modelBuilder.Entity<AdministratorClinic>()
             .HasMany(ca => ca.Clinics)
             .WithOne(c => c.Administrator)
             .HasForeignKey(c => c.AdministratorId);

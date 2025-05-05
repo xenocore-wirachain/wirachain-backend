@@ -18,6 +18,13 @@ using wirachain_backend.Doctors.Facade;
 using wirachain_backend.Doctors.Repositories;
 using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
+using wirachain_backend.Patients.Domain.Facade;
+using wirachain_backend.Patients.Domain.Models;
+using wirachain_backend.Patients.Domain.Repositories;
+using wirachain_backend.Patients.Domain.Services;
+using wirachain_backend.Patients.Facade;
+using wirachain_backend.Patients.Repositories;
+using wirachain_backend.Patients.Services;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.People.Domain.Repositories;
 using wirachain_backend.People.Domain.Services;
@@ -90,13 +97,21 @@ builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IDoctorFacade, DoctorFacade>();
 // -- Clinic Administrator
 builder.Services.AddScoped<IClinicAdministratorRepository, ClinicAdministratorRepository>();
-builder.Services.AddScoped<IBaseRepository<ClinicAdministrator, Guid>, ClinicAdministratorRepository>();
+builder.Services.AddScoped<IBaseRepository<AdministratorClinic, Guid>, ClinicAdministratorRepository>();
 builder.Services.AddScoped<IClinicAdministratorService, ClinicAdministratorService>();
 // -- Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 // -- Doctor Clinic
 builder.Services.AddScoped<IDoctorClinicRepository, DoctorClinicRepository>();
 builder.Services.AddScoped<IBaseRepository<DoctorClinic, Guid>, DoctorClinicRepository>();
+// -- Patient
+builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+builder.Services.AddScoped<IBaseRepository<Patient, Guid>, PatientRepository>();
+builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<IPatientFacade, PatientFacade>();
+// -- PatientClinic
+builder.Services.AddScoped<IPatientClinicRepository, PatientClinicRepository>();
+builder.Services.AddScoped<IBaseRepository<PatientClinic, Guid>, PatientClinicRepository>();
 
 
 // Mapper

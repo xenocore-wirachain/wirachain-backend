@@ -12,6 +12,6 @@ public class Clinic
     public IList<DoctorClinic> DoctorClinics { get; set; } = new List<DoctorClinic>();
     
     // Foreign
-    public ClinicAdministrator Administrator { get; set; }
+    public AdministratorClinic Administrator { get; set; }
     public Guid AdministratorId { get; set; }
 }

@@ -32,7 +32,7 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<User>()
             .HasOne(u => u.ClinicAdministrator)
             .WithOne(c => c.User)
-            .HasForeignKey<ClinicAdministrator>(c => c.UserId);
+            .HasForeignKey<AdministratorClinic>(c => c.UserId);
         
         // Doctor
         modelBuilder.Entity<User>()

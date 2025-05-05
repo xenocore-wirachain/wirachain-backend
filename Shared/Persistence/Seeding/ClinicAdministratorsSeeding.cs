@@ -4,11 +4,11 @@ using wirachain_backend.Clinics.Domain.Models;
 
 namespace wirachain_backend.Shared.Persistence.Seeding;
 
-public class ClinicAdministratorsSeeding : IEntityTypeConfiguration<ClinicAdministrator>
+public class ClinicAdministratorsSeeding : IEntityTypeConfiguration<AdministratorClinic>
 {
-    public void Configure(EntityTypeBuilder<ClinicAdministrator> builder)
+    public void Configure(EntityTypeBuilder<AdministratorClinic> builder)
     {
-        builder.HasData(new ClinicAdministrator
+        builder.HasData(new AdministratorClinic
         {
             Id = new Guid("550e8400-e29b-41d4-a716-446655440000"),
             FirstName = "John",

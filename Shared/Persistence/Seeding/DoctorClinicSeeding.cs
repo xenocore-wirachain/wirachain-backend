@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Doctors.Domain.Models;
 
 namespace wirachain_backend.Shared.Persistence.Seeding;

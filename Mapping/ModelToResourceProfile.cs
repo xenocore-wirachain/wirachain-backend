@@ -8,6 +8,8 @@ using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Resources.Show;
+using wirachain_backend.Patients.Application.Resources.Show;
+using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.People.Resources.Show;
 using wirachain_backend.Shared.Domain.Services.Communication;
@@ -32,15 +34,18 @@ public class ModelToResourceProfile : Profile
         CreateMap<PageResult<Doctor>, PageResult<DoctorResource>>();
         
         // ClinicAdministrator
-        CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
-        CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
+        CreateMap<AdministratorClinic, ClinicAdministratorResource>();
+        CreateMap<AdministratorClinic, BasicClinicAdministratorResource>()
             .ForMember(resource => resource.Email, opt => opt.MapFrom(entity => entity.User.Email))
             .ForMember(resource => resource.Phone, opt => opt.MapFrom(entity => entity.User.Phone))
             .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id));
-        CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
-        CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
+        CreateMap<PageResult<AdministratorClinic>, PageResult<ClinicAdministratorResource>>();
+        CreateMap<PageResult<AdministratorClinic>, PageResult<BasicClinicAdministratorResource>>();
         
         // User
         CreateMap<User, UserResource>();
+        
+        // Patient
+        CreateMap<Patient, PatientResource>();
     }
 }

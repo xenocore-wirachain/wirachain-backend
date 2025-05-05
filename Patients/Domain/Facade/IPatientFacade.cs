@@ -1,0 +1,11 @@
+using wirachain_backend.Patients.Application.Commands.Create;
+using wirachain_backend.Patients.Application.Commands.Update;
+using wirachain_backend.Patients.Domain.Models;
+
+namespace wirachain_backend.Patients.Domain.Facade;
+
+public interface IPatientFacade
+{
+    void UpdatePatientFromCommand(Patient existingPatient, UpdatePatientCommand command);
+    Patient BuildPatientFromCommand(CreatePatientCommand command);
+}

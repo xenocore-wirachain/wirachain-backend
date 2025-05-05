@@ -1,3 +1,4 @@
+using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Repositories;
 using wirachain_backend.Doctors.Domain.Facade;
