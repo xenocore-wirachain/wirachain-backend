@@ -8,6 +8,10 @@ using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Resources.Show;
+using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
+using wirachain_backend.MedicalSpecialties.Domain.Model;
+using wirachain_backend.MedicalTests.Application.Resources.Show;
+using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Application.Resources.Show;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.People.Domain.Models;
@@ -34,18 +38,25 @@ public class ModelToResourceProfile : Profile
         CreateMap<PageResult<Doctor>, PageResult<DoctorResource>>();
         
         // ClinicAdministrator
-        CreateMap<AdministratorClinic, ClinicAdministratorResource>();
-        CreateMap<AdministratorClinic, BasicClinicAdministratorResource>()
+        CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
+        CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
             .ForMember(resource => resource.Email, opt => opt.MapFrom(entity => entity.User.Email))
             .ForMember(resource => resource.Phone, opt => opt.MapFrom(entity => entity.User.Phone))
             .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id));
-        CreateMap<PageResult<AdministratorClinic>, PageResult<ClinicAdministratorResource>>();
-        CreateMap<PageResult<AdministratorClinic>, PageResult<BasicClinicAdministratorResource>>();
+        CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
+        CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
         
         // User
         CreateMap<User, UserResource>();
         
         // Patient
         CreateMap<Patient, PatientResource>();
+        CreateMap<PageResult<Patient>, PageResult<PatientResource>>();
+        
+        // MedicalTest
+        CreateMap<MedicalTest, MedicalTestResource>();
+        
+        // MedicalSpecialty
+        CreateMap<MedicalSpecialty, MedicalSpecialtyResource>();
     }
 }

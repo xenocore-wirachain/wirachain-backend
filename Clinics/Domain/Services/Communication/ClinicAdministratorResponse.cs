@@ -3,9 +3,9 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Clinics.Domain.Services.Communication;
 
-public class ClinicAdministratorResponse : BaseResponse<AdministratorClinic>
+public class ClinicAdministratorResponse : BaseResponse<ClinicAdministrator>
 {
-    public ClinicAdministratorResponse(AdministratorClinic? entity) : base(entity)
+    public ClinicAdministratorResponse(ClinicAdministrator? entity) : base(entity)
     {
     }
 

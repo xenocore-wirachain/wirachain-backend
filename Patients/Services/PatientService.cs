@@ -7,12 +7,18 @@ using wirachain_backend.Patients.Domain.Services;
 using wirachain_backend.Patients.Domain.Services.Communication;
 using wirachain_backend.Patients.Repositories;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Patients.Services;
 
 public class PatientService(IPatientRepository patientRepository, IPatientFacade patientFacade, IUnitOfWork unitOfWork)
     : IPatientService
 {
+    public async Task<PageResult<Patient>> PageBySearchTermAsync(int pageIndex, int pageSize, string searchTerm)
+    {
+        return await patientRepository.PageBySearchTermAsync(pageIndex, pageSize, searchTerm);
+    }
+
     public async Task<PatientResponse> FindAsync(Guid id)
     {
         var existingPatient = await patientRepository.FindAsync(id);

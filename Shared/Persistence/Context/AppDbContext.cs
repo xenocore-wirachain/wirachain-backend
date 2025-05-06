@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.MedicalSpecialties.Domain.Model;
+using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Facade;
 using wirachain_backend.People.Domain.Models;
@@ -17,6 +19,9 @@ public class AppDbContext : DbContext
     public DbSet<DoctorClinic> DoctorClinics { get; set; }
     public DbSet<Doctor> Doctors { get; set; }
     public DbSet<Patient> Patients { get; set; }
+    public DbSet<PatientClinic> PatientClinics { get; set; }
+    public DbSet<MedicalTest> MedicalTests { get; set; }
+    public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
     
     public AppDbContext(DbContextOptions options) : base(options)
     {
@@ -37,6 +42,8 @@ public class AppDbContext : DbContext
             .SetDoctorsTableAttributes()
             .SetClinicTableAttributes()
             .SetClinicsRelations()
+            .SetMedicalTestsRelations()
+            .SetMedicalTestsTableAttributes()
             .SetPeopleTableAttributes()
             .SetPeopleRelations();
         
@@ -48,6 +55,9 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding())
             .ApplyConfiguration(new PatientSeeding())
+            .ApplyConfiguration(new MedicalTestSeeding())
+            .ApplyConfiguration(new MedicalSpecialtySeeding())
+            .ApplyConfiguration(new MedicalTestClinicSeeding())
             .ApplyConfiguration(new DoctorClinicSeeding());
         
         // Convert to snake case.

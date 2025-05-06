@@ -16,7 +16,7 @@ public class ClinicAdministratorService(
     IClinicAdministratorRepository clinicAdministratorRepository)
     : IClinicAdministratorService
 {
-    public async Task<PageResult<AdministratorClinic>> ListByPageAsync(int pageIndex, int pageSize,
+    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
         string? searchTerm = "")
     {
         return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm!);
@@ -62,7 +62,7 @@ public class ClinicAdministratorService(
             await unitOfWork.BeginTransactionAsync();
 
             // Generating New Admin
-            var newAdmin = new AdministratorClinic
+            var newAdmin = new ClinicAdministrator
             {
                 FirstName = admin.FirstName,
                 LastName = admin.LastName,
@@ -88,7 +88,7 @@ public class ClinicAdministratorService(
         }
     }
 
-    public async Task<ClinicAdministratorResponse> UpdateAsync(Guid id, AdministratorClinic admin)
+    public async Task<ClinicAdministratorResponse> UpdateAsync(Guid id, ClinicAdministrator admin)
     {
         try
         {

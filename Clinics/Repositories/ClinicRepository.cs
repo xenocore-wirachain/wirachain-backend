@@ -12,7 +12,7 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
     public override async Task<Clinic?> FindAsync(long id)
     {
         return await DbSet.Where(clinic => clinic.Id == id)
-            .Include(c => c.Administrator)
+            .Include(c => c.ClinicAdministrator)
             .FirstOrDefaultAsync();
     }
 

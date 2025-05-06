@@ -18,6 +18,19 @@ using wirachain_backend.Doctors.Facade;
 using wirachain_backend.Doctors.Repositories;
 using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
+using wirachain_backend.MedicalSpecialties.Domain.Facades;
+using wirachain_backend.MedicalSpecialties.Domain.Repositories;
+using wirachain_backend.MedicalSpecialties.Domain.Services;
+using wirachain_backend.MedicalSpecialties.Facades;
+using wirachain_backend.MedicalSpecialties.Repositories;
+using wirachain_backend.MedicalSpecialties.Services;
+using wirachain_backend.MedicalTests.Domain.Facade;
+using wirachain_backend.MedicalTests.Domain.Models;
+using wirachain_backend.MedicalTests.Domain.Repositories;
+using wirachain_backend.MedicalTests.Domain.Services;
+using wirachain_backend.MedicalTests.Facade;
+using wirachain_backend.MedicalTests.Repositories;
+using wirachain_backend.MedicalTests.Services;
 using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Repositories;
@@ -97,7 +110,7 @@ builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IDoctorFacade, DoctorFacade>();
 // -- Clinic Administrator
 builder.Services.AddScoped<IClinicAdministratorRepository, ClinicAdministratorRepository>();
-builder.Services.AddScoped<IBaseRepository<AdministratorClinic, Guid>, ClinicAdministratorRepository>();
+builder.Services.AddScoped<IBaseRepository<ClinicAdministrator, Guid>, ClinicAdministratorRepository>();
 builder.Services.AddScoped<IClinicAdministratorService, ClinicAdministratorService>();
 // -- Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -112,6 +125,18 @@ builder.Services.AddScoped<IPatientFacade, PatientFacade>();
 // -- PatientClinic
 builder.Services.AddScoped<IPatientClinicRepository, PatientClinicRepository>();
 builder.Services.AddScoped<IBaseRepository<PatientClinic, Guid>, PatientClinicRepository>();
+// -- MedicalTest
+builder.Services.AddScoped<IMedicalTestRepository, MedicalTestRepository>();
+builder.Services.AddScoped<IBaseRepository<MedicalTest, long>, MedicalTestRepository>();
+builder.Services.AddScoped<IMedicalTestService, MedicalTestService>();
+builder.Services.AddScoped<IMedicalTestFacade, MedicalTestFacade>();
+// -- MedicalSpecialty
+builder.Services.AddScoped<IMedicalSpecialtyRepository, MedicalSpecialtyRepository>();
+builder.Services.AddScoped<IMedicalSpecialtyService, MedicalSpecialtyService>();
+builder.Services.AddScoped<IMedicalSpecialtyFacade, MedicalSpecialtyFacade>();
+// -- MedicalTestClinicRepository
+builder.Services.AddScoped<IMedicalTestClinicRepository, MedicalTestClinicRepository>();
+builder.Services.AddScoped<IBaseRepository<MedicalTestClinic, Guid>, MedicalTestClinicRepository>();
 
 
 // Mapper

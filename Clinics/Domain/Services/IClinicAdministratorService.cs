@@ -11,10 +11,10 @@ namespace wirachain_backend.Clinics.Domain.Services;
 
 public interface IClinicAdministratorService
 {
-    Task<PageResult<AdministratorClinic>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
+    Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<ClinicAdministratorResponse> FindAsync(Guid id);
     Task<ClinicAdministratorResponse> RemoveAsync(Guid id);
     Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorCommand admin);
-    Task<ClinicAdministratorResponse> UpdateAsync(Guid id, AdministratorClinic admin);
+    Task<ClinicAdministratorResponse> UpdateAsync(Guid id, ClinicAdministrator admin);
     Task ChangePasswordAsync(Guid id, PatchPasswordRequest patchPasswordRequest);
 }

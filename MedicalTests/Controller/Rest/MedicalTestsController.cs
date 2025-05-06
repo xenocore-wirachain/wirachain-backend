@@ -1,0 +1,56 @@
+using System.Net.Mime;
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.MedicalTests.Application.Commands.Create;
+using wirachain_backend.MedicalTests.Application.Commands.Update;
+using wirachain_backend.MedicalTests.Application.Requests.Create;
+using wirachain_backend.MedicalTests.Application.Requests.Update;
+using wirachain_backend.MedicalTests.Application.Resources.Show;
+using wirachain_backend.MedicalTests.Domain.Services;
+
+namespace wirachain_backend.MedicalTests.Controller.Rest;
+
+[ApiController]
+[Route("api/v0/[controller]")]
+[Produces(MediaTypeNames.Application.Json)]
+[SwaggerTag("Medical Tests Controller 🚀")]
+public class MedicalTestsController(IMedicalTestService medicalTestService, IMapper mapper) : ControllerBase
+{
+    [HttpGet("{medicalTestId}")]
+    public async Task<IActionResult> GetMedicalTestAsync(long medicalTestId)
+    {
+        var result = await medicalTestService.FindAsync(medicalTestId);
+        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> CreateMedicalTestAsync (CreateMedicalTestRequest request)
+    {
+        var mappedResult = mapper.Map<CreateMedicalTestCommand>(request);
+        var result = await medicalTestService.AddAsync(mappedResult);
+        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+    }
+    
+    [HttpPut("{medicalTestId:long}")]
+    public async Task<IActionResult> UpdateMedicalTestAsync (long medicalTestId, UpdateMedicalTestRequest request)
+    {
+        var mappedResult = mapper.Map<UpdateMedicalTestCommand>(request);
+        var result = await medicalTestService.UpdateAsync(medicalTestId, mappedResult);
+        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+    }
+    
+    [HttpDelete("{medicalTestId:long}")]
+    public async Task<IActionResult> RemoveMedicalTestAsync (long medicalTestId)
+    {
+        var result = await medicalTestService.RemoveAsync(medicalTestId);
+        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+    }
+
+    [HttpGet("administrator/{administratorId:guid}")]
+    public async Task<IEnumerable<MedicalTestResource>> GetMedicalTestAdministratorAsync(Guid administratorId)
+    {
+        return mapper.Map<IEnumerable<MedicalTestResource>>(
+            await medicalTestService.ListMedicalTestsByAdministratorIdAsync(administratorId));
+    }
+}

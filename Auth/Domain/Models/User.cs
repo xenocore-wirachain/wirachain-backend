@@ -18,5 +18,5 @@ public class User
     
     public Doctor? Doctor { get; set; } = null;
     public Patient? Patient { get; set; } = null;
-    public AdministratorClinic? ClinicAdministrator { get; set; } = null;
+    public ClinicAdministrator? ClinicAdministrator { get; set; } = null;
 }

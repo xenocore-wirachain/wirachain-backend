@@ -11,6 +11,7 @@ using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Services;
 using wirachain_backend.Patients.Domain.Services.Communication;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Patients.Controllers.Rest;
 
@@ -20,6 +21,14 @@ namespace wirachain_backend.Patients.Controllers.Rest;
 [SwaggerTag("Patients Controller 🚀")]
 public class PatientsController(IPatientService patientService, IMapper mapper) : ControllerBase
 {
+    [HttpGet("page")]
+    public async Task<IActionResult> PagePatientBySearchTermAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
+        [FromQuery] string? searchTerm = "")
+    {
+        return Ok(mapper.Map<PageResult<PatientResource>>(
+            await patientService.PageBySearchTermAsync(pageIndex, pageSize, searchTerm!)));
+    }
+
     [HttpGet("{patientId}")]
     public async Task<IActionResult> GetPatientByIdAsync(Guid patientId)
     {

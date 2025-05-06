@@ -12,7 +12,11 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<Clinic>().Property(c => c.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Clinic>().Property(c => c.Name).IsRequired().HasMaxLength(50);
         
-        modelBuilder.Entity<AdministratorClinic>().ToTable("ClinicAdministrators");
+        modelBuilder.Entity<ClinicAdministrator>().ToTable("ClinicAdministrators");
+        
+        modelBuilder.Entity<PatientClinic>().ToTable("PatientClinics");
+        modelBuilder.Entity<PatientClinic>().HasKey(pc => pc.Id);
+        modelBuilder.Entity<PatientClinic>().Property(pc => pc.Id).ValueGeneratedOnAdd();
         
         
         return modelBuilder;
@@ -25,9 +29,19 @@ public static partial class AppDbContextConfiguration
             .WithOne(c => c.Clinic)
             .HasForeignKey(c => c.ClinicId);
         
-        modelBuilder.Entity<AdministratorClinic>()
+        modelBuilder.Entity<Clinic>()
+            .HasMany(c => c.PatientClinics)
+            .WithOne(c => c.Clinic)
+            .HasForeignKey(c => c.ClinicId);
+        
+        modelBuilder.Entity<Clinic>()
+            .HasMany(c => c.MedicalTestClinics)
+            .WithOne(c => c.Clinic)
+            .HasForeignKey(c => c.ClinicId);
+        
+        modelBuilder.Entity<ClinicAdministrator>()
             .HasMany(ca => ca.Clinics)
-            .WithOne(c => c.Administrator)
+            .WithOne(c => c.ClinicAdministrator)
             .HasForeignKey(c => c.AdministratorId);
         return modelBuilder;
     }

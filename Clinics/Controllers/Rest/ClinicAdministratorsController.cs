@@ -36,7 +36,7 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         var result = await clinicAdministratorService.FindAsync(id);
         if (!result.Success)
             return BadRequest(result.Message);
-        return Ok(mapper.Map<AdministratorClinic, ClinicAdministratorResource>(result.Data!));
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
     }
 
     [HttpPost]
@@ -47,18 +47,18 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         var result = await clinicAdministratorService.AddAsync(mappedClinicAdmin);
         if (!result.Success)
             return BadRequest(result.Message);
-        return Ok(mapper.Map<AdministratorClinic, ClinicAdministratorResource>(result.Data!));
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
     }
 
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> UpdateClinicAdministratorById([FromRoute] Guid id,
         [FromBody] UpdateClinicAdministratorRequest updatedClinicAdmin)
     {
-        var mappedClinic = mapper.Map<AdministratorClinic>(updatedClinicAdmin);
+        var mappedClinic = mapper.Map<ClinicAdministrator>(updatedClinicAdmin);
         var result = await clinicAdministratorService.UpdateAsync(id, mappedClinic);
         if (!result.Success)
             return BadRequest(result.Message);
-        return Ok(mapper.Map<AdministratorClinic, ClinicAdministratorResource>(result.Data!));
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
     }
 
     [HttpDelete("{id:guid}")]
@@ -67,7 +67,7 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         var result = await clinicAdministratorService.RemoveAsync(id);
         if (!result.Success)
             return BadRequest(result.Message);
-        return Ok(mapper.Map<AdministratorClinic, ClinicAdministratorResource>(result.Data!));
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
     }
 
     [HttpPatch("{id:guid}/password")]

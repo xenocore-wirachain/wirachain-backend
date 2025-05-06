@@ -64,7 +64,7 @@ public class UserService(IUnitOfWork unitOfWork, IUserRepository userRepository)
                     };
                     break;
                 case UserType.ClinicAdministrator:
-                    user.ClinicAdministrator = new AdministratorClinic
+                    user.ClinicAdministrator = new ClinicAdministrator
                     {
                         FirstName = firstName,
                         LastName = lastName,

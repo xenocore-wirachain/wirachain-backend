@@ -3,7 +3,7 @@ using wirachain_backend.People.Domain.Models;
 
 namespace wirachain_backend.Clinics.Domain.Models;
 
-public class AdministratorClinic : Person
+public class ClinicAdministrator : Person
 {
     public IList<Clinic> Clinics { get; set; } = new List<Clinic>();
     
