@@ -12,7 +12,9 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
     public override async Task<Clinic?> FindAsync(long id)
     {
         return await DbSet.Where(clinic => clinic.Id == id)
-            .Include(c => c.ClinicAdministrator)
+            .Include(c => c.Administrator)
+            .Include(c => c.MedicalTestClinics)
+            .ThenInclude(c => c.MedicalTest)
             .FirstOrDefaultAsync();
     }
 
@@ -44,6 +46,6 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
 
     public async Task<IEnumerable<Clinic>> GetClinicsByListIdAsync(List<long> clinicIds)
     {
-        return await DbSet.Where(clinic => clinicIds.Contains(clinic.Id)).ToListAsync(); 
+        return await DbSet.Where(clinic => clinicIds.Contains(clinic.Id)).ToListAsync();
     }
 }

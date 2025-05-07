@@ -13,8 +13,8 @@ public class MedicalTestClinicRepository(AppDbContext context) : BaseRepository<
     {
         return await DbSet
             .Include(mc => mc.Clinic)
-            .ThenInclude(c => c.ClinicAdministrator)
-            .Where(mc => mc.Clinic.ClinicAdministrator.Id == clinicAdministratorId)
+            .ThenInclude(c => c.Administrator)
+            .Where(mc => mc.Clinic.Administrator.Id == clinicAdministratorId)
             .Include(mc => mc.MedicalTest)
             .Select(mc => mc.MedicalTest)
             .ToListAsync();

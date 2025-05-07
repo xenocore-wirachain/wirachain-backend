@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Doctors.Application.Requests.Update;
+using wirachain_backend.Doctors.Application.Resources.Show;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Services;
 using wirachain_backend.Doctors.Domain.Services.Communication;
 using wirachain_backend.Doctors.Resources.Create;
 using wirachain_backend.Doctors.Resources.Request;
-using wirachain_backend.Doctors.Resources.Show;
 using wirachain_backend.Shared.Domain.Services.Communication;
 using wirachain_backend.Shared.Extensions.Exceptions;
 

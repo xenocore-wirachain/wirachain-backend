@@ -12,4 +12,5 @@ public class Doctor : Person
     public User User { get; set; } = null!;
     
     public IList<DoctorClinic> DoctorClinics { get; set; } = new List<DoctorClinic>();
+    public IList<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; } = new List<DoctorMedicalSpecialty>();
 }

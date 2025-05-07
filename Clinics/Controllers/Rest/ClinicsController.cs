@@ -2,6 +2,7 @@ using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.Clinics.Application.Resources.Show;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Resources.Create;

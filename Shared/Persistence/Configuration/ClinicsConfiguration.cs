@@ -41,7 +41,7 @@ public static partial class AppDbContextConfiguration
         
         modelBuilder.Entity<ClinicAdministrator>()
             .HasMany(ca => ca.Clinics)
-            .WithOne(c => c.ClinicAdministrator)
+            .WithOne(c => c.Administrator)
             .HasForeignKey(c => c.AdministratorId);
         return modelBuilder;
     }

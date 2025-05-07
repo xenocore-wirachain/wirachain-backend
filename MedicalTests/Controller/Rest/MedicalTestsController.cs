@@ -53,4 +53,10 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
         return mapper.Map<IEnumerable<MedicalTestResource>>(
             await medicalTestService.ListMedicalTestsByAdministratorIdAsync(administratorId));
     }
+
+    [HttpGet]
+    public async Task<IEnumerable<MedicalTestResource>> GetMedicalTestListAsync()
+    {
+        return mapper.Map<IEnumerable<MedicalTestResource>>(await medicalTestService.ListAllAsync());
+    }
 }

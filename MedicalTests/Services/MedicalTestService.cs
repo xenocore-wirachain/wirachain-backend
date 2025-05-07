@@ -90,6 +90,11 @@ public class MedicalTestService(
         }
     }
 
+    public async Task<IEnumerable<MedicalTest>> ListAllAsync()
+    {
+        return await medicalTestRepository.ListAllAsync();
+    }
+
     public async Task<IEnumerable<MedicalTest>> ListMedicalTestsByAdministratorIdAsync(Guid administratorId)
     {
         return await medicalTestClinicRepository.ListAllByClinicAdministratorIdAsync(administratorId);

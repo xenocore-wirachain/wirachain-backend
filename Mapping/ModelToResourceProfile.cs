@@ -1,13 +1,14 @@
 using AutoMapper;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Show;
+using wirachain_backend.Clinics.Application.Resources.Show;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Resources.Basic;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Clinics.Resources.Update;
+using wirachain_backend.Doctors.Application.Resources.Show;
 using wirachain_backend.Doctors.Domain.Models;
-using wirachain_backend.Doctors.Resources.Show;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
@@ -25,18 +26,26 @@ public class ModelToResourceProfile : Profile
     public ModelToResourceProfile()
     {
         // Clinic
-        CreateMap<Clinic, ClinicResource>();
+        CreateMap<Clinic, ClinicResource>()
+            .ForMember(resource => resource.MedicalTests, opt => opt.MapFrom(entity => entity.MedicalTestClinics));
         CreateMap<Clinic, CreateClinicRequest>();
         CreateMap<Clinic, UpdateClinicRequest>();
         CreateMap<PageResult<Clinic>, PageResult<ClinicResource>>();
-        
+
         // Person
         CreateMap<Person, PersonResource>();
-        
+
+        // MedicalTest
+        CreateMap<MedicalTest, MedicalTestResource>();
+        CreateMap<MedicalTestClinic, MedicalTestResource>()
+            .ForMember(resource => resource.Name, expression => expression.MapFrom(clinic => clinic.MedicalTest.Name));
+
         // Doctor
-        CreateMap<Doctor, DoctorResource>();
+        CreateMap<Doctor, DoctorResource>()
+            .ForMember(resource => resource.MedicalSpecialties,
+                expression => expression.MapFrom(doctor => doctor.DoctorMedicalSpecialties));
         CreateMap<PageResult<Doctor>, PageResult<DoctorResource>>();
-        
+
         // ClinicAdministrator
         CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
         CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
@@ -45,18 +54,20 @@ public class ModelToResourceProfile : Profile
             .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id));
         CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
         CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
-        
+
         // User
         CreateMap<User, UserResource>();
-        
+
         // Patient
         CreateMap<Patient, PatientResource>();
         CreateMap<PageResult<Patient>, PageResult<PatientResource>>();
-        
-        // MedicalTest
-        CreateMap<MedicalTest, MedicalTestResource>();
-        
+
         // MedicalSpecialty
         CreateMap<MedicalSpecialty, MedicalSpecialtyResource>();
+        CreateMap<DoctorMedicalSpecialty, MedicalSpecialtyResource>()
+            .ForMember(resource => resource.Name,
+                expression => expression.MapFrom(specialty => specialty.MedicalSpecialty.Name))
+            .ForMember(resource => resource.Id,
+                expression => expression.MapFrom(specialty => specialty.MedicalSpecialty.Id));
     }
 }

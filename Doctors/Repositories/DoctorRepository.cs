@@ -11,7 +11,11 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
 {
     public override async Task<Doctor?> FindAsync(Guid id)
     {
-        return await DbSet.Where(c => c.Id == id).Include(doctor => doctor.User).FirstOrDefaultAsync();
+        return await DbSet.Where(c => c.Id == id)
+            .Include(doctor => doctor.DoctorMedicalSpecialties)
+            .ThenInclude(doctorMedicalSpecialty => doctorMedicalSpecialty.MedicalSpecialty)
+            .Include(doctor => doctor.User)
+            .FirstOrDefaultAsync();
     }
 
     public async Task<Doctor?> FindByEmailAsync(string email)

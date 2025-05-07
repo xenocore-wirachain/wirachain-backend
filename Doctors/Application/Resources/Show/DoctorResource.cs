@@ -1,4 +1,5 @@
-namespace wirachain_backend.Doctors.Resources.Show;
+using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
+namespace wirachain_backend.Doctors.Application.Resources.Show;
 
 public class DoctorResource
 {
@@ -7,4 +8,5 @@ public class DoctorResource
     public string LastName { get; set; } = string.Empty;
     public string Gender { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
+    public IList<MedicalSpecialtyResource> MedicalSpecialties { get; set; }
 }

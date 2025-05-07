@@ -7,6 +7,7 @@ namespace wirachain_backend.MedicalTests.Domain.Services;
 
 public interface IMedicalTestService
 {
+    Task<IEnumerable<MedicalTest>> ListAllAsync();
     Task<MedicalTestResponse> FindAsync(long id);
     Task<MedicalTestResponse> AddAsync(CreateMedicalTestCommand command);
     Task<MedicalTestResponse> UpdateAsync(long id, UpdateMedicalTestCommand command);

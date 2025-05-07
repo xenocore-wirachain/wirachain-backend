@@ -22,6 +22,7 @@ public class AppDbContext : DbContext
     public DbSet<PatientClinic> PatientClinics { get; set; }
     public DbSet<MedicalTest> MedicalTests { get; set; }
     public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
+    public DbSet<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; }
     
     public AppDbContext(DbContextOptions options) : base(options)
     {
@@ -40,10 +41,13 @@ public class AppDbContext : DbContext
             .SetPatientsTableAttributes()
             .SetPatientsRelations()
             .SetDoctorsTableAttributes()
+            .SetDoctorsRelations()
             .SetClinicTableAttributes()
             .SetClinicsRelations()
             .SetMedicalTestsRelations()
             .SetMedicalTestsTableAttributes()
+            .SetMedicalSpecialtyTableAttributes()
+            .SetMedicalSpecialtyRelations()
             .SetPeopleTableAttributes()
             .SetPeopleRelations();
         
@@ -58,6 +62,7 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new MedicalTestSeeding())
             .ApplyConfiguration(new MedicalSpecialtySeeding())
             .ApplyConfiguration(new MedicalTestClinicSeeding())
+            .ApplyConfiguration(new DoctorMedicalSpecialtySeeding())
             .ApplyConfiguration(new DoctorClinicSeeding());
         
         // Convert to snake case.

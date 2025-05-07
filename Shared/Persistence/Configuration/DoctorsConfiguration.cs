@@ -33,6 +33,11 @@ public static partial class AppDbContextConfiguration
             .HasMany(c => c.DoctorClinics)
             .WithOne(dc => dc.Doctor)
             .HasForeignKey(dc => dc.DoctorId);
+        
+        modelBuilder.Entity<Doctor>()
+            .HasMany(c => c.DoctorMedicalSpecialties)
+            .WithOne(ms => ms.Doctor)
+            .HasForeignKey(ms => ms.DoctorId);
             
             
         return modelBuilder;
