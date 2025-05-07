@@ -1,6 +1,7 @@
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Domain.Services.Communication;
 using wirachain_backend.Auth.Resources.Patch;
+using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
@@ -50,9 +51,9 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 }
             };
 
-            // Assigning Clinic
-            // await doctorFacade.AssignClinic(newDoctor, doctor.ClinicId);
+            // Assigning Clinics
             await doctorFacade.AddClinics(newDoctor, doctor.ClinicIds);
+            
             await doctorRepository.AddAsync(newDoctor);
 
             await unitOfWork.CommitTransactionAsync();
@@ -73,6 +74,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             if (existingDoctor == null)
                 throw new ApplicationException("Doctor not found");
 
+            await unitOfWork.BeginTransactionAsync();
+            
             existingDoctor.User.Email = doctor.User.Email;
             existingDoctor.User.Phone = doctor.User.Phone;
             existingDoctor.User.Name = doctor.FirstName + " " + doctor.LastName;
@@ -81,12 +84,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             existingDoctor.UpdatedAt = DateTime.Now;
             existingDoctor.Gender = doctor.Gender;
             
+            await doctorFacade.ReplaceClinics(existingDoctor, doctor.ClinicIds);
             
-            // Just for this moment.
-            await doctorFacade.UpdateFirstClinic(existingDoctor, doctor.ClinicId);
-
-            await unitOfWork.BeginTransactionAsync();
-
             doctorRepository.Update(existingDoctor);
 
             await unitOfWork.CommitTransactionAsync();

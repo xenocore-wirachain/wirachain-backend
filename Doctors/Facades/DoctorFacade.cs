@@ -48,6 +48,27 @@ public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepos
         await doctorClinicRepository.AddRangeAsync(doctorClinics);
     }
 
+    public async Task ReplaceClinics(Doctor existingDoctor, IList<long> clinicIds)
+    {
+        if (!clinicIds.Any())
+            return;
+        
+        // Retrieving clinics
+        var replacingClinics = (await clinicRepository.ListClinicsByListIdAsync(clinicIds)).ToList();
+        if (!replacingClinics.Any())
+            return;
+        
+        // Existing id's
+        var replacingDoctorClinics = replacingClinics.Select(currentClinic => new DoctorClinic
+        {
+            Clinic = currentClinic,
+            Doctor = existingDoctor
+        }).ToList();
+        
+        // Replacing
+        existingDoctor.DoctorClinics = replacingDoctorClinics;
+    }
+
     public async Task UpdateFirstClinic(Doctor existingDoctor, long clinicId)
     {
         var existingClinic = await clinicRepository.FindAsync(clinicId);

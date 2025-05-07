@@ -7,6 +7,7 @@ using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Update;
+using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Application.Requests.Create;
 using wirachain_backend.Doctors.Application.Requests.Update;
 using wirachain_backend.Doctors.Domain.Models;

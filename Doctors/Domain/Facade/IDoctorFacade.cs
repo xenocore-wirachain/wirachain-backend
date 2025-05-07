@@ -7,4 +7,5 @@ public interface IDoctorFacade
     Task AssignClinic(Doctor existingDoctor, long clinicId);
     Task UpdateFirstClinic(Doctor existingDoctor, long clinicId); // Temporary
     Task AddClinics(Doctor existingDoctor, IList<long> clinicIds);
+    Task ReplaceClinics(Doctor existingDoctor, IList<long> clinicIds);
 }
