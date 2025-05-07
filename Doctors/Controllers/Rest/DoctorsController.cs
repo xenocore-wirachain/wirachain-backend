@@ -22,17 +22,21 @@ namespace wirachain_backend.Doctors.Controllers.Rest;
 public class DoctorsController(IDoctorService doctorService, IMapper mapper) : ControllerBase
 {
     [HttpGet("page")]
-    public async Task<PageResult<Doctor>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize, [FromQuery] string? searchTerm = "")
+    public async Task<PageResult<DoctorResource>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
+        [FromQuery] string? searchTerm = "")
     {
-        return await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm!);
+        return mapper.Map<PageResult<Doctor>, PageResult<DoctorResource>>(
+            await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 
     [HttpGet("page/admin/{adminId:guid}")]
-    public async Task<PageResult<Doctor>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize, Guid adminId)
+    public async Task<PageResult<DoctorResource>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
+        Guid adminId)
     {
-        return await doctorService.PageByAdminIdAsync(pageIndex, pageSize, adminId);
+        return mapper.Map<PageResult<Doctor>, PageResult<DoctorResource>>(
+            await doctorService.PageByAdminIdAsync(pageIndex, pageSize, adminId));
     }
-    
+
     [HttpGet("{doctorId:guid}")]
     public async Task<IActionResult> FindDoctorAsync(Guid doctorId)
     {
@@ -71,11 +75,11 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
             return BadRequest(response);
         return Ok(mapper.Map<DoctorResource>(response.Data));
     }
-    
+
     [HttpPatch("{id:guid}/password")]
     public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordRequest passwordRequest)
     {
         await doctorService.ChangePasswordAsync(id, passwordRequest);
-        return Ok(new {message = "Password changed successfully"});
+        return Ok(new { message = "Password changed successfully" });
     }
 }
