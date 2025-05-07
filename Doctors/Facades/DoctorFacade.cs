@@ -1,14 +1,14 @@
+using System.Collections.Immutable;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
-using wirachain_backend.Clinics.Repositories;
 using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 
-namespace wirachain_backend.Doctors.Facade;
+namespace wirachain_backend.Doctors.Facades;
 
-public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepository doctorClinicRepository) : IDoctorFacade
+public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepository doctorClinicRepository)
+    : IDoctorFacade
 {
-    
     public async Task AssignClinic(Doctor existingDoctor, long clinicId)
     {
         var existingClinic = await clinicRepository.FindAsync(clinicId);
@@ -20,17 +20,45 @@ public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepos
         });
     }
 
+    public async Task AddClinics(Doctor doctor, IList<long> clinicIds)
+    {
+        Console.WriteLine($"Counting is {clinicIds.Count}");
+        if (!clinicIds.Any())
+            return;
+
+        // Existing id's
+        var existingClinicIdsFromDoctor = doctor.DoctorClinics.Select(dc => dc.ClinicId).ToHashSet();
+
+        // Excepting repeated id's
+        var newClinicIds = clinicIds.Except(existingClinicIdsFromDoctor).ToList();
+        if (!newClinicIds.Any())
+            return;
+
+        var newClinics = (await clinicRepository.ListClinicsByListIdAsync(newClinicIds)).ToList();
+        if (!newClinics.Any())
+            return;
+
+        // Adding just for this doctor.
+        var doctorClinics = newClinics.Select(currentClinic => new DoctorClinic
+        {
+            Clinic = currentClinic,
+            Doctor = doctor
+        }).ToList();
+
+        await doctorClinicRepository.AddRangeAsync(doctorClinics);
+    }
+
     public async Task UpdateFirstClinic(Doctor existingDoctor, long clinicId)
     {
         var existingClinic = await clinicRepository.FindAsync(clinicId);
-        if(existingClinic == null)
+        if (existingClinic == null)
             throw new KeyNotFoundException("Clinic not found");
         // Validating if it has already a assigned clinic
         var existingDoctorClinics = await doctorClinicRepository.GetDoctorClinicsByDoctorId(existingDoctor.Id);
         var enumerable = existingDoctorClinics.ToList();
         var doctorClinics = existingDoctorClinics as DoctorClinic[] ?? enumerable.ToArray();
         Console.WriteLine(doctorClinics.Length);
-        if(!doctorClinics.Any())
+        if (!doctorClinics.Any())
             await AssignClinic(existingDoctor, clinicId);
         enumerable.First().Clinic = existingClinic;
     }
@@ -39,5 +67,4 @@ public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepos
     {
         var existingClinic = await clinicRepository.FindAsync(1);
     }
-
 }

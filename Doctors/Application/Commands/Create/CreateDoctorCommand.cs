@@ -11,6 +11,7 @@ public class CreateDoctorCommand
     public string Phone { get; set; }
     public string Email { get; set; }
     public string Password { get; set; }
-    public long ClinicId { get; set; } // First Clinic
+    // public long ClinicId { get; set; } 
+    public IList<long> ClinicIds { get; set; } = new List<long>();
     public UserType Type { get; set; }
 }

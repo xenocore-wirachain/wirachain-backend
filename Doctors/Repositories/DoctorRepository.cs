@@ -12,6 +12,8 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
     public override async Task<Doctor?> FindAsync(Guid id)
     {
         return await DbSet.Where(c => c.Id == id)
+            .Include(c => c.DoctorClinics)
+            .ThenInclude(dc => dc.Clinic)
             .Include(doctor => doctor.DoctorMedicalSpecialties)
             .ThenInclude(doctorMedicalSpecialty => doctorMedicalSpecialty.MedicalSpecialty)
             .Include(doctor => doctor.User)

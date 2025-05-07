@@ -10,4 +10,5 @@ public interface IDoctorClinicRepository : IBaseRepository<DoctorClinic, Guid>
 {
     Task<IEnumerable<DoctorClinic>> GetDoctorClinicsByDoctorId(Guid doctorId);
     Task<IEnumerable<DoctorClinic>> GetDoctorClinicsByClinicId(long clinicId);
+    Task AddRangeAsync(IEnumerable<DoctorClinic> doctorClinics);
 }

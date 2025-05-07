@@ -14,7 +14,7 @@ using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Services;
-using wirachain_backend.Doctors.Facade;
+using wirachain_backend.Doctors.Facades;
 using wirachain_backend.Doctors.Repositories;
 using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
