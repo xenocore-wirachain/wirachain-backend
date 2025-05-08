@@ -5,5 +5,5 @@ namespace wirachain_backend.MedicalSpecialties.Domain.Repositories;
 
 public interface IMedicalSpecialtyRepository : IBaseRepository<MedicalSpecialty, long>
 {
-    
+    Task<IEnumerable<MedicalSpecialty>> ListMedicalSpecialtiesByIdListAsync(IList<long> ids);
 }

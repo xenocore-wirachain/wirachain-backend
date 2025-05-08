@@ -7,5 +7,8 @@ namespace wirachain_backend.Doctors.Repositories;
 
 public class DoctorMedicalSpecialtyRepository(AppDbContext context) : BaseRepository<DoctorMedicalSpecialty, Guid>(context), IDoctorMedicalSpecialtyRepository
 {
-    
+    public async Task AddRangeAsync(IEnumerable<DoctorMedicalSpecialty> doctorMedicalSpecialties)
+    {
+        await DbSet.AddRangeAsync(doctorMedicalSpecialties);
+    }
 }

@@ -53,6 +53,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
 
             // Assigning Clinics
             await doctorFacade.AddClinics(newDoctor, doctor.ClinicIds);
+            // Adding Specialty
+            await doctorFacade.AddSpecialties(newDoctor, doctor.MedicalSpecialtyIds);
             
             await doctorRepository.AddAsync(newDoctor);
 

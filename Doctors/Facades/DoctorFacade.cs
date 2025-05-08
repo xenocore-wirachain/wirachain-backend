@@ -3,10 +3,16 @@ using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Doctors.Domain.Repositories;
+using wirachain_backend.MedicalSpecialties.Domain.Repositories;
 
 namespace wirachain_backend.Doctors.Facades;
 
-public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepository doctorClinicRepository)
+public class DoctorFacade(
+    IClinicRepository clinicRepository,
+    IDoctorClinicRepository doctorClinicRepository,
+    IMedicalSpecialtyRepository medicalSpecialtyRepository,
+    IDoctorMedicalSpecialtyRepository doctorMedicalSpecialtyRepository)
     : IDoctorFacade
 {
     public async Task AssignClinic(Doctor existingDoctor, long clinicId)
@@ -52,22 +58,42 @@ public class DoctorFacade(IClinicRepository clinicRepository, IDoctorClinicRepos
     {
         if (!clinicIds.Any())
             return;
-        
+
         // Retrieving clinics
         var replacingClinics = (await clinicRepository.ListClinicsByListIdAsync(clinicIds)).ToList();
         if (!replacingClinics.Any())
             return;
-        
+
         // Existing id's
         var replacingDoctorClinics = replacingClinics.Select(currentClinic => new DoctorClinic
         {
             Clinic = currentClinic,
             Doctor = existingDoctor
         }).ToList();
-        
+
         // Replacing
         existingDoctor.DoctorClinics = replacingDoctorClinics;
     }
+
+    public async Task AddSpecialties(Doctor doctor, IList<long> specialtyIds)
+    {
+        if (!specialtyIds.Any())
+            return;
+        var existingSpecialtyIds = doctor.DoctorMedicalSpecialties.Select(de => de.MedicalSpecialtyId).ToHashSet();
+        var newSpecialtyIds = specialtyIds.Except(existingSpecialtyIds).ToList();
+
+        if (!newSpecialtyIds.Any())
+            return;
+        var newSpecialties =
+            (await medicalSpecialtyRepository.ListMedicalSpecialtiesByIdListAsync(newSpecialtyIds)).Select(ms =>
+                new DoctorMedicalSpecialty
+                {
+                    MedicalSpecialty = ms,
+                    Doctor = doctor
+                });
+        await doctorMedicalSpecialtyRepository.AddRangeAsync(newSpecialties);
+    }
+    
 
     public async Task UpdateFirstClinic(Doctor existingDoctor, long clinicId)
     {

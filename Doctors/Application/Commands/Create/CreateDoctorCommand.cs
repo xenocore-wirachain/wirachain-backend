@@ -13,5 +13,6 @@ public class CreateDoctorCommand
     public string Password { get; set; }
     // public long ClinicId { get; set; } 
     public IList<long> ClinicIds { get; set; } = new List<long>();
+    public IList<long> MedicalSpecialtyIds { get; set; } = new List<long>();
     public UserType Type { get; set; }
 }
