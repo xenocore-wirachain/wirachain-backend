@@ -137,6 +137,8 @@ builder.Services.AddScoped<IMedicalSpecialtyFacade, MedicalSpecialtyFacade>();
 // -- MedicalTestClinicRepository
 builder.Services.AddScoped<IMedicalTestClinicRepository, MedicalTestClinicRepository>();
 builder.Services.AddScoped<IBaseRepository<MedicalTestClinic, Guid>, MedicalTestClinicRepository>();
+// -- DoctorMedicalSpecialty
+builder.Services.AddScoped<IDoctorMedicalSpecialtyRepository, DoctorMedicalSpecialtyRepository>();
 
 
 // Mapper

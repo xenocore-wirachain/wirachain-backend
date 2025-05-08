@@ -86,10 +86,14 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             existingDoctor.UpdatedAt = DateTime.Now;
             existingDoctor.Gender = doctor.Gender;
             
+            // Replace clinics
             await doctorFacade.ReplaceClinics(existingDoctor, doctor.ClinicIds);
             
+            // Replace specialties
+            await doctorFacade.ReplaceSpecialties(existingDoctor, doctor.MedicalSpecialtyIds);
+            
             doctorRepository.Update(existingDoctor);
-
+            
             await unitOfWork.CommitTransactionAsync();
             return new DoctorResponse(existingDoctor);
         }

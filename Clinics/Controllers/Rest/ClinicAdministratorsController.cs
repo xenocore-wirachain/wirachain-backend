@@ -5,11 +5,10 @@ using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Application.Commands;
 using wirachain_backend.Clinics.Application.Requests.Update;
+using wirachain_backend.Clinics.Application.Resources.Basic;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
-using wirachain_backend.Clinics.Resources.Basic;
 using wirachain_backend.Clinics.Resources.Show;
-using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Shared.Domain.Services.Communication;
 using CreateClinicAdministratorRequest = wirachain_backend.Clinics.Application.Requests.Create.CreateClinicAdministratorRequest;
 

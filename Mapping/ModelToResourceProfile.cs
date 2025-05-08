@@ -1,12 +1,12 @@
 using AutoMapper;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Show;
+using wirachain_backend.Clinics.Application.Requests.Update;
+using wirachain_backend.Clinics.Application.Resources.Basic;
 using wirachain_backend.Clinics.Application.Resources.Show;
 using wirachain_backend.Clinics.Domain.Models;
-using wirachain_backend.Clinics.Resources.Basic;
 using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Show;
-using wirachain_backend.Clinics.Resources.Update;
 using wirachain_backend.Doctors.Application.Resources.Show;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
@@ -31,6 +31,11 @@ public class ModelToResourceProfile : Profile
         CreateMap<Clinic, CreateClinicRequest>();
         CreateMap<Clinic, UpdateClinicRequest>();
         CreateMap<PageResult<Clinic>, PageResult<ClinicResource>>();
+        CreateMap<DoctorClinic, BasicClinicResource>()
+            .ForMember(dc => dc.Name, expression => expression.MapFrom(clinic => clinic.Clinic.Name))
+            .ForMember(dc => dc.Id, expression => expression.MapFrom(clinic => clinic.Clinic.Id))
+            .ForMember(dc => dc.Address, expression => expression.MapFrom(clinic => clinic.Clinic.Address))
+            .ForMember(dc => dc.Ruc, expression => expression.MapFrom(clinic => clinic.Clinic.Ruc));
 
         // Person
         CreateMap<Person, PersonResource>();
@@ -43,7 +48,9 @@ public class ModelToResourceProfile : Profile
         // Doctor
         CreateMap<Doctor, DoctorResource>()
             .ForMember(resource => resource.MedicalSpecialties,
-                expression => expression.MapFrom(doctor => doctor.DoctorMedicalSpecialties));
+                expression => expression.MapFrom(doctor => doctor.DoctorMedicalSpecialties))
+            .ForMember(resource => resource.Clinics,
+                expression => expression.MapFrom(doctor => doctor.DoctorClinics));
         CreateMap<PageResult<Doctor>, PageResult<DoctorResource>>();
 
         // ClinicAdministrator

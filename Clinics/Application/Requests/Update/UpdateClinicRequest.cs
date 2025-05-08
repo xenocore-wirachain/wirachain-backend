@@ -1,4 +1,4 @@
-namespace wirachain_backend.Clinics.Resources.Update;
+namespace wirachain_backend.Clinics.Application.Requests.Update;
 
 public class UpdateClinicRequest
 {

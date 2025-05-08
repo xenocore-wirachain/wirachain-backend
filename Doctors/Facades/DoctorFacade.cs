@@ -84,16 +84,41 @@ public class DoctorFacade(
 
         if (!newSpecialtyIds.Any())
             return;
+        
+        // Retrieving Specialties
         var newSpecialties =
             (await medicalSpecialtyRepository.ListMedicalSpecialtiesByIdListAsync(newSpecialtyIds)).Select(ms =>
                 new DoctorMedicalSpecialty
                 {
                     MedicalSpecialty = ms,
                     Doctor = doctor
-                });
+                }).ToList();
         await doctorMedicalSpecialtyRepository.AddRangeAsync(newSpecialties);
     }
-    
+
+    public async Task ReplaceSpecialties(Doctor doctor, IList<long> specialtyIds)
+    {
+        if (!specialtyIds.Any())
+            return;
+
+        // Retrieving Specialties
+        var replacingSpecialties = (await medicalSpecialtyRepository.ListMedicalSpecialtiesByIdListAsync(specialtyIds)).ToList();
+        if (!replacingSpecialties.Any())
+            return;
+        
+        // Selecting
+        var replacingDoctorMedicalSpecialties =
+            replacingSpecialties.Select(ms =>
+                new DoctorMedicalSpecialty
+                {
+                    MedicalSpecialty = ms,
+                    Doctor = doctor
+                }).ToList();
+        
+        // Replacing
+        doctor.DoctorMedicalSpecialties = replacingDoctorMedicalSpecialties;
+    }
+
 
     public async Task UpdateFirstClinic(Doctor existingDoctor, long clinicId)
     {

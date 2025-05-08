@@ -9,4 +9,5 @@ public interface IDoctorFacade
     Task AddClinics(Doctor existingDoctor, IList<long> clinicIds);
     Task ReplaceClinics(Doctor existingDoctor, IList<long> clinicIds);
     Task AddSpecialties(Doctor doctor, IList<long> specialtyIds);
+    Task ReplaceSpecialties(Doctor doctor, IList<long> specialtyIds);
 }

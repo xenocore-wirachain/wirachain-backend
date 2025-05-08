@@ -1,6 +1,4 @@
-using wirachain_backend.Auth.Resources.Show;
-
-namespace wirachain_backend.Clinics.Resources.Basic;
+namespace wirachain_backend.Clinics.Application.Resources.Basic;
 
 public class BasicClinicAdministratorResource
 {
