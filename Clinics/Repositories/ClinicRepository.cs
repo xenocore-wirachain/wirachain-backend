@@ -31,9 +31,11 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
         return pageResult;
     }
 
-    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int page, int pageSize, Guid adminId)
+    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int page, int pageSize, string searchTerm, Guid adminId)
     {
-        var query = DbSet.OrderBy(c => c.Id).Where(c => c.AdministratorId == adminId).AsQueryable();
+        var query = DbSet.OrderBy(c => c.Id)
+            .Where(c => c.AdministratorId == adminId && c.Name.ToLower().StartsWith(searchTerm.ToLower()))
+            .AsQueryable();
         var totalCount = await query.CountAsync();
         var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
         var pageResult = new PageResult<Clinic>

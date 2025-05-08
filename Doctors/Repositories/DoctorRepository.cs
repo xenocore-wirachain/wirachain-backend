@@ -47,16 +47,19 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
         return pageResult;
     }
 
-    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, Guid adminId)
+    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm,
+        Guid adminId)
     {
         var query = context.DoctorClinics
             .Where(dc => dc.Clinic.AdministratorId == adminId)
             .Include(doctorClinic => doctorClinic.Clinic)
             .Include(doctorClinic => doctorClinic.Doctor)
+            .Where(dc => dc.Doctor.FirstName.ToLower().StartsWith(searchTerm.ToLower()) || dc.Doctor.LastName.ToLower().StartsWith(searchTerm.ToLower()) ||
+                         dc.Doctor.User.Email.ToLower().StartsWith(searchTerm.ToLower()))
             .Select(dc => dc.Doctor)
             .Distinct()
             .AsQueryable();
-        
+
         var totalCount = await query.CountAsync();
         var items = query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
         var pageResult = new PageResult<Doctor>

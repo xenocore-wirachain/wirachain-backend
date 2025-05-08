@@ -32,10 +32,10 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
 
     [HttpGet("page/admin/{adminId:guid}")]
     public async Task<PageResult<DoctorResource>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
-        Guid adminId)
+        Guid adminId, [FromQuery] string? searchTerm = "")
     {
         return mapper.Map<PageResult<Doctor>, PageResult<DoctorResource>>(
-            await doctorService.PageByAdminIdAsync(pageIndex, pageSize, adminId));
+            await doctorService.PageByAdminIdAsync(pageIndex, pageSize, searchTerm!, adminId));
     }
 
     [HttpGet("{doctorId:guid}")]

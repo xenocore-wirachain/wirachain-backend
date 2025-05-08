@@ -123,9 +123,9 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         return await doctorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
     }
 
-    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, Guid adminId)
+    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId)
     {
-        return await doctorRepository.PageByAdminIdAsync(pageIndex, pageSize, adminId);
+        return await doctorRepository.PageByAdminIdAsync(pageIndex, pageSize, searchTerm, adminId);
     }
 
     public async Task<DoctorResponse> AssignDoctorToClinicAsync(Guid doctorId, long clinicId)
