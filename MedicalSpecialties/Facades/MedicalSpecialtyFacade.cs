@@ -9,11 +9,15 @@ public class MedicalSpecialtyFacade : IMedicalSpecialtyFacade
 {
     public MedicalSpecialty BuildMedicalSpecialtyFromCommand(CreateMedicalSpecialtyCommand command)
     {
-        throw new NotImplementedException();
+        var medicalSpecialty = new MedicalSpecialty
+        {
+            Name = command.Name,
+        };
+        return medicalSpecialty;
     }
 
     public void UpdateMedicalSpecialtyFromCommand(MedicalSpecialty medicalSpecialty, UpdateMedicalSpecialtyCommand command)
     {
-        throw new NotImplementedException();
+        medicalSpecialty.Name = command.Name;
     }
 }

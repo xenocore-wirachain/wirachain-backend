@@ -49,6 +49,7 @@ public class MedicalSpecialtyService(
         try
         {
             await unitOfWork.BeginTransactionAsync();
+            medicalSpecialtyFacade.UpdateMedicalSpecialtyFromCommand(existingMedicalSpecialty, medicalSpecialty);
             medicalSpecialtyRepository.Update(existingMedicalSpecialty);
             await unitOfWork.CommitTransactionAsync();
             return new MedicalSpecialtyResponse(existingMedicalSpecialty);

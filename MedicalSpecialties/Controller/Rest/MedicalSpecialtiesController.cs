@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.MedicalSpecialties.Application.Commands.Create;
 using wirachain_backend.MedicalSpecialties.Application.Commands.Update;
+using wirachain_backend.MedicalSpecialties.Application.Requests.Create;
+using wirachain_backend.MedicalSpecialties.Application.Requests.Update;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalSpecialties.Domain.Services;
@@ -24,17 +26,17 @@ public class MedicalSpecialtiesController(IMedicalSpecialtyService medicalSpecia
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateMedicalSpecialtyAsync([FromBody] MedicalSpecialty command)
+    public async Task<IActionResult> CreateMedicalSpecialtyAsync([FromBody] CreateMedicalSpecialtyRequest request)
     {
-        var mappedResult = mapper.Map<CreateMedicalSpecialtyCommand>(command);
+        var mappedResult = mapper.Map<CreateMedicalSpecialtyCommand>(request);
         var result = await medicalSpecialtyService.AddAsync(mappedResult);
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data)); 
     }
 
     [HttpPut("{medicalSpecialtyId:long}")]
-    public async Task<IActionResult> UpdateMedicalSpecialistAsync(long medicalSpecialtyId, [FromBody] MedicalSpecialty command)
+    public async Task<IActionResult> UpdateMedicalSpecialistAsync(long medicalSpecialtyId, [FromBody] UpdateMedicalSpecialtyRequest request)
     {
-        var mappedResult = mapper.Map<UpdateMedicalSpecialtyCommand>(command);
+        var mappedResult = mapper.Map<UpdateMedicalSpecialtyCommand>(request);
         var result = await medicalSpecialtyService.UpdateAsync(medicalSpecialtyId, mappedResult);
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
     }
