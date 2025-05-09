@@ -42,6 +42,7 @@ public class ModelToResourceProfile : Profile
 
         // MedicalTest
         CreateMap<MedicalTest, MedicalTestResource>();
+        CreateMap<PageResult<MedicalTest>, PageResult<MedicalTestResource>>();
         CreateMap<MedicalTestClinic, MedicalTestResource>()
             .ForMember(resource => resource.Name, expression => expression.MapFrom(clinic => clinic.MedicalTest.Name));
 
@@ -71,6 +72,7 @@ public class ModelToResourceProfile : Profile
 
         // MedicalSpecialty
         CreateMap<MedicalSpecialty, MedicalSpecialtyResource>();
+        CreateMap<PageResult<MedicalSpecialty>, PageResult<MedicalSpecialtyResource>>();
         CreateMap<DoctorMedicalSpecialty, MedicalSpecialtyResource>()
             .ForMember(resource => resource.Name,
                 expression => expression.MapFrom(specialty => specialty.MedicalSpecialty.Name))

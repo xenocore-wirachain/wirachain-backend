@@ -7,6 +7,6 @@ namespace wirachain_backend.Doctors.Domain.Repositories;
 public interface IDoctorRepository : IBaseRepository<Doctor, Guid>
 {
     Task<Doctor?> FindByEmailAsync(string email);
-    Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
+    Task<PageResult<Doctor>> PageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId);
 }

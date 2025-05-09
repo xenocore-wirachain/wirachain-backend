@@ -6,6 +6,7 @@ using wirachain_backend.MedicalTests.Domain.Repositories;
 using wirachain_backend.MedicalTests.Domain.Services;
 using wirachain_backend.MedicalTests.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalTests.Services;
 
@@ -15,6 +16,11 @@ public class MedicalTestService(
     IMedicalTestFacade medicalTestFacade,
     IUnitOfWork unitOfWork) : IMedicalTestService
 {
+    public async Task<PageResult<MedicalTest>> PageAsync(int pageIndex, int pageSize, string searchTerm)
+    {
+        return await medicalTestRepository.PageAsync(pageIndex, pageSize, searchTerm);
+    }
+
     public async Task<MedicalTestResponse> FindAsync(long id)
     {
         var existingMedicalTest = await medicalTestRepository.FindAsync(id);

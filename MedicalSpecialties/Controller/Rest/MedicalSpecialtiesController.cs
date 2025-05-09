@@ -7,8 +7,8 @@ using wirachain_backend.MedicalSpecialties.Application.Commands.Update;
 using wirachain_backend.MedicalSpecialties.Application.Requests.Create;
 using wirachain_backend.MedicalSpecialties.Application.Requests.Update;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
-using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalSpecialties.Domain.Services;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalSpecialties.Controller.Rest;
 
@@ -23,6 +23,12 @@ public class MedicalSpecialtiesController(IMedicalSpecialtyService medicalSpecia
     {
         var result = await medicalSpecialtyService.FindAsync(medicalSpecialtyId);
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
+    }
+
+    [HttpGet("page")]
+    public async Task<PageResult<MedicalSpecialtyResource>> PageMedicalSpecialtiesAsync(int pageIndex, int pageSize, string? searchTerm = "")
+    {
+        return mapper.Map<PageResult<MedicalSpecialtyResource>>(await medicalSpecialtyService.PageAsync(pageIndex, pageSize, searchTerm!));
     }
 
     [HttpPost]

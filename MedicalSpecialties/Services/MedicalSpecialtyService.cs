@@ -6,6 +6,7 @@ using wirachain_backend.MedicalSpecialties.Domain.Repositories;
 using wirachain_backend.MedicalSpecialties.Domain.Services;
 using wirachain_backend.MedicalSpecialties.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalSpecialties.Services;
 
@@ -78,5 +79,10 @@ public class MedicalSpecialtyService(
             await unitOfWork.RollbackTrasactionAsync();
             throw new ApplicationException(e.Message);
         }
+    }
+
+    public async Task<PageResult<MedicalSpecialty>> PageAsync(int pageIndex, int pageSize, string searchTerm)
+    {
+        return await medicalSpecialtyRepository.PageAsync(pageIndex, pageSize, searchTerm);
     }
 }

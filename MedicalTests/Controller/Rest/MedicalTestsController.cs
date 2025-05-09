@@ -8,6 +8,7 @@ using wirachain_backend.MedicalTests.Application.Requests.Create;
 using wirachain_backend.MedicalTests.Application.Requests.Update;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
 using wirachain_backend.MedicalTests.Domain.Services;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalTests.Controller.Rest;
 
@@ -23,25 +24,33 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
         var result = await medicalTestService.FindAsync(medicalTestId);
         return Ok(mapper.Map<MedicalTestResource>(result.Data));
     }
-    
+
+    [HttpGet("page")]
+    public async Task<PageResult<MedicalTestResource>> PageMedicalTestsAsync(int pageIndex, int pageSize,
+        string? searchTerm = "")
+    {
+        return mapper.Map<PageResult<MedicalTestResource>>(
+            await medicalTestService.PageAsync(pageIndex, pageSize, searchTerm!));
+    }
+
     [HttpPost]
-    public async Task<IActionResult> CreateMedicalTestAsync (CreateMedicalTestRequest request)
+    public async Task<IActionResult> CreateMedicalTestAsync(CreateMedicalTestRequest request)
     {
         var mappedResult = mapper.Map<CreateMedicalTestCommand>(request);
         var result = await medicalTestService.AddAsync(mappedResult);
         return Ok(mapper.Map<MedicalTestResource>(result.Data));
     }
-    
+
     [HttpPut("{medicalTestId:long}")]
-    public async Task<IActionResult> UpdateMedicalTestAsync (long medicalTestId, UpdateMedicalTestRequest request)
+    public async Task<IActionResult> UpdateMedicalTestAsync(long medicalTestId, UpdateMedicalTestRequest request)
     {
         var mappedResult = mapper.Map<UpdateMedicalTestCommand>(request);
         var result = await medicalTestService.UpdateAsync(medicalTestId, mappedResult);
         return Ok(mapper.Map<MedicalTestResource>(result.Data));
     }
-    
+
     [HttpDelete("{medicalTestId:long}")]
-    public async Task<IActionResult> RemoveMedicalTestAsync (long medicalTestId)
+    public async Task<IActionResult> RemoveMedicalTestAsync(long medicalTestId)
     {
         var result = await medicalTestService.RemoveAsync(medicalTestId);
         return Ok(mapper.Map<MedicalTestResource>(result.Data));

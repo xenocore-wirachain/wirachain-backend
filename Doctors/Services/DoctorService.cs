@@ -126,7 +126,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
 
     public async Task<PageResult<Doctor>> FindByPageAsync(int pageIndex, int pageSize, string searchTerm)
     {
-        return await doctorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
+        return await doctorRepository.PageAsync(pageIndex, pageSize, searchTerm);
     }
 
     public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId)

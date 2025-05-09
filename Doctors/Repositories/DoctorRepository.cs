@@ -27,7 +27,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<Doctor>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm)
+    public async Task<PageResult<Doctor>> PageAsync(int pageIndex, int pageSize, string searchTerm)
     {
         var query = DbSet
             .Where(doctor => doctor.FirstName.Contains(searchTerm!) || doctor.LastName.Contains(searchTerm!) ||
@@ -55,7 +55,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .Include(doctorClinic => doctorClinic.Clinic)
             .Include(doctorClinic => doctorClinic.Doctor)
             .Where(dc => dc.Doctor.FirstName.ToLower().StartsWith(searchTerm.ToLower()) || dc.Doctor.LastName.ToLower().StartsWith(searchTerm.ToLower()) ||
-                         dc.Doctor.User.Email.ToLower().StartsWith(searchTerm.ToLower()))
+                         dc.Doctor.User.Email.ToLower().Contains(searchTerm.ToLower()))
             .Select(dc => dc.Doctor)
             .Distinct()
             .AsQueryable();
