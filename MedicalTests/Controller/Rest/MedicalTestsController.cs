@@ -6,6 +6,7 @@ using wirachain_backend.MedicalTests.Application.Commands.Create;
 using wirachain_backend.MedicalTests.Application.Commands.Update;
 using wirachain_backend.MedicalTests.Application.Requests.Create;
 using wirachain_backend.MedicalTests.Application.Requests.Update;
+using wirachain_backend.MedicalTests.Application.Resources.Basic;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
 using wirachain_backend.MedicalTests.Domain.Services;
 using wirachain_backend.Shared.Domain.Services.Communication;
@@ -26,10 +27,10 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
     }
 
     [HttpGet("page")]
-    public async Task<PageResult<MedicalTestResource>> PageMedicalTestsAsync(int pageIndex, int pageSize,
+    public async Task<PageResult<BasicMedicalTestResource>> PageMedicalTestsAsync(int pageIndex, int pageSize,
         string? searchTerm = "")
     {
-        return mapper.Map<PageResult<MedicalTestResource>>(
+        return mapper.Map<PageResult<BasicMedicalTestResource>>(
             await medicalTestService.PageAsync(pageIndex, pageSize, searchTerm!));
     }
 

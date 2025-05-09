@@ -11,6 +11,7 @@ using wirachain_backend.Doctors.Application.Resources.Show;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
+using wirachain_backend.MedicalTests.Application.Resources.Basic;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Application.Resources.Show;
@@ -42,7 +43,9 @@ public class ModelToResourceProfile : Profile
 
         // MedicalTest
         CreateMap<MedicalTest, MedicalTestResource>();
+        CreateMap<MedicalTest, BasicMedicalTestResource>();
         CreateMap<PageResult<MedicalTest>, PageResult<MedicalTestResource>>();
+        CreateMap<PageResult<MedicalTest>, PageResult<BasicMedicalTestResource>>();
         CreateMap<MedicalTestClinic, MedicalTestResource>()
             .ForMember(resource => resource.Name, expression => expression.MapFrom(clinic => clinic.MedicalTest.Name));
 
