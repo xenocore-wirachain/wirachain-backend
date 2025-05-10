@@ -24,4 +24,9 @@ public class MedicalTestRepository(AppDbContext context) : BaseRepository<Medica
             Results = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync()
         };
     }
+
+    public async Task<IEnumerable<MedicalTest>> ListByListMedicalTestId(IList<long> medicalTestIds)
+    {
+        return await DbSet.Where(mt => medicalTestIds.Contains(mt.Id)).ToListAsync();
+    }
 }

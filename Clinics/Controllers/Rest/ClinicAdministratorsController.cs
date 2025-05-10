@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Application.Resources.Basic;
 using wirachain_backend.Clinics.Domain.Models;

@@ -52,9 +52,9 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             };
 
             // Assigning Clinics
-            await doctorFacade.AddClinics(newDoctor, doctor.ClinicIds);
+            await doctorFacade.AddClinicsAsync(newDoctor, doctor.ClinicIds);
             // Adding Specialty
-            await doctorFacade.AddSpecialties(newDoctor, doctor.MedicalSpecialtyIds);
+            await doctorFacade.AddSpecialtiesAsync(newDoctor, doctor.MedicalSpecialtyIds);
             
             await doctorRepository.AddAsync(newDoctor);
 
@@ -87,10 +87,10 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             existingDoctor.Gender = doctor.Gender;
             
             // Replace clinics
-            await doctorFacade.ReplaceClinics(existingDoctor, doctor.ClinicIds);
+            await doctorFacade.ReplaceClinicsAsync(existingDoctor, doctor.ClinicIds);
             
             // Replace specialties
-            await doctorFacade.ReplaceSpecialties(existingDoctor, doctor.MedicalSpecialtyIds);
+            await doctorFacade.ReplaceSpecialtiesAsync(existingDoctor, doctor.MedicalSpecialtyIds);
             
             doctorRepository.Update(existingDoctor);
             

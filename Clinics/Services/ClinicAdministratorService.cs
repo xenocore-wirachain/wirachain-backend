@@ -5,6 +5,7 @@ using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;

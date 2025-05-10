@@ -26,7 +26,7 @@ public class DoctorFacade(
         });
     }
 
-    public async Task AddClinics(Doctor doctor, IList<long> clinicIds)
+    public async Task AddClinicsAsync(Doctor doctor, IList<long> clinicIds)
     {
         Console.WriteLine($"Counting is {clinicIds.Count}");
         if (!clinicIds.Any())
@@ -54,7 +54,7 @@ public class DoctorFacade(
         await doctorClinicRepository.AddRangeAsync(doctorClinics);
     }
 
-    public async Task ReplaceClinics(Doctor existingDoctor, IList<long> clinicIds)
+    public async Task ReplaceClinicsAsync(Doctor existingDoctor, IList<long> clinicIds)
     {
         if (!clinicIds.Any())
             return;
@@ -75,7 +75,7 @@ public class DoctorFacade(
         existingDoctor.DoctorClinics = replacingDoctorClinics;
     }
 
-    public async Task AddSpecialties(Doctor doctor, IList<long> specialtyIds)
+    public async Task AddSpecialtiesAsync(Doctor doctor, IList<long> specialtyIds)
     {
         if (!specialtyIds.Any())
             return;
@@ -96,7 +96,7 @@ public class DoctorFacade(
         await doctorMedicalSpecialtyRepository.AddRangeAsync(newSpecialties);
     }
 
-    public async Task ReplaceSpecialties(Doctor doctor, IList<long> specialtyIds)
+    public async Task ReplaceSpecialtiesAsync(Doctor doctor, IList<long> specialtyIds)
     {
         if (!specialtyIds.Any())
             return;

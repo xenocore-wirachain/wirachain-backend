@@ -1,6 +1,4 @@
-using wirachain_backend.Clinics.Domain.Models;
-
-namespace wirachain_backend.Clinics.Resources.Create;
+namespace wirachain_backend.Clinics.Application.Requests.Create;
 
 public class CreateClinicRequest
 {
@@ -8,4 +6,5 @@ public class CreateClinicRequest
     public string Address { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public Guid AdministratorId { get; set; }
+    public IList<long> MedicalTestIds { get; set; } = new List<long>();
 }

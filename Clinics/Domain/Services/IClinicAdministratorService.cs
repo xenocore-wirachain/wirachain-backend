@@ -1,10 +1,10 @@
 using wirachain_backend.Auth.Domain.Services.Communication;
 using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Requests.Create;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services.Communication;
-using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Clinics.Domain.Services;

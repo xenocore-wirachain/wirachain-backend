@@ -8,5 +8,6 @@ public class UpdateClinicAdministratorRequest
     public string LastName { get; set; } = string.Empty;
     public string Gender { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
-    public UpdateUserRequest User { get; set; }
+    public UpdateUserRequest User { get; set; } = null!;
+    public IList<long> MedicalTestIds { get; set; } = new List<long>();
 }

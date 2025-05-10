@@ -39,7 +39,7 @@ public class MedicalTestService(
             var newMedicalTest = medicalTestFacade.BuildMedicalTestFromCommand(command);
             
             await medicalTestRepository.AddAsync(newMedicalTest);
-            await unitOfWork.RollbackTrasactionAsync();
+            await unitOfWork.CommitTransactionAsync();
             return new MedicalTestResponse(newMedicalTest);
         }
         catch (Exception e)
@@ -104,5 +104,10 @@ public class MedicalTestService(
     public async Task<IEnumerable<MedicalTest>> ListMedicalTestsByAdministratorIdAsync(Guid administratorId)
     {
         return await medicalTestClinicRepository.ListAllByClinicAdministratorIdAsync(administratorId);
+    }
+
+    public async Task<PageResult<MedicalTest>> PageByAdministratorIdAndClinicIdAsync(long clinicId, Guid administratorId, int pageIndex, int pageSize, string searchTerm)
+    {
+        return await medicalTestClinicRepository.PageByAdministratorIdAndClinicIdAsync(clinicId, administratorId, pageIndex, pageSize, searchTerm);
     }
 }

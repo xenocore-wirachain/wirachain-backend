@@ -39,7 +39,7 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
     {
         var mappedResult = mapper.Map<CreateMedicalTestCommand>(request);
         var result = await medicalTestService.AddAsync(mappedResult);
-        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+        return Ok(mapper.Map<BasicMedicalTestResource>(result.Data));
     }
 
     [HttpPut("{medicalTestId:long}")]
@@ -58,9 +58,9 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
     }
 
     [HttpGet("administrator/{administratorId:guid}")]
-    public async Task<IEnumerable<MedicalTestResource>> GetMedicalTestAdministratorAsync(Guid administratorId)
+    public async Task<IEnumerable<BasicMedicalTestResource>> GetMedicalTestAdministratorAsync(Guid administratorId)
     {
-        return mapper.Map<IEnumerable<MedicalTestResource>>(
+        return mapper.Map<IEnumerable<BasicMedicalTestResource>>(
             await medicalTestService.ListMedicalTestsByAdministratorIdAsync(administratorId));
     }
 
@@ -68,5 +68,12 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
     public async Task<IEnumerable<MedicalTestResource>> GetMedicalTestListAsync()
     {
         return mapper.Map<IEnumerable<MedicalTestResource>>(await medicalTestService.ListAllAsync());
+    }
+
+    [HttpGet("page/clinic/{clinicId:long}/administrator/{administratorId:guid}")]
+    public async Task<PageResult<BasicMedicalTestResource>> PageMedicalTestClinicAsync([FromRoute] long clinicId,
+        [FromRoute] Guid administratorId, [FromQuery] int pageIndex, [FromQuery] int pageSize, [FromQuery] string? searchTerm = "")
+    {
+        return mapper.Map<PageResult<BasicMedicalTestResource>>(await medicalTestService.PageByAdministratorIdAndClinicIdAsync(clinicId, administratorId, pageIndex, pageSize, searchTerm));
     }
 }

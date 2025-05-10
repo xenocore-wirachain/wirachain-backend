@@ -2,11 +2,13 @@ using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using wirachain_backend.Clinics.Application.Commands.Create;
+using wirachain_backend.Clinics.Application.Commands.Update;
+using wirachain_backend.Clinics.Application.Requests.Create;
 using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Application.Resources.Show;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
-using wirachain_backend.Clinics.Resources.Create;
 using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
@@ -55,7 +57,7 @@ public class ClinicsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateClinicById([FromBody] CreateClinicRequest createClinic)
     {
-        var mappedClinic = _mapper.Map<Clinic>(createClinic);
+        var mappedClinic = _mapper.Map<CreateClinicCommand>(createClinic);
         var result = await _clinicService.AddAsync(mappedClinic);
         if (!result.Success)
             return BadRequest(result.Message);
@@ -66,7 +68,7 @@ public class ClinicsController : ControllerBase
     public async Task<IActionResult> UpdateClinicById([FromRoute] long id,
         [FromBody] UpdateClinicRequest updatedClinic)
     {
-        var mappedClinic = _mapper.Map<Clinic>(updatedClinic);
+        var mappedClinic = _mapper.Map<UpdateClinicCommand>(updatedClinic);
         var result = await _clinicService.UpdateAsync(id, mappedClinic);
         if (!result.Success)
             return BadRequest(result.Message);

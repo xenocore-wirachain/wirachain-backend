@@ -1,7 +1,7 @@
 using wirachain_backend.Auth.Application.Commands;
 using wirachain_backend.Shared.Domain.Enumerations;
 
-namespace wirachain_backend.Clinics.Application.Commands;
+namespace wirachain_backend.Clinics.Application.Commands.Create;
 
 public class CreateClinicAdministratorCommand
 {

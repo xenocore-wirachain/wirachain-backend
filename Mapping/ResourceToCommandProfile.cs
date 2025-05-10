@@ -4,7 +4,10 @@ using wirachain_backend.Auth.Application.Commands.Update;
 using wirachain_backend.Auth.Application.Requests.Update;
 using wirachain_backend.Auth.Resources.Create;
 using wirachain_backend.Clinics.Application.Commands;
+using wirachain_backend.Clinics.Application.Commands.Create;
+using wirachain_backend.Clinics.Application.Commands.Update;
 using wirachain_backend.Clinics.Application.Requests.Create;
+using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Doctors.Application.Requests.Update;
 using wirachain_backend.MedicalSpecialties.Application.Commands.Create;
 using wirachain_backend.MedicalSpecialties.Application.Commands.Update;
@@ -43,5 +46,10 @@ public class ResourceToCommandProfile : Profile
         // MedicalSpecialty
         CreateMap<CreateMedicalSpecialtyRequest, CreateMedicalSpecialtyCommand>();
         CreateMap<UpdateMedicalSpecialtyRequest, UpdateMedicalSpecialtyCommand>();
+        
+        // Clinic
+        CreateMap<CreateClinicRequest, CreateClinicCommand>();
+        CreateMap<UpdateClinicRequest, UpdateClinicCommand>();
+        
     }
 }
