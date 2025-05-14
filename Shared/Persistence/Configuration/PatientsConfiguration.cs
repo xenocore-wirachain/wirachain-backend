@@ -23,7 +23,7 @@ public static partial class AppDbContextConfiguration
     public static ModelBuilder SetPatientsRelations(this ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Patient>()
-            .HasMany(p => p.PatientClinics)
+            .HasMany(p => p.PatientClinicPermissions)
             .WithOne(p => p.Patient)
             .HasForeignKey(p => p.PatientId);
         return modelBuilder;

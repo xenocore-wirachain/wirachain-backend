@@ -30,6 +30,13 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
             await doctorService.FindByPageAsync(pageIndex, pageSize, searchTerm!));
     }
 
+    [HttpPost("{doctorId:guid}/clinic/{clinicId:long}/patient/{patientId:guid}")]
+    public async Task<IActionResult> RequestPatientPermissionAsync(Guid doctorId, long clinicId, Guid patientId)
+    {
+        await doctorService.RequestPatientPermissionAsync(doctorId, clinicId, patientId);
+        return Ok(new { message = "Doctor permission granted" });
+    }
+
     [HttpGet("page/admin/{adminId:guid}")]
     public async Task<PageResult<DoctorResource>> FindByPageAsync([FromQuery] int pageIndex, [FromQuery] int pageSize,
         Guid adminId, [FromQuery] string? searchTerm = "")

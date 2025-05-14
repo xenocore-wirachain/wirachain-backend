@@ -66,4 +66,11 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         var result = await patientService.RemoveAsync(patientId);
         return Ok(mapper.Map<PatientResource>(result.Data));
     }
+    
+    [HttpPost("{patientId:guid}/clinic/{clinicId:long}")]
+    public async Task<IActionResult> AssignPatientToClinic(Guid patientId, long clinicId)
+    {
+        await patientService.GrantAccessToClinicAsync(patientId, clinicId);
+        return Ok(new { Message = "Patient assigned to clinic." });
+    }
 }

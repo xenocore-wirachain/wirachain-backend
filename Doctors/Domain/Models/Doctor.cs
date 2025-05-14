@@ -13,4 +13,5 @@ public class Doctor : Person
     
     public IList<DoctorClinic> DoctorClinics { get; set; } = new List<DoctorClinic>();
     public IList<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; } = new List<DoctorMedicalSpecialty>();
+    public IList<PatientClinicPermission> PatientClinicsPermissions { get; set; } = new List<PatientClinicPermission>();
 }

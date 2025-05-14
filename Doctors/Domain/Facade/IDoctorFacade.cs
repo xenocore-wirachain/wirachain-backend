@@ -10,4 +10,5 @@ public interface IDoctorFacade
     Task ReplaceClinicsAsync(Doctor existingDoctor, IList<long> clinicIds);
     Task AddSpecialtiesAsync(Doctor doctor, IList<long> specialtyIds);
     Task ReplaceSpecialtiesAsync(Doctor doctor, IList<long> specialtyIds);
+    Task RequestPatientPermissionAsync(Doctor existingDoctor, long clinicId, Guid patientId);
 }

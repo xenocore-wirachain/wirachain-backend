@@ -1,13 +1,15 @@
 using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
 using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Shared.Domain.Enumerations;
 
-namespace wirachain_backend.Patients.Facade;
+namespace wirachain_backend.Patients.Facades;
 
-public class PatientFacade : IPatientFacade
+public class PatientFacade(IClinicRepository clinicRepository) : IPatientFacade
 {
 
 
@@ -41,5 +43,18 @@ public class PatientFacade : IPatientFacade
             }
         };
         return newPatient;
+    }
+
+    public async Task GrantAccessToClinicAsync(Patient patient, long clinicId)
+    {
+        var existingClient = await clinicRepository.FindAsync(clinicId);
+        if (existingClient is null)
+            throw new KeyNotFoundException($"Clinic with id {clinicId} does not exist");
+        
+        patient.PatientClinicPermissions.Add(new PatientClinicPermission
+        {
+            Clinic = existingClient,
+            IsRequired = false // Just when doctors requires it.
+        });
     }
 }

@@ -9,5 +9,5 @@ public class Patient : Person
     // Foreign Key
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;
-    public IList<PatientClinic> PatientClinics { get; set; } = new List<PatientClinic>();
+    public IList<PatientClinicPermission> PatientClinicPermissions { get; set; } = new List<PatientClinicPermission>();
 }

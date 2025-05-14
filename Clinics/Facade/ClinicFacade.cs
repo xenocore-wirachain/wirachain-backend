@@ -46,12 +46,12 @@ public class ClinicFacade(
         var existingPatient = await patientRepository.FindAsync(patientId);
         if (existingPatient is null)
             throw new KeyNotFoundException("Patient not found");
-        var newPatientClinic = new PatientClinic
+        var newPatientClinic = new PatientClinicPermission
         {
             Clinic = clinic,
             Patient = existingPatient,
         };
-        clinic.PatientClinics.Add(newPatientClinic);
+        clinic.PatientClinicsPermissions.Add(newPatientClinic);
     }
 
     public async Task AddMedicalTestsAsync(Clinic clinic, IList<long> medicalTestIds)

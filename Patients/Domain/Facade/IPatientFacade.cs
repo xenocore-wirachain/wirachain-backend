@@ -9,4 +9,5 @@ public interface IPatientFacade
 {
     void UpdatePatientFromCommand(Patient existingPatient, UpdatePatientCommand command);
     Patient BuildPatientFromCommand(CreatePatientCommand command);
+    Task GrantAccessToClinicAsync(Patient patient, long clinicId);
 }

@@ -11,7 +11,7 @@ public class Clinic
     
     // Relations (Multiple)
     public IList<DoctorClinic> DoctorClinics { get; set; } = new List<DoctorClinic>();
-    public IList<PatientClinic> PatientClinics { get; set; } = new List<PatientClinic>();
+    public IList<PatientClinicPermission> PatientClinicsPermissions { get; set; } = new List<PatientClinicPermission>();
     public IList<MedicalTestClinic> MedicalTestClinics { get; set; } = new List<MedicalTestClinic>();
     
     // Foreign

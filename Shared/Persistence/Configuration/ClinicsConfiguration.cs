@@ -14,9 +14,9 @@ public static partial class AppDbContextConfiguration
         
         modelBuilder.Entity<ClinicAdministrator>().ToTable("ClinicAdministrators");
         
-        modelBuilder.Entity<PatientClinic>().ToTable("PatientClinics");
-        modelBuilder.Entity<PatientClinic>().HasKey(pc => pc.Id);
-        modelBuilder.Entity<PatientClinic>().Property(pc => pc.Id).ValueGeneratedOnAdd();
+        modelBuilder.Entity<PatientClinicPermission>().ToTable("PatientClinicPermissions");
+        modelBuilder.Entity<PatientClinicPermission>().HasKey(pc => pc.Id);
+        modelBuilder.Entity<PatientClinicPermission>().Property(pc => pc.Id).ValueGeneratedOnAdd();
         
         
         return modelBuilder;
@@ -30,7 +30,7 @@ public static partial class AppDbContextConfiguration
             .HasForeignKey(c => c.ClinicId);
         
         modelBuilder.Entity<Clinic>()
-            .HasMany(c => c.PatientClinics)
+            .HasMany(c => c.PatientClinicsPermissions)
             .WithOne(c => c.Clinic)
             .HasForeignKey(c => c.ClinicId);
         

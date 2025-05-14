@@ -4,7 +4,6 @@ using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
-using wirachain_backend.Patients.Facade;
 using wirachain_backend.People.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
@@ -19,7 +18,7 @@ public class AppDbContext : DbContext
     public DbSet<DoctorClinic> DoctorClinics { get; set; }
     public DbSet<Doctor> Doctors { get; set; }
     public DbSet<Patient> Patients { get; set; }
-    public DbSet<PatientClinic> PatientClinics { get; set; }
+    public DbSet<PatientClinicPermission> PatientClinicPermissions { get; set; }
     public DbSet<MedicalTest> MedicalTests { get; set; }
     public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
     public DbSet<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; }

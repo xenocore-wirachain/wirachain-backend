@@ -18,4 +18,5 @@ public interface IDoctorService
     Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId);
     Task<DoctorResponse> AssignDoctorToClinicAsync(Guid doctorId, long clinicId);
     Task ChangePasswordAsync(Guid doctorId, PatchPasswordRequest patchPasswordRequest);
+    Task RequestPatientPermissionAsync(Guid doctorId, long clinicId, Guid patientId);
 }

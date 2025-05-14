@@ -168,4 +168,23 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             throw new ApplicationException($"{e.Message}");
         }
     }
+
+    public async Task RequestPatientPermissionAsync(Guid doctorId, long clinicId, Guid patientId)
+    {
+        var existingDoctor = await doctorRepository.FindAsync(doctorId);
+        if(existingDoctor is null)
+            throw new KeyNotFoundException("Doctor not found");
+       
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            await doctorFacade.RequestPatientPermissionAsync(existingDoctor, clinicId, patientId);
+            await unitOfWork.CommitTransactionAsync();
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
 }

@@ -14,5 +14,6 @@ public interface IPatientService
     Task<PatientResponse> UpdateAsync(Guid id, UpdatePatientCommand command);
     Task<PatientResponse> RemoveAsync(Guid id);
     Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId ,string searchTerm);
-    
+    Task<PatientResponse> GrantAccessToClinicAsync(Guid patientId, long clinicId);
+
 }

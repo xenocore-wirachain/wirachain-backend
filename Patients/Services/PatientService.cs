@@ -42,6 +42,7 @@ public class PatientService(
             var newPatient = patientFacade.BuildPatientFromCommand(command);
 
             await patientRepository.AddAsync(newPatient);
+            
             await unitOfWork.CommitTransactionAsync();
             return new PatientResponse(newPatient);
         }
@@ -99,5 +100,24 @@ public class PatientService(
         string searchTerm)
     {
         return await patientClinicRepository.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+    }
+
+    public async Task<PatientResponse> GrantAccessToClinicAsync(Guid patientId, long clinicId)
+    {
+        var exitingPatient = await patientRepository.FindAsync(patientId);
+        if (exitingPatient is null)
+            throw new KeyNotFoundException("Patient not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            await patientFacade.GrantAccessToClinicAsync(exitingPatient, clinicId);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(exitingPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
     }
 }

@@ -9,7 +9,7 @@ using wirachain_backend.Shared.Persistence.Repositories;
 namespace wirachain_backend.Clinics.Repositories;
 
 public class PatientClinicRepository(AppDbContext context)
-    : BaseRepository<PatientClinic, Guid>(context), IPatientClinicRepository
+    : BaseRepository<PatientClinicPermission, Guid>(context), IPatientClinicRepository
 {
     public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
         string searchTerm)

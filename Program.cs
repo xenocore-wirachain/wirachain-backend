@@ -37,7 +37,7 @@ using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Services;
-using wirachain_backend.Patients.Facade;
+using wirachain_backend.Patients.Facades;
 using wirachain_backend.Patients.Repositories;
 using wirachain_backend.Patients.Services;
 using wirachain_backend.People.Domain.Models;
@@ -127,7 +127,7 @@ builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientFacade, PatientFacade>();
 // -- PatientClinic
 builder.Services.AddScoped<IPatientClinicRepository, PatientClinicRepository>();
-builder.Services.AddScoped<IBaseRepository<PatientClinic, Guid>, PatientClinicRepository>();
+builder.Services.AddScoped<IBaseRepository<PatientClinicPermission, Guid>, PatientClinicRepository>();
 // -- MedicalTest
 builder.Services.AddScoped<IMedicalTestRepository, MedicalTestRepository>();
 builder.Services.AddScoped<IBaseRepository<MedicalTest, long>, MedicalTestRepository>();

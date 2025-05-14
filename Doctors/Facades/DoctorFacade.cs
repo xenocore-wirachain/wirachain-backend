@@ -5,10 +5,12 @@ using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.MedicalSpecialties.Domain.Repositories;
+using wirachain_backend.Patients.Domain.Repositories;
 
 namespace wirachain_backend.Doctors.Facades;
 
 public class DoctorFacade(
+    IPatientRepository patientRepository,
     IClinicRepository clinicRepository,
     IDoctorClinicRepository doctorClinicRepository,
     IMedicalSpecialtyRepository medicalSpecialtyRepository,
@@ -117,6 +119,22 @@ public class DoctorFacade(
         
         // Replacing
         doctor.DoctorMedicalSpecialties = replacingDoctorMedicalSpecialties;
+    }
+
+    public async Task RequestPatientPermissionAsync(Doctor existingDoctor, long clinicId, Guid patientId)
+    {
+        var existingClinic = await clinicRepository.FindAsync(clinicId);
+        if(existingClinic is null)
+            throw new KeyNotFoundException("Clinic not found");
+        var existingPatient = await patientRepository.FindAsync(patientId);
+        if (existingPatient is null)
+            throw new KeyNotFoundException("Patient not found");
+        existingDoctor.PatientClinicsPermissions.Add(new PatientClinicPermission
+        {
+            Clinic = existingClinic,
+            Patient = existingPatient,
+            IsRequired = true
+        });
     }
 
 
