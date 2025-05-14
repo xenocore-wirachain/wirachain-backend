@@ -1,3 +1,4 @@
+using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
 using wirachain_backend.Patients.Domain.Facade;
@@ -11,12 +12,16 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Patients.Services;
 
-public class PatientService(IPatientRepository patientRepository, IPatientFacade patientFacade, IUnitOfWork unitOfWork)
+public class PatientService(
+    IPatientRepository patientRepository,
+    IPatientClinicRepository patientClinicRepository,
+    IPatientFacade patientFacade,
+    IUnitOfWork unitOfWork)
     : IPatientService
 {
     public async Task<PageResult<Patient>> PageBySearchTermAsync(int pageIndex, int pageSize, string searchTerm)
     {
-        return await patientRepository.PageBySearchTermAsync(pageIndex, pageSize, searchTerm);
+        return await patientRepository.PageAsync(pageIndex, pageSize, searchTerm);
     }
 
     public async Task<PatientResponse> FindAsync(Guid id)
@@ -32,10 +37,10 @@ public class PatientService(IPatientRepository patientRepository, IPatientFacade
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            
+
             // Building Patient
             var newPatient = patientFacade.BuildPatientFromCommand(command);
-            
+
             await patientRepository.AddAsync(newPatient);
             await unitOfWork.CommitTransactionAsync();
             return new PatientResponse(newPatient);
@@ -59,7 +64,7 @@ public class PatientService(IPatientRepository patientRepository, IPatientFacade
             // Updating Patient
             patientFacade.UpdatePatientFromCommand(existingPatient, command);
             // existingPatient.FirstName = command.FirstName;
-            
+
             patientRepository.Update(existingPatient);
             await unitOfWork.CommitTransactionAsync();
             return new PatientResponse(existingPatient);
@@ -88,5 +93,11 @@ public class PatientService(IPatientRepository patientRepository, IPatientFacade
             await unitOfWork.RollbackTrasactionAsync();
             throw new ApplicationException(e.Message);
         }
+    }
+
+    public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
+        string searchTerm)
+    {
+        return await patientClinicRepository.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
     }
 }

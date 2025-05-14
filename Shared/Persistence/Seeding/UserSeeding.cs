@@ -31,6 +31,14 @@ public class UserSeeding : IEntityTypeConfiguration<User>
             Phone = "+6198231432",
             Type = UserType.Patient,
             HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234")
+        },
+        new User {
+            Id = new Guid("07b72623-c691-4ecb-b7cf-fbea997acb8e"),
+            Name = "Leonardo Grau",
+            Email = "leonardo.grau@outlook.com",
+            Phone = "+6198231432",
+            Type = UserType.Patient,
+            HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234")
         });
     }
 }

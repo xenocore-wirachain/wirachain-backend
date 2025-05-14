@@ -1,6 +1,7 @@
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
 using wirachain_backend.Patients.Domain.Models;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Patients.Domain.Facade;
 

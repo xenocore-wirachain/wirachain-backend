@@ -14,6 +14,7 @@ using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Application.Resources.Basic;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
 using wirachain_backend.MedicalTests.Domain.Models;
+using wirachain_backend.Patients.Application.Resources.Basic;
 using wirachain_backend.Patients.Application.Resources.Show;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.People.Domain.Models;
@@ -59,7 +60,7 @@ public class ModelToResourceProfile : Profile
             .ForMember(resource => resource.Clinics,
                 expression => expression.MapFrom(doctor => doctor.DoctorClinics));
         CreateMap<PageResult<Doctor>, PageResult<DoctorResource>>();
-
+        
         // ClinicAdministrator
         CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
         CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
@@ -74,7 +75,9 @@ public class ModelToResourceProfile : Profile
 
         // Patient
         CreateMap<Patient, PatientResource>();
+        CreateMap<Patient, BasicPatientResource>();
         CreateMap<PageResult<Patient>, PageResult<PatientResource>>();
+        CreateMap<PageResult<Patient>, PageResult<BasicPatientResource>>();
 
         // MedicalSpecialty
         CreateMap<MedicalSpecialty, MedicalSpecialtyResource>();

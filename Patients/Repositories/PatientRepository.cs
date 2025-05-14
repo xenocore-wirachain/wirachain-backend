@@ -17,7 +17,7 @@ public class PatientRepository(AppDbContext context) : BaseRepository<Patient, G
             .FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<Patient>> PageBySearchTermAsync(int pageIndex, int pageSize, string searchTerm)
+    public async Task<PageResult<Patient>> PageAsync(int pageIndex, int pageSize, string searchTerm)
     {
         var query = DbSet.Where(patient =>
                 patient.FirstName.Contains(searchTerm) || patient.LastName.Contains(searchTerm))
@@ -32,4 +32,5 @@ public class PatientRepository(AppDbContext context) : BaseRepository<Patient, G
             Results = items
         };
     }
+    
 }

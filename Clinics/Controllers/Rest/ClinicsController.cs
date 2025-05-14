@@ -7,6 +7,7 @@ using wirachain_backend.Clinics.Application.Commands.Update;
 using wirachain_backend.Clinics.Application.Requests.Create;
 using wirachain_backend.Clinics.Application.Requests.Update;
 using wirachain_backend.Clinics.Application.Resources.Show;
+using wirachain_backend.Clinics.Application.ViewModels;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services;
 using wirachain_backend.Clinics.Resources.Show;
@@ -73,6 +74,20 @@ public class ClinicsController : ControllerBase
         if (!result.Success)
             return BadRequest(result.Message);
         return Ok(_mapper.Map<Clinic, ClinicResource>(result.Data!));
+    }
+
+    [HttpPost("{clinicId:long}/patient/{patientId:guid}")]
+    public async Task<IActionResult> AssignPatientToClinic(long clinicId, Guid patientId)
+    {
+        await _clinicService.AssignPatientToClinicAsync(clinicId, patientId);
+        return Ok(new { Message = "Patient assigned to clinic." });
+    }
+
+    [HttpGet("patient/{patientId:guid}")]
+    public async Task<PageResult<ClinicsWithStatusViewModel>> GetClinicById([FromQuery] int pageIndex, int pageSize,
+        [FromRoute] Guid patientId, string? searchTerm = "")
+    {
+        return await _clinicService.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm!);
     }
 
     [HttpDelete("{id:long}")]

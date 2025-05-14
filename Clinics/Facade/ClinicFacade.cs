@@ -6,10 +6,12 @@ using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.MedicalTests.Domain.Repositories;
+using wirachain_backend.Patients.Domain.Repositories;
 
 namespace wirachain_backend.Clinics.Facade;
 
 public class ClinicFacade(
+    IPatientRepository patientRepository,
     IMedicalTestClinicRepository medicalTestClinicRepository,
     IClinicAdministratorRepository administratorRepository,
     IMedicalTestRepository medicalTestRepository)
@@ -37,6 +39,19 @@ public class ClinicFacade(
         if (administrator is null)
             throw new KeyNotFoundException("Administrator not found");
         clinic.Administrator = administrator;
+    }
+
+    public async Task AssignPatientToClinicAsync(Clinic clinic, Guid patientId)
+    {
+        var existingPatient = await patientRepository.FindAsync(patientId);
+        if (existingPatient is null)
+            throw new KeyNotFoundException("Patient not found");
+        var newPatientClinic = new PatientClinic
+        {
+            Clinic = clinic,
+            Patient = existingPatient,
+        };
+        clinic.PatientClinics.Add(newPatientClinic);
     }
 
     public async Task AddMedicalTestsAsync(Clinic clinic, IList<long> medicalTestIds)

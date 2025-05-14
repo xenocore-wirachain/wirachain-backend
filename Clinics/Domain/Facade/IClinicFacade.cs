@@ -11,4 +11,5 @@ public interface IClinicFacade
     Task AddMedicalTestsAsync(Clinic clinic, IList<long> medicalTestIds);
     Task ReplaceMedicalTestsAsync(Clinic clinic, IList<long> medicalTestIds);
     Task AssignAdministrator(Clinic clinic, Guid administratorId);
+    Task AssignPatientToClinicAsync(Clinic clinic, Guid patientId);
 }

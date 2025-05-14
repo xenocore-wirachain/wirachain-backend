@@ -152,6 +152,7 @@ builder.Services.AddAutoMapper(
 );
 
 var app = builder.Build();
+app.UseStaticFiles(); // In order to use stylesheet.
 
 // Validating database creation
 using (var scope = app.Services.CreateScope())
@@ -162,13 +163,13 @@ using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
     context.Database.EnsureCreated();
 }
 
-
 // Using Swagger
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
     options.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
     options.RoutePrefix = "swagger";
+    options.InjectStylesheet("/swagger-ui/dark-swagger.css");
 });
 
 // Middleware

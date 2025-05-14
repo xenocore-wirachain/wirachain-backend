@@ -68,6 +68,7 @@ public class ClinicAdministratorService(
                 FirstName = admin.FirstName,
                 LastName = admin.LastName,
                 Gender = admin.Gender,
+                DateOfBirth = admin.DateOfBirth,
                 User = new User
                 {
                     Email = admin.User.Email,

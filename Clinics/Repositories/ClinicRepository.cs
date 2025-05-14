@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using wirachain_backend.Clinics.Application.ViewModels;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;
@@ -49,5 +50,28 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
     public async Task<IEnumerable<Clinic>> ListClinicsByListIdAsync(IList<long> clinicIds)
     {
         return await DbSet.Where(clinic => clinicIds.Contains(clinic.Id)).ToListAsync();
+    }
+
+    public async Task<PageResult<ClinicsWithStatusViewModel>> PageByPatientIdAsync(int page, int pageSize,
+        Guid patientId, string searchTerm)
+    {
+        var query = DbSet.Select(clinic => new ClinicsWithStatusViewModel
+        {
+            Id = clinic.Id,
+            Name = clinic.Name,
+            Address = clinic.Address,
+            Ruc = clinic.Ruc,
+            IsActive = clinic.PatientClinics.Any(c => c.PatientId == patientId)
+        }).AsQueryable();
+        
+        var totalCount = await query.CountAsync();
+        
+        var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        
+        return new PageResult<ClinicsWithStatusViewModel>
+        {
+            Results = items,
+            Count = totalCount,
+        };
     }
 }

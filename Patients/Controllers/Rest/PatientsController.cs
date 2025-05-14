@@ -1,11 +1,13 @@
 using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
 using wirachain_backend.Patients.Application.Requests.Create;
 using wirachain_backend.Patients.Application.Requests.Update;
+using wirachain_backend.Patients.Application.Resources.Basic;
 using wirachain_backend.Patients.Application.Resources.Show;
 using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
@@ -34,6 +36,12 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
     {
         var result = await patientService.FindAsync(patientId);
         return Ok(mapper.Map<PatientResource>(result.Data));
+    }
+
+    [HttpGet("clinic/{clinicId:long}")]
+    public async Task<PageResult<BasicPatientResource>> GetClinicByIdAsync(int pageIndex, int pageSize, long clinicId, string? searchTerm = "")
+    {
+        return mapper.Map<PageResult<Patient>, PageResult<BasicPatientResource>>(await patientService.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
     }
 
     [HttpPost]

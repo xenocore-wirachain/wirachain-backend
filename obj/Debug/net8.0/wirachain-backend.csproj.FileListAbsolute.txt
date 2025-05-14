@@ -541,3 +541,4 @@ D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\refint\wirachain-backen
 D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\wirachain-backend.pdb
 D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\wirachain-backend.genruntimeconfig.cache
 D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\ref\wirachain-backend.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\wirachain-backend.staticwebassets.runtime.json

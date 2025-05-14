@@ -1,5 +1,6 @@
 using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Commands.Update;
+using wirachain_backend.Clinics.Application.ViewModels;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Services.Communication;
 using wirachain_backend.Clinics.Resources.Show;
@@ -15,4 +16,7 @@ public interface IClinicService
     Task<ClinicResponse> UpdateAsync(long id, UpdateClinicCommand clinic);
     Task<PageResult<Clinic>> ListByPageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<PageResult<Clinic>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId);
+    Task AssignPatientToClinicAsync(long clinicId, Guid patientId);
+    Task<PageResult<ClinicsWithStatusViewModel>> PageByPatientIdAsync(int page, int pageSize,
+        Guid patientId, string searchTerm);
 }

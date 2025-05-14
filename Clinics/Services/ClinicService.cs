@@ -1,6 +1,7 @@
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Commands.Update;
+using wirachain_backend.Clinics.Application.ViewModels;
 using wirachain_backend.Clinics.Domain.Facade;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
@@ -15,7 +16,6 @@ namespace wirachain_backend.Clinics.Services;
 public class ClinicService(IClinicRepository clinicRepository, IUnitOfWork unitOfWork, IClinicFacade clinicFacade)
     : IClinicService
 {
-
     public async Task<ClinicResponse> FindAsync(long id)
     {
         var existingClinic = await clinicRepository.FindAsync(id);
@@ -76,9 +76,9 @@ public class ClinicService(IClinicRepository clinicRepository, IUnitOfWork unitO
             existingClinic.Address = updateClinic.Address;
             existingClinic.Name = updateClinic.Name;
             existingClinic.Ruc = updateClinic.Ruc;
-            
+
             await clinicFacade.ReplaceMedicalTestsAsync(existingClinic, updateClinic.MedicalTestIds);
-            
+
             // clinicRepository.Update(existingClinic);
             await unitOfWork.CommitTransactionAsync();
             return new ClinicResponse(existingClinic);
@@ -95,8 +95,32 @@ public class ClinicService(IClinicRepository clinicRepository, IUnitOfWork unitO
         return await clinicRepository.ListByPageAsync(pageIndex, pageSize, searchTerm);
     }
 
-    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm,Guid adminId)
+    public async Task<PageResult<Clinic>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm,
+        Guid adminId)
     {
         return await clinicRepository.PageByAdminIdAsync(pageIndex, pageSize, searchTerm, adminId);
+    }
+
+    public async Task AssignPatientToClinicAsync(long clinicId, Guid patientId)
+    {
+        var existingClinic = await clinicRepository.FindAsync(clinicId);
+        if (existingClinic is null)
+            throw new KeyNotFoundException("Clinic not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            await clinicFacade.AssignPatientToClinicAsync(existingClinic, patientId);
+            await unitOfWork.CommitTransactionAsync();
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task<PageResult<ClinicsWithStatusViewModel>> PageByPatientIdAsync(int page, int pageSize, Guid patientId, string searchTerm)
+    {
+        return await clinicRepository.PageByPatientIdAsync(page, pageSize, patientId, searchTerm);
     }
 }

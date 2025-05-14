@@ -41,6 +41,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 FirstName = doctor.FirstName,
                 LastName = doctor.LastName,
                 Gender = doctor.Gender,
+                DateOfBirth = doctor.DateOfBirth,
                 User = new User
                 {
                     Email = doctor.Email,
