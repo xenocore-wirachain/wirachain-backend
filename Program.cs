@@ -126,8 +126,8 @@ builder.Services.AddScoped<IBaseRepository<Patient, Guid>, PatientRepository>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientFacade, PatientFacade>();
 // -- PatientClinic
-builder.Services.AddScoped<IPatientClinicRepository, PatientClinicRepository>();
-builder.Services.AddScoped<IBaseRepository<PatientClinicPermission, Guid>, PatientClinicRepository>();
+builder.Services.AddScoped<IPatientClinicPermissionRepository, PatientClinicPermissionRepository>();
+builder.Services.AddScoped<IBaseRepository<PatientClinicPermission, Guid>, PatientClinicPermissionRepository>();
 // -- MedicalTest
 builder.Services.AddScoped<IMedicalTestRepository, MedicalTestRepository>();
 builder.Services.AddScoped<IBaseRepository<MedicalTest, long>, MedicalTestRepository>();

@@ -61,7 +61,8 @@ public class ClinicRepository(AppDbContext context) : BaseRepository<Clinic, lon
             Name = clinic.Name,
             Address = clinic.Address,
             Ruc = clinic.Ruc,
-            IsActive = clinic.PatientClinicsPermissions.Any(c => c.PatientId == patientId)
+            IsRequired = clinic.PatientClinicsPermissions.Any(c => c.PatientId == patientId && c.IsRequired),
+            IsActive = clinic.PatientClinicsPermissions.Any(c => c.PatientId == patientId && c.IsActive),
         }).AsQueryable();
         
         var totalCount = await query.CountAsync();

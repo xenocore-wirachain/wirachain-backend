@@ -7,7 +7,7 @@ public class PatientClinicPermission
 {
     public Guid Id { get; set; }
     public bool IsRequired { get; set; }
-    
+    public bool IsActive { get; set; }
     // Foreign Keys
     public Guid PatientId { get; set; }
     public Patient Patient { get; set; }

@@ -14,7 +14,7 @@ namespace wirachain_backend.Patients.Services;
 
 public class PatientService(
     IPatientRepository patientRepository,
-    IPatientClinicRepository patientClinicRepository,
+    IPatientClinicPermissionRepository patientClinicPermissionRepository,
     IPatientFacade patientFacade,
     IUnitOfWork unitOfWork)
     : IPatientService
@@ -99,7 +99,7 @@ public class PatientService(
     public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
         string searchTerm)
     {
-        return await patientClinicRepository.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+        return await patientClinicPermissionRepository.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
     }
 
     public async Task<PatientResponse> GrantAccessToClinicAsync(Guid patientId, long clinicId)

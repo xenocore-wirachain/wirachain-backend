@@ -9,10 +9,10 @@ using wirachain_backend.Shared.Domain.Enumerations;
 
 namespace wirachain_backend.Patients.Facades;
 
-public class PatientFacade(IClinicRepository clinicRepository) : IPatientFacade
+public class PatientFacade(
+    IClinicRepository clinicRepository,
+    IPatientClinicPermissionRepository patientClinicPermissionRepository) : IPatientFacade
 {
-
-
     public void UpdatePatientFromCommand(Patient existingPatient, UpdatePatientCommand command)
     {
         existingPatient.FirstName = command.FirstName;
@@ -51,10 +51,22 @@ public class PatientFacade(IClinicRepository clinicRepository) : IPatientFacade
         if (existingClient is null)
             throw new KeyNotFoundException($"Clinic with id {clinicId} does not exist");
         
+        // var existingClinicPermission = await patientClinicPermissionRepository.
+        
+        var existingPatientClinicPermission =
+            await patientClinicPermissionRepository.FindClinicPermissionByClinicIdAndPatientIdAsync(clinicId, patient.Id);
+        if (existingPatientClinicPermission is not null)
+        {
+            existingPatientClinicPermission.IsActive = true;
+            existingPatientClinicPermission.IsRequired = false;
+            return;
+        }
+
         patient.PatientClinicPermissions.Add(new PatientClinicPermission
         {
             Clinic = existingClient,
-            IsRequired = false // Just when doctors requires it.
+            IsRequired = false, // Just when doctors requires it.
+            IsActive = true
         });
     }
 }

@@ -133,7 +133,8 @@ public class DoctorFacade(
         {
             Clinic = existingClinic,
             Patient = existingPatient,
-            IsRequired = true
+            IsRequired = true,
+            IsActive = false
         });
     }
 

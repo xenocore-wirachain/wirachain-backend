@@ -71,6 +71,6 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
     public async Task<IActionResult> AssignPatientToClinic(Guid patientId, long clinicId)
     {
         await patientService.GrantAccessToClinicAsync(patientId, clinicId);
-        return Ok(new { Message = "Patient assigned to clinic." });
+        return Ok(new { Message = "Clinic is allowed to see your profile." });
     }
 }

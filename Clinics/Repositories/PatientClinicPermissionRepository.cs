@@ -8,8 +8,8 @@ using wirachain_backend.Shared.Persistence.Repositories;
 
 namespace wirachain_backend.Clinics.Repositories;
 
-public class PatientClinicRepository(AppDbContext context)
-    : BaseRepository<PatientClinicPermission, Guid>(context), IPatientClinicRepository
+public class PatientClinicPermissionRepository(AppDbContext context)
+    : BaseRepository<PatientClinicPermission, Guid>(context), IPatientClinicPermissionRepository
 {
     public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
         string searchTerm)
@@ -24,5 +24,14 @@ public class PatientClinicRepository(AppDbContext context)
             Results = items
         };
     }
-    
+
+    public async Task<PatientClinicPermission?> FindClinicPermissionByClinicIdAndPatientIdAsync(long clinicId, Guid patientId)
+    {
+        return await DbSet.Where(pcp => pcp.PatientId == patientId && pcp.ClinicId == clinicId).FirstOrDefaultAsync();
+    }
+
+    public async Task<PatientClinicPermission?> FindClinicPermissionByClinicIdAsync(long clinicId)
+    {
+        return await DbSet.Where(pcp => pcp.ClinicId == clinicId).FirstOrDefaultAsync();
+    }
 }
