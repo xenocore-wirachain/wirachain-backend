@@ -69,4 +69,17 @@ public class PatientFacade(
             IsActive = true
         });
     }
+
+    public async Task RevokeAccessToClinicAsync(Patient patient, long clinicId)
+    {
+        var existingClient = await clinicRepository.FindAsync(clinicId);
+        if (existingClient is null)
+            throw new KeyNotFoundException($"Clinic with id {clinicId} does not exist");
+        var existingPatientClinicPermission =
+            await patientClinicPermissionRepository.FindClinicPermissionByClinicIdAndPatientIdAsync(clinicId, patient.Id);
+        if (existingPatientClinicPermission is null)
+            throw new KeyNotFoundException($"Clinic with id {clinicId} does not exist");
+        
+        patientClinicPermissionRepository.Remove(existingPatientClinicPermission);
+    }
 }

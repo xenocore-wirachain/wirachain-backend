@@ -1,6 +1,5 @@
 using wirachain_backend.Auth.Resources.Show;
 using wirachain_backend.Clinics.Application.Resources.Basic;
-using wirachain_backend.Clinics.Application.Resources.Show;
 using wirachain_backend.MedicalSpecialties.Application.Resources.Show;
 namespace wirachain_backend.Doctors.Application.Resources.Show;
 

@@ -73,4 +73,12 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         await patientService.GrantAccessToClinicAsync(patientId, clinicId);
         return Ok(new { Message = "Clinic is allowed to see your profile." });
     }
+
+    [HttpDelete("{patientId:guid}/clinic/{clinicId:long}")]
+    public async Task<IActionResult> RevokePatientToClinic(Guid patientId, long clinicId)
+    {
+        await patientService.RevokeAccessToClinicAsync(patientId, clinicId);
+        return Ok(new { message = "Clinic is revoked from access."});
+    }
+
 }

@@ -123,4 +123,5 @@ public class ClinicService(IClinicRepository clinicRepository, IUnitOfWork unitO
     {
         return await clinicRepository.PageByPatientIdAsync(page, pageSize, patientId, searchTerm);
     }
+    
 }

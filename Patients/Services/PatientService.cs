@@ -120,4 +120,23 @@ public class PatientService(
             throw new ApplicationException(e.Message);
         }
     }
+    
+    public async Task<PatientResponse> RevokeAccessToClinicAsync(Guid patientId, long clinicId)
+    {
+        var exitingPatient = await patientRepository.FindAsync(patientId);
+        if (exitingPatient is null)
+            throw new KeyNotFoundException("Patient not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            await patientFacade.RevokeAccessToClinicAsync(exitingPatient, clinicId);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(exitingPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
 }

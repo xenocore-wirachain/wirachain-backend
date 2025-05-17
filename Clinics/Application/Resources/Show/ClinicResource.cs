@@ -1,4 +1,3 @@
-using wirachain_backend.Clinics.Resources.Show;
 using wirachain_backend.MedicalTests.Application.Resources.Basic;
 using wirachain_backend.MedicalTests.Application.Resources.Show;
 

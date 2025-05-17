@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
@@ -22,6 +23,7 @@ public class AppDbContext : DbContext
     public DbSet<MedicalTest> MedicalTests { get; set; }
     public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
     public DbSet<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; }
+    public DbSet<MedicalConsultation> MedicalConsultations { get; set; } 
     
     public AppDbContext(DbContextOptions options) : base(options)
     {
@@ -31,7 +33,6 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        
         
         // ModelBuilder
         modelBuilder
