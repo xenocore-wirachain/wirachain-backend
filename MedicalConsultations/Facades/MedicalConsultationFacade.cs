@@ -15,7 +15,8 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
     {
         return new MedicalConsultation
         {
-            Description = command.Description
+            Description = command.Description,
+            ConsultationDate = command.ConsultationDate,
         };
     }
 

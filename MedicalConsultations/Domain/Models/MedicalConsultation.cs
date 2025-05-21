@@ -9,6 +9,7 @@ public class MedicalConsultation : AuditModel
 {
     public Guid Id { get; set; }
     public string Description { get; set; }
+    public DateTime ConsultationDate { get; set; }
     
     // Foreign 
     public Doctor DoctorInCharge { get; set; }

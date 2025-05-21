@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using wirachain_backend.Clinics.Domain.Models;
+using wirachain_backend.Permissions.Domain.Models;
+using wirachain_backend.Shared.Domain.Enumerations;
+using wirachain_backend.Shared.Extensions.Enumerations;
+using wirachain_backend.Shared.Utils.Converters;
 
 namespace wirachain_backend.Shared.Persistence.Configuration;
 
@@ -17,7 +21,15 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<PatientClinicPermission>().ToTable("PatientClinicPermissions");
         modelBuilder.Entity<PatientClinicPermission>().HasKey(pc => pc.Id);
         modelBuilder.Entity<PatientClinicPermission>().Property(pc => pc.Id).ValueGeneratedOnAdd();
-        modelBuilder.Entity<PatientClinicPermission>().HasIndex(pc => new { pc.ClinicId, pc.PatientId }).IsUnique();
+        modelBuilder.Entity<PatientClinicPermission>()
+            .HasIndex(pc => new { pc.ClinicId, pc.PatientId, pc.RequiredByDoctorId },
+                name: "IClinicIdPatientIdRequiredByDoctorId").IsUnique();
+        modelBuilder.Entity<PatientClinicPermission>().Property(pc => pc.PermissionStatus)
+            .HasConversion(
+                status => status.ToDbUpperCaseString(), s => Enum.Parse<PermissionStatus>(s));
+        modelBuilder.Entity<PatientClinicPermission>()
+            .Property(pc => pc.PermissionStatus)
+            .HasConversion<EnumConverter<PermissionStatus>>();
 
 
         return modelBuilder;

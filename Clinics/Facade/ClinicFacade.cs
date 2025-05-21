@@ -7,6 +7,7 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.MedicalTests.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Repositories;
+using wirachain_backend.Permissions.Domain.Models;
 
 namespace wirachain_backend.Clinics.Facade;
 

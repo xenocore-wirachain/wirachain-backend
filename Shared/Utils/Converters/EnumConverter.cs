@@ -8,7 +8,7 @@ public class EnumConverter<TEnum> : ValueConverter<TEnum, string>
     where TEnum : struct, Enum
 {
     public EnumConverter() : base(
-        enumT => enumT.ToDbUpperCaseString(), // For DB.
+        enumT => enumT.ToDbSnakeCaseString(), // For DB.
         str => (TEnum)str.ToEnum<TEnum>()! // For Application.
     ) {}
 }

@@ -1,4 +1,5 @@
 using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Permissions.Domain.Models;
 
 namespace wirachain_backend.Clinics.Domain.Models;
 

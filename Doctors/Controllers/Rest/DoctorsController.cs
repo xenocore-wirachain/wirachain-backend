@@ -34,7 +34,7 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
     public async Task<IActionResult> RequestPatientPermissionAsync(Guid doctorId, long clinicId, Guid patientId)
     {
         await doctorService.RequestPatientPermissionAsync(doctorId, clinicId, patientId);
-        return Ok(new { message = "Doctor permission granted" });
+        return Ok(new { message = $"Doctor {doctorId} permission requested to patient with ID {patientId}" });
     }
 
     [HttpGet("page/admin/{adminId:guid}")]

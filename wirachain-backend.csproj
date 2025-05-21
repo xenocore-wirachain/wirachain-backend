@@ -26,7 +26,8 @@
     <ItemGroup>
       <Folder Include="Auth\Application\Requests\" />
       <Folder Include="Doctors\Application\Requests\" />
-      <Folder Include="MedicalConsultations\Application\Resources\" />
+      <Folder Include="Permissions\Application\Commands\" />
+      <Folder Include="Permissions\Facade\" />
     </ItemGroup>
 
     <ItemGroup>

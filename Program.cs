@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using wirachain_backend.Auth.Domain.Models;
@@ -51,6 +53,11 @@ using wirachain_backend.People.Domain.Repositories;
 using wirachain_backend.People.Domain.Services;
 using wirachain_backend.People.Repositories;
 using wirachain_backend.People.Services;
+using wirachain_backend.Permissions.Domain.Models;
+using wirachain_backend.Permissions.Domain.Repositories;
+using wirachain_backend.Permissions.Domain.Services;
+using wirachain_backend.Permissions.Repositories;
+using wirachain_backend.Permissions.Services;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Middleware;
 using wirachain_backend.Shared.Persistence.Context;
@@ -93,7 +100,12 @@ builder.Services.AddDbContext<AppDbContext>(optionsBuilder =>
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 
 // Add Controllers
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // Parse enum to string in camelcase format.
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(namingPolicy: JsonNamingPolicy.CamelCase));
+    });
 
 // CORS
 builder.Services.AddCors();
@@ -131,9 +143,10 @@ builder.Services.AddScoped<IPatientRepository, PatientRepository>();
 builder.Services.AddScoped<IBaseRepository<Patient, Guid>, PatientRepository>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientFacade, PatientFacade>();
-// -- PatientClinic
+// -- PatientClinicPermission
 builder.Services.AddScoped<IPatientClinicPermissionRepository, PatientClinicPermissionRepository>();
 builder.Services.AddScoped<IBaseRepository<PatientClinicPermission, Guid>, PatientClinicPermissionRepository>();
+builder.Services.AddScoped<IPatientClinicPermissionService, PatientClinicPermissionService>();
 // -- MedicalTest
 builder.Services.AddScoped<IMedicalTestRepository, MedicalTestRepository>();
 builder.Services.AddScoped<IBaseRepository<MedicalTest, long>, MedicalTestRepository>();

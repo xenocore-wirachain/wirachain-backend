@@ -6,6 +6,9 @@ using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.MedicalSpecialties.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Repositories;
+using wirachain_backend.Permissions.Domain.Models;
+using wirachain_backend.Permissions.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Enumerations;
 
 namespace wirachain_backend.Doctors.Facades;
 
@@ -13,6 +16,7 @@ public class DoctorFacade(
     IPatientRepository patientRepository,
     IClinicRepository clinicRepository,
     IDoctorClinicRepository doctorClinicRepository,
+    IPatientClinicPermissionRepository clinicPermissionRepository,
     IMedicalSpecialtyRepository medicalSpecialtyRepository,
     IDoctorMedicalSpecialtyRepository doctorMedicalSpecialtyRepository)
     : IDoctorFacade
@@ -123,18 +127,36 @@ public class DoctorFacade(
 
     public async Task RequestPatientPermissionAsync(Doctor existingDoctor, long clinicId, Guid patientId)
     {
+        Console.WriteLine("Chambi!");
         var existingClinic = await clinicRepository.FindAsync(clinicId);
         if(existingClinic is null)
             throw new KeyNotFoundException("Clinic not found");
         var existingPatient = await patientRepository.FindAsync(patientId);
         if (existingPatient is null)
             throw new KeyNotFoundException("Patient not found");
+        
+        
+        var existingPermission = await clinicPermissionRepository.FindClinicPermissionByClinicIdAndPatientIdAsync(clinicId, patientId);
+        if (existingPermission is not null)
+        {
+            switch (existingPermission.PermissionStatus)
+            {
+                case PermissionStatus.Approved:
+                    throw new ApplicationException(
+                        $"Permission with clinic ID {clinicId} already exist with approved permission.");
+                case PermissionStatus.Pending:
+                    throw new ApplicationException(
+                        $"Permission with clinic ID {clinicId} already exist with pending permission. Please wait for confirmation.");
+            }
+        }
+        
         existingDoctor.PatientClinicsPermissions.Add(new PatientClinicPermission
         {
             Clinic = existingClinic,
             Patient = existingPatient,
             IsRequired = true,
-            IsActive = false
+            IsActive = false,
+            PermissionStatus = PermissionStatus.Pending
         });
     }
 

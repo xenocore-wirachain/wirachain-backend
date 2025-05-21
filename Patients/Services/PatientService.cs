@@ -7,6 +7,7 @@ using wirachain_backend.Patients.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Services;
 using wirachain_backend.Patients.Domain.Services.Communication;
 using wirachain_backend.Patients.Repositories;
+using wirachain_backend.Permissions.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
@@ -96,10 +97,29 @@ public class PatientService(
         }
     }
 
-    public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
+    public async Task<PageResult<Patient>> PagePatientsByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
         string searchTerm)
     {
-        return await patientClinicPermissionRepository.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+        return await patientClinicPermissionRepository.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+    }
+
+    public async Task<PatientResponse> CreateAccessToClinicAsync(Guid patientId, long clinicId)
+    {
+        var exitingPatient = await patientRepository.FindAsync(patientId);
+        if (exitingPatient is null)
+            throw new KeyNotFoundException("Patient not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            await patientFacade.CreateAccessToClinicAsync(exitingPatient, clinicId);
+            await unitOfWork.CommitTransactionAsync();
+            return new PatientResponse(exitingPatient);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
     }
 
     public async Task<PatientResponse> GrantAccessToClinicAsync(Guid patientId, long clinicId)
@@ -120,7 +140,7 @@ public class PatientService(
             throw new ApplicationException(e.Message);
         }
     }
-    
+
     public async Task<PatientResponse> RevokeAccessToClinicAsync(Guid patientId, long clinicId)
     {
         var exitingPatient = await patientRepository.FindAsync(patientId);

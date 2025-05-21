@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.MedicalConsultations.Application.Commands;
 using wirachain_backend.MedicalConsultations.Application.Requests.Create;
+using wirachain_backend.MedicalConsultations.Application.Resources.Basic;
 using wirachain_backend.MedicalConsultations.Domain.Services;
 using wirachain_backend.MedicalConsultations.Domain.Services.Communication;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalConsultations.Api.Rest.Controllers;
 
@@ -16,6 +18,13 @@ namespace wirachain_backend.MedicalConsultations.Api.Rest.Controllers;
 public class MedicalConsultationsController(IMedicalConsultationService medicalConsultationService, IMapper mapper)
     : ControllerBase
 {
+    [HttpGet("{consultationId:guid}")]
+    public async Task<IActionResult> FindMedicalConsultationAsync(Guid consultationId)
+    {
+        var result = await medicalConsultationService.FindAsync(consultationId);
+        return Ok(result);
+    }
+
     [HttpPost("patient/{patientId:guid}/doctor/{doctorId:guid}/clinic/{clinicId:long}")]
     public async Task<IActionResult> BookMedicalConsultationAsync(CreateMedicalConsultationRequest request,
         Guid patientId, Guid doctorId, long clinicId)
@@ -24,4 +33,19 @@ public class MedicalConsultationsController(IMedicalConsultationService medicalC
         await medicalConsultationService.BookMedicalConsultationAsync(command, doctorId, patientId, clinicId);
         return Ok(new { message = "Medical consultation booked" });
     }
+
+    [HttpGet("doctor/{doctorId:guid}/clinic/{clinicId:long}")]
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(Guid doctorId,
+        long clinicId)
+    {
+        return await medicalConsultationService.PageByDoctorIdAndClinicIdAsync(doctorId, clinicId);
+    }
+    
+    [HttpGet("patient/{patientId:guid}")]
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(Guid patientId)
+    {
+        return await medicalConsultationService.PageByPatientIdAsync(patientId);
+    }
+    
+    
 }

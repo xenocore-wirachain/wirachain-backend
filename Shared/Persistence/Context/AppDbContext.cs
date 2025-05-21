@@ -6,6 +6,7 @@ using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.People.Domain.Models;
+using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
 using wirachain_backend.Shared.Persistence.Seeding;

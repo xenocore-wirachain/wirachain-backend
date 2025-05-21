@@ -1,17 +1,30 @@
+using AutoMapper;
 using wirachain_backend.MedicalConsultations.Application.Commands;
+using wirachain_backend.MedicalConsultations.Application.Resources.Basic;
+using wirachain_backend.MedicalConsultations.Application.Resources.Show;
 using wirachain_backend.MedicalConsultations.Domain.Facades;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
 using wirachain_backend.MedicalConsultations.Domain.Services;
 using wirachain_backend.MedicalConsultations.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.MedicalConsultations.Services;
 
 public class MedicalConsultationService(
     IUnitOfWork unitOfWork,
+    IMapper mapper,
     IMedicalConsultationRepository medicalConsultationRepository,
     IMedicalConsultationFacade medicalConsultationFacade) : IMedicalConsultationService
 {
+    public async Task<MedicalConsultationResource> FindAsync(Guid consultationId)
+    {
+        var existingMedicalConsultation = await medicalConsultationRepository.FindAsync(consultationId);
+        if(existingMedicalConsultation == null)
+            throw new KeyNotFoundException($"Medical consultation ID {consultationId} not found");
+        return mapper.Map<MedicalConsultationResource>(existingMedicalConsultation);
+    }
+
     public async Task<MedicalConsultationResponse> BookMedicalConsultationAsync(
         CreateMedicalConsultationCommand command, Guid doctorId, Guid patientId,
         long clinicId)
@@ -31,5 +44,15 @@ public class MedicalConsultationService(
             await unitOfWork.RollbackTrasactionAsync();
             throw new ApplicationException(e.Message);
         }
+    }
+
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(Guid doctorId, long clinicId)
+    {
+        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(await medicalConsultationRepository.PageByDoctorIdAndClinicIdAsync(doctorId, clinicId));
+    }
+
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(Guid patientId)
+    {
+        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(await medicalConsultationRepository.PageByPatientIdAsync(patientId));
     }
 }

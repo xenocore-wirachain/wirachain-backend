@@ -1,7 +1,6 @@
 using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
@@ -9,10 +8,8 @@ using wirachain_backend.Patients.Application.Requests.Create;
 using wirachain_backend.Patients.Application.Requests.Update;
 using wirachain_backend.Patients.Application.Resources.Basic;
 using wirachain_backend.Patients.Application.Resources.Show;
-using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Services;
-using wirachain_backend.Patients.Domain.Services.Communication;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Patients.Controllers.Rest;
@@ -38,10 +35,14 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         return Ok(mapper.Map<PatientResource>(result.Data));
     }
 
+    [SwaggerOperation(Description = "Get pageable patients from a clinic.",
+        Summary = "Retrieving patients from a clinic.")]
     [HttpGet("clinic/{clinicId:long}")]
-    public async Task<PageResult<BasicPatientResource>> GetClinicByIdAsync(int pageIndex, int pageSize, long clinicId, string? searchTerm = "")
+    public async Task<PageResult<BasicPatientResource>> GetClinicByIdAsync(int pageIndex, int pageSize, long clinicId,
+        string? searchTerm = "")
     {
-        return mapper.Map<PageResult<Patient>, PageResult<BasicPatientResource>>(await patientService.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
+        return mapper.Map<PageResult<Patient>, PageResult<BasicPatientResource>>(
+            await patientService.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
     }
 
     [HttpPost]
@@ -66,8 +67,15 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         var result = await patientService.RemoveAsync(patientId);
         return Ok(mapper.Map<PatientResource>(result.Data));
     }
-    
+
     [HttpPost("{patientId:guid}/clinic/{clinicId:long}")]
+    public async Task<IActionResult> CreatePatientToClinicPermission(Guid patientId, long clinicId)
+    {
+        await patientService.CreateAccessToClinicAsync(patientId, clinicId);
+        return Ok(new { Message = "Clinic is allowed to see your profile." });
+    }
+    
+    [HttpPatch("{patientId:guid}/clinic/{clinicId:long}")]
     public async Task<IActionResult> AssignPatientToClinic(Guid patientId, long clinicId)
     {
         await patientService.GrantAccessToClinicAsync(patientId, clinicId);
@@ -78,7 +86,6 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
     public async Task<IActionResult> RevokePatientToClinic(Guid patientId, long clinicId)
     {
         await patientService.RevokeAccessToClinicAsync(patientId, clinicId);
-        return Ok(new { message = "Clinic is revoked from access."});
+        return Ok(new { message = "Clinic is revoked from access." });
     }
-
 }

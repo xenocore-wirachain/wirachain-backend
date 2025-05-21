@@ -183,7 +183,6 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         }
         catch (Exception e)
         {
-            await unitOfWork.RollbackTrasactionAsync();
             throw new ApplicationException(e.Message);
         }
     }
