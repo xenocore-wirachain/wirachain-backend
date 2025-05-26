@@ -35,17 +35,16 @@ public class MedicalConsultationsController(IMedicalConsultationService medicalC
     }
 
     [HttpGet("doctor/{doctorId:guid}/clinic/{clinicId:long}")]
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(Guid doctorId,
-        long clinicId)
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync([FromQuery] int pageIndex,
+        [FromQuery] int pageSize, Guid doctorId,
+        long clinicId, [FromQuery] string? searchTerm = "")
     {
-        return await medicalConsultationService.PageByDoctorIdAndClinicIdAsync(doctorId, clinicId);
+        return await medicalConsultationService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, doctorId, clinicId, searchTerm!);
     }
-    
+
     [HttpGet("patient/{patientId:guid}")]
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(Guid patientId)
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string? searchTerm = "")
     {
-        return await medicalConsultationService.PageByPatientIdAsync(patientId);
+        return await medicalConsultationService.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm!);
     }
-    
-    
 }

@@ -19,31 +19,44 @@ public class MedicalConsultationRepository(AppDbContext context)
             .FirstOrDefaultAsync();
     }
 
-    public async Task<PageResult<MedicalConsultation>> PageByDoctorIdAndClinicIdAsync(Guid doctorId, long clinicId)
+    public async Task<PageResult<MedicalConsultation>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize,
+        Guid doctorId, long clinicId, string searchTerm)
     {
         var query = DbSet
-            .Where(consultation => consultation.DoctorInChargeId == doctorId && consultation.ClinicId == clinicId)
+            .Where(consultation => consultation.DoctorInChargeId == doctorId && consultation.ClinicId == clinicId &&
+                                   (consultation.Patient.FirstName.ToLower().StartsWith(searchTerm) ||
+                                    consultation.Patient.LastName.ToLower().StartsWith(searchTerm)) ||
+                                   consultation.DoctorInCharge.FirstName.ToLower().StartsWith(searchTerm) ||
+                                   consultation.DoctorInCharge.LastName.ToLower().StartsWith(searchTerm) ||
+                                   consultation.Clinic.Name.ToLower().StartsWith(searchTerm))
             .OrderByDescending(consultation => consultation.ConsultationDate)
             .AsQueryable();
-        
+
         var totalCount = await query.CountAsync();
-        var items = await query.ToListAsync();
-        return new PageResult<MedicalConsultation>()
+        var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
+        return new PageResult<MedicalConsultation>
         {
             Count = totalCount,
             Results = items
         };
     }
 
-    public async Task<PageResult<MedicalConsultation>> PageByPatientIdAsync(Guid patientId)
+    public async Task<PageResult<MedicalConsultation>> PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId,
+        string searchTerm)
     {
+        var lowerSearchTerm = searchTerm.ToLower();
         var query = DbSet
-            .Where(consultation => consultation.PatientId == patientId)
+            .Where(consultation => consultation.PatientId == patientId &&
+                                   (consultation.Patient.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
+                                     consultation.Patient.LastName.ToLower().StartsWith(lowerSearchTerm)) ||
+                                    consultation.DoctorInCharge.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
+                                    consultation.DoctorInCharge.LastName.ToLower().StartsWith(lowerSearchTerm) ||
+                                    consultation.Clinic.Name.ToLower().StartsWith(lowerSearchTerm))
             .OrderByDescending(consultation => consultation.ConsultationDate)
             .AsQueryable();
-        
+
         var totalCount = await query.CountAsync();
-        var items = await query.ToListAsync();
+        var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
         return new PageResult<MedicalConsultation>()
         {
             Count = totalCount,

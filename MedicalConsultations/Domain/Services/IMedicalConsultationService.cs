@@ -10,8 +10,13 @@ namespace wirachain_backend.MedicalConsultations.Domain.Services;
 public interface IMedicalConsultationService
 {
     Task<MedicalConsultationResource> FindAsync(Guid consultationId);
+
     Task<MedicalConsultationResponse> BookMedicalConsultationAsync(CreateMedicalConsultationCommand command,
         Guid doctorId, Guid patientId, long clinicId);
-    Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(Guid doctorId, long clinicId);
-    Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(Guid patientId);
+
+    Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize,
+        Guid doctorId, long clinicId, string searchTerm);
+
+    Task<PageResult<BasicMedicalConsultationResource>>
+        PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string searchTerm);
 }

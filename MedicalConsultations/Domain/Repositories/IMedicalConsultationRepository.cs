@@ -6,6 +6,6 @@ namespace wirachain_backend.MedicalConsultations.Domain.Repositories;
 
 public interface IMedicalConsultationRepository : IBaseRepository<MedicalConsultation, Guid>
 {
-    Task<PageResult<MedicalConsultation>> PageByDoctorIdAndClinicIdAsync(Guid doctorId, long clinicId);
-    Task<PageResult<MedicalConsultation>> PageByPatientIdAsync(Guid patientId);
+    Task<PageResult<MedicalConsultation>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize, Guid doctorId, long clinicId, string searchTerm);
+    Task<PageResult<MedicalConsultation>> PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string searchTerm);
 }

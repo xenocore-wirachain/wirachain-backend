@@ -20,7 +20,7 @@ public class MedicalConsultationService(
     public async Task<MedicalConsultationResource> FindAsync(Guid consultationId)
     {
         var existingMedicalConsultation = await medicalConsultationRepository.FindAsync(consultationId);
-        if(existingMedicalConsultation == null)
+        if (existingMedicalConsultation == null)
             throw new KeyNotFoundException($"Medical consultation ID {consultationId} not found");
         return mapper.Map<MedicalConsultationResource>(existingMedicalConsultation);
     }
@@ -46,13 +46,18 @@ public class MedicalConsultationService(
         }
     }
 
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(Guid doctorId, long clinicId)
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(int pageIndex,
+        int pageSize, Guid doctorId, long clinicId, string searchTerm)
     {
-        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(await medicalConsultationRepository.PageByDoctorIdAndClinicIdAsync(doctorId, clinicId));
+        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(
+            await medicalConsultationRepository.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, doctorId, clinicId,
+                searchTerm));
     }
 
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(Guid patientId)
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(int pageIndex, int pageSize,
+        Guid patientId, string searchTerm)
     {
-        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(await medicalConsultationRepository.PageByPatientIdAsync(patientId));
+        return mapper.Map<PageResult<BasicMedicalConsultationResource>>(
+            await medicalConsultationRepository.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm));
     }
 }
