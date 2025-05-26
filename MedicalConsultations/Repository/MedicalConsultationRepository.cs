@@ -57,7 +57,7 @@ public class MedicalConsultationRepository(AppDbContext context)
 
         var totalCount = await query.CountAsync();
         var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
-        return new PageResult<MedicalConsultation>()
+        return new PageResult<MedicalConsultation>
         {
             Count = totalCount,
             Results = items
