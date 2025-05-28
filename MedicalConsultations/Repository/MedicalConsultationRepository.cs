@@ -10,7 +10,7 @@ namespace wirachain_backend.MedicalConsultations.Repository;
 public class MedicalConsultationRepository(AppDbContext context)
     : BaseRepository<MedicalConsultation, Guid>(context), IMedicalConsultationRepository
 {
-    public async override Task<MedicalConsultation?> FindAsync(Guid id)
+    public override async Task<MedicalConsultation?> FindAsync(Guid id)
     {
         return await DbSet.Where(consultation => consultation.Id == id)
             .Include(consultation => consultation.Patient)

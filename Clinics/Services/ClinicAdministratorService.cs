@@ -17,7 +17,7 @@ public class ClinicAdministratorService(
     IClinicAdministratorRepository clinicAdministratorRepository)
     : IClinicAdministratorService
 {
-    public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
+    public async Task<PageResult<ClinicAdministrator>> PageAsync(int pageIndex, int pageSize,
         string? searchTerm = "")
     {
         return await clinicAdministratorRepository.ListByPageAsync(pageIndex, pageSize, searchTerm!);

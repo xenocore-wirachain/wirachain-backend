@@ -36,4 +36,28 @@ public static class StringExtensions
         }
         return new string(Convert(str!.GetEnumerator()).ToArray());
     }
+
+    public static string FromSnakeCaseToUpperCamelCase(this string? str)
+    {
+        static IEnumerable<char> Convert(IEnumerator<char> charEnumerator)
+        {
+            if (!charEnumerator.MoveNext())
+                yield break;
+            yield return char.ToUpper(charEnumerator.Current);
+            while (charEnumerator.MoveNext())
+            {
+                if (charEnumerator.Current == '_')
+                {
+                    charEnumerator.MoveNext();
+                    yield return char.ToUpper(charEnumerator.Current);
+                }
+                else
+                {
+                    yield return char.ToLower(charEnumerator.Current);
+                }
+            }
+        }
+        
+        return new string(Convert(str!.GetEnumerator()).ToArray());
+    }
 }

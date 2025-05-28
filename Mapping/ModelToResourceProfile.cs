@@ -74,7 +74,8 @@ public class ModelToResourceProfile : Profile
         CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
             .ForMember(resource => resource.Email, opt => opt.MapFrom(entity => entity.User.Email))
             .ForMember(resource => resource.Phone, opt => opt.MapFrom(entity => entity.User.Phone))
-            .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id));
+            .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id))
+            .ForMember(resource => resource.Type, opt => opt.MapFrom(entity => entity.User.Type));
         CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
         CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
 

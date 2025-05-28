@@ -37,7 +37,7 @@ public class UserSeeding : IEntityTypeConfiguration<User>
             Name = "Leonardo Grau",
             Email = "leonardo.grau@outlook.com",
             Phone = "+6198231432",
-            Type = UserType.Patient,
+            Type = UserType.ClinicAdministrator,
             HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234")
         });
     }

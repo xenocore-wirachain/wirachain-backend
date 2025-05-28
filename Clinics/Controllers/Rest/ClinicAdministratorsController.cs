@@ -27,7 +27,7 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         [FromQuery] int pageSize, [FromQuery] string? searchTerm = "")
     {
         return mapper.Map<PageResult<BasicClinicAdministratorResource>>(
-            await clinicAdministratorService.ListByPageAsync(pageIndex, pageSize, searchTerm!));
+            await clinicAdministratorService.PageAsync(pageIndex, pageSize, searchTerm!));
     }
 
     [HttpGet("{id:guid}")]
