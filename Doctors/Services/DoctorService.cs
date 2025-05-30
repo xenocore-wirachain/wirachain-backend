@@ -1,6 +1,6 @@
+using wirachain_backend.Auth.Application.Requests.Patch;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Domain.Services.Communication;
-using wirachain_backend.Auth.Resources.Patch;
 using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;

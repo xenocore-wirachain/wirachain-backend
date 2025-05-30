@@ -2,7 +2,7 @@ using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
-using wirachain_backend.Auth.Resources.Patch;
+using wirachain_backend.Auth.Application.Requests.Patch;
 using wirachain_backend.Clinics.Application.Commands;
 using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Requests.Update;

@@ -1,4 +1,4 @@
-namespace wirachain_backend.Auth.Resources.Patch;
+namespace wirachain_backend.Auth.Application.Requests.Patch;
 
 public class PatchPasswordRequest
 {

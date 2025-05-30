@@ -50,7 +50,9 @@ public class AppDbContext : DbContext
             .SetMedicalSpecialtyTableAttributes()
             .SetMedicalSpecialtyRelations()
             .SetPeopleTableAttributes()
-            .SetPeopleRelations();
+            .SetPeopleRelations()
+            .SetMedicalConsultationTableAttributes()
+            .SetMedicalConsultationRelations();
         
         // Seeding
         modelBuilder
