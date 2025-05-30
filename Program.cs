@@ -23,6 +23,7 @@ using wirachain_backend.Doctors.Repositories;
 using wirachain_backend.Doctors.Services;
 using wirachain_backend.Mapping;
 using wirachain_backend.MedicalConsultations.Domain.Facades;
+using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
 using wirachain_backend.MedicalConsultations.Domain.Services;
 using wirachain_backend.MedicalConsultations.Facades;
@@ -59,6 +60,7 @@ using wirachain_backend.Permissions.Domain.Services;
 using wirachain_backend.Permissions.Repositories;
 using wirachain_backend.Permissions.Services;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Extensions.Swagger;
 using wirachain_backend.Shared.Middleware;
 using wirachain_backend.Shared.Persistence.Context;
 using wirachain_backend.Shared.Persistence.Repositories;
@@ -78,6 +80,7 @@ builder.Services.AddSwaggerGen(options =>
             Description = "Wirachain API"
         });
     options.EnableAnnotations();
+    options.SchemaFilter<TimeSpanSchemaFilter>();
 });
 
 
@@ -165,6 +168,9 @@ builder.Services.AddScoped<IDoctorMedicalSpecialtyRepository, DoctorMedicalSpeci
 builder.Services.AddScoped<IMedicalConsultationFacade, MedicalConsultationFacade>();
 builder.Services.AddScoped<IMedicalConsultationService, MedicalConsultationService>();
 builder.Services.AddScoped<IMedicalConsultationRepository, MedicalConsultationRepository>();
+// -- ConsultationMedicalTest
+builder.Services.AddScoped<IBaseRepository<ConsultationMedicalTest, Guid>, ConsultationMedicalTestRepository>();
+builder.Services.AddScoped<IConsultationMedicalTestRepository, ConsultationMedicalTestRepository>();
 
 
 // Mapper

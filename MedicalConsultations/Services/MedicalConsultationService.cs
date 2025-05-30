@@ -1,5 +1,6 @@
 using AutoMapper;
 using wirachain_backend.MedicalConsultations.Application.Commands;
+using wirachain_backend.MedicalConsultations.Application.Commands.Create;
 using wirachain_backend.MedicalConsultations.Application.Resources.Basic;
 using wirachain_backend.MedicalConsultations.Application.Resources.Show;
 using wirachain_backend.MedicalConsultations.Domain.Facades;
@@ -35,6 +36,7 @@ public class MedicalConsultationService(
             var medicalConsultation = medicalConsultationFacade.BuildMedicalConsultationFromCommand(command);
             await medicalConsultationFacade.BookMedicalConsultationAsync(medicalConsultation, doctorId, patientId,
                 clinicId);
+            await medicalConsultationFacade.AddAdditionalMedicalTests(medicalConsultation, command.MedicalTestIds);
             await medicalConsultationRepository.AddAsync(medicalConsultation);
             await unitOfWork.CommitTransactionAsync();
             return new MedicalConsultationResponse(medicalConsultation);

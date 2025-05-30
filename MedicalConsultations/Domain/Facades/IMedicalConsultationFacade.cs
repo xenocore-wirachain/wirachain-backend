@@ -1,4 +1,5 @@
 using wirachain_backend.MedicalConsultations.Application.Commands;
+using wirachain_backend.MedicalConsultations.Application.Commands.Create;
 using wirachain_backend.MedicalConsultations.Application.Requests.Create;
 using wirachain_backend.MedicalConsultations.Domain.Models;
 
@@ -9,4 +10,6 @@ public interface IMedicalConsultationFacade
     MedicalConsultation BuildMedicalConsultationFromCommand(CreateMedicalConsultationCommand command);
     Task BookMedicalConsultationAsync(MedicalConsultation medicalConsultation, Guid doctorId, Guid patientId,
         long clinicId);
+
+    Task AddAdditionalMedicalTests(MedicalConsultation medicalConsultation, IList<long> medicalTestIds);
 }

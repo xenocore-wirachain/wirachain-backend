@@ -2,14 +2,17 @@ using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.Clinics.Repositories;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.MedicalConsultations.Application.Commands;
+using wirachain_backend.MedicalConsultations.Application.Commands.Create;
 using wirachain_backend.MedicalConsultations.Domain.Facades;
 using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
+using wirachain_backend.MedicalTests.Domain.Models;
+using wirachain_backend.MedicalTests.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Repositories;
 
 namespace wirachain_backend.MedicalConsultations.Facades;
 
-public class MedicalConsultationFacade(IPatientRepository patientRepository, IDoctorRepository doctorRepository, IClinicRepository clinicRepository) : IMedicalConsultationFacade
+public class MedicalConsultationFacade(IPatientRepository patientRepository, IDoctorRepository doctorRepository, IClinicRepository clinicRepository, IMedicalTestRepository medicalTestRepository, IConsultationMedicalTestRepository consultationMedicalTestRepository) : IMedicalConsultationFacade
 {
     public MedicalConsultation BuildMedicalConsultationFromCommand(CreateMedicalConsultationCommand command)
     {
@@ -42,5 +45,18 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
         medicalConsultation.Patient = existingPatient;
         medicalConsultation.DoctorInCharge = existingDoctor;
         medicalConsultation.Clinic = existingClinic;
+    }
+
+    public async Task AddAdditionalMedicalTests(MedicalConsultation medicalConsultation, IList<long> medicalTestIds)
+    {
+        var medicalTests = await medicalTestRepository.ListByListMedicalTestId(medicalTestIds);
+
+        var newAdditionalMedicalTest = medicalTests.Select(mt => new ConsultationMedicalTest
+        {
+            MedicalTest = mt,
+            MedicalConsultation = medicalConsultation
+        });
+        
+        await consultationMedicalTestRepository.AddRangeAsync(newAdditionalMedicalTest);
     }
 }

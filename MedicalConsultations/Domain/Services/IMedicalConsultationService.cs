@@ -1,4 +1,5 @@
 using wirachain_backend.MedicalConsultations.Application.Commands;
+using wirachain_backend.MedicalConsultations.Application.Commands.Create;
 using wirachain_backend.MedicalConsultations.Application.Resources.Basic;
 using wirachain_backend.MedicalConsultations.Application.Resources.Show;
 using wirachain_backend.MedicalConsultations.Domain.Models;

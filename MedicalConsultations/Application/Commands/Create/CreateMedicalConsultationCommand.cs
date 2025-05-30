@@ -1,4 +1,4 @@
-namespace wirachain_backend.MedicalConsultations.Application.Commands;
+namespace wirachain_backend.MedicalConsultations.Application.Commands.Create;
 
 public class CreateMedicalConsultationCommand
 {
@@ -8,5 +8,6 @@ public class CreateMedicalConsultationCommand
     public DateTime ConsultationDate { get; set; }
     public TimeSpan CheckInTime { get; set; }
     public TimeSpan CheckOutTime { get; set; }
+    public IList<long> MedicalTestIds { get; set; } = new List<long>();
 
 }
