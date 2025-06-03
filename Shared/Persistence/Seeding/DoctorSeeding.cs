@@ -14,8 +14,12 @@ public class DoctorSeeding : IEntityTypeConfiguration<Doctor>
             Id = new Guid("51ddfd30-d8e3-4df7-905e-07065f2bd440"),
             FirstName = "Nathan",
             LastName = "Jones",
+            Email = "nathan@gmail.com",
+            HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234"),
+            Phone = "987654321",
             Gender = Gender.Male,
-            UserId = new Guid("2b0d06a3-0ad7-422f-b482-a0c2b58c0716")
+            UserId = new Guid("2b0d06a3-0ad7-422f-b482-a0c2b58c0716"),
+            Type = UserType.Doctor
         });
     }
 }

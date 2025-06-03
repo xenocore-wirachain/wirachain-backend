@@ -1,8 +1,9 @@
 using AutoMapper;
 using wirachain_backend.Auth.Application.Commands;
+using wirachain_backend.Auth.Application.Commands.Create;
 using wirachain_backend.Auth.Application.Commands.Update;
+using wirachain_backend.Auth.Application.Requests.Create;
 using wirachain_backend.Auth.Application.Requests.Update;
-using wirachain_backend.Auth.Resources.Create;
 using wirachain_backend.Clinics.Application.Commands;
 using wirachain_backend.Clinics.Application.Commands.Create;
 using wirachain_backend.Clinics.Application.Commands.Update;
@@ -36,7 +37,7 @@ public class ResourceToCommandProfile : Profile
 
         // User
         CreateMap<UpdateUserRequest, UpdateUserCommand>();
-        CreateMap<CreateUserRequest, CreateUserCommand>();
+        CreateMap<RegisterUserRequest, RegisterUserCommand>();
         
         // Patient
         CreateMap<UpdatePatientRequest, UpdatePatientCommand>();

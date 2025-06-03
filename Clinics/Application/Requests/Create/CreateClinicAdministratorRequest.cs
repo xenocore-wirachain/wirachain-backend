@@ -1,4 +1,4 @@
-using wirachain_backend.Auth.Resources.Create;
+using wirachain_backend.Auth.Application.Requests.Create;
 
 namespace wirachain_backend.Clinics.Application.Requests.Create;
 
@@ -8,5 +8,5 @@ public class CreateClinicAdministratorRequest
     public string LastName { get; set; } = string.Empty;
     public string Gender { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
-    public CreateUserRequest User { get; set; }
+    public CreateUserRequest User { get; set; } = null!;
 }

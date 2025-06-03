@@ -69,14 +69,10 @@ public class ClinicAdministratorService(
                 LastName = admin.LastName,
                 Gender = admin.Gender,
                 DateOfBirth = admin.DateOfBirth,
-                User = new User
-                {
-                    Email = admin.User.Email,
-                    HashedPassword = BCrypt.Net.BCrypt.HashPassword(admin.User.Password),
-                    Phone = admin.User.Phone,
-                    Name = admin.FirstName + " " + admin.LastName,
-                    Type = UserType.ClinicAdministrator,
-                }
+                Email = admin.User.Email,
+                HashedPassword = BCrypt.Net.BCrypt.HashPassword(admin.User.Password),
+                Phone = admin.User.Phone,
+                Type = UserType.ClinicAdministrator,
             };
 
             await clinicAdministratorRepository.AddAsync(newAdmin);
@@ -98,8 +94,7 @@ public class ClinicAdministratorService(
             if (existingAdmin == null)
                 throw new KeyNotFoundException("Doctor not found");
 
-            existingAdmin.User.Email = admin.User.Email;
-            existingAdmin.User.Name = admin.FirstName + " " + admin.LastName;
+            existingAdmin.Email = admin.Email;
             existingAdmin.FirstName = admin.FirstName;
             existingAdmin.LastName = admin.LastName;
             existingAdmin.UpdatedAt = DateTime.Now;
@@ -126,7 +121,7 @@ public class ClinicAdministratorService(
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            existingAdmin.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
+            existingAdmin.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
             await unitOfWork.CommitTransactionAsync();
         }
         catch (Exception e)

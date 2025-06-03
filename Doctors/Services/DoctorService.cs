@@ -1,13 +1,13 @@
 using wirachain_backend.Auth.Application.Requests.Patch;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Domain.Services.Communication;
+using wirachain_backend.Doctors.Application.Commands.Create;
 using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Domain.Facade;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.Doctors.Domain.Services;
 using wirachain_backend.Doctors.Domain.Services.Communication;
-using wirachain_backend.Doctors.Resources.Request;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
@@ -42,14 +42,10 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 LastName = doctor.LastName,
                 Gender = doctor.Gender,
                 DateOfBirth = doctor.DateOfBirth,
-                User = new User
-                {
-                    Email = doctor.Email,
-                    HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
-                    Phone = doctor.Phone,
-                    Name = doctor.FirstName + " " + doctor.LastName,
-                    Type = doctor.Type,
-                }
+                Email = doctor.Email,
+                HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
+                Phone = doctor.Phone,
+                Type = doctor.Type
             };
 
             // Assigning Clinics
@@ -79,9 +75,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
 
             await unitOfWork.BeginTransactionAsync();
             
-            existingDoctor.User.Email = doctor.User.Email;
-            existingDoctor.User.Phone = doctor.User.Phone;
-            existingDoctor.User.Name = doctor.FirstName + " " + doctor.LastName;
+            existingDoctor.Email = doctor.User.Email;
+            existingDoctor.Phone = doctor.User.Phone;
             existingDoctor.FirstName = doctor.FirstName;
             existingDoctor.LastName = doctor.LastName;
             existingDoctor.UpdatedAt = DateTime.Now;
@@ -159,7 +154,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            existingDoctor.User.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
+            existingDoctor.HashedPassword = BCrypt.Net.BCrypt.HashPassword(patchPasswordRequest.Password);
             await unitOfWork.CommitTransactionAsync();
         }
         catch (Exception e)

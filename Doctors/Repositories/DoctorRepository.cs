@@ -16,14 +16,12 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .ThenInclude(dc => dc.Clinic)
             .Include(doctor => doctor.DoctorMedicalSpecialties)
             .ThenInclude(doctorMedicalSpecialty => doctorMedicalSpecialty.MedicalSpecialty)
-            .Include(doctor => doctor.User)
             .FirstOrDefaultAsync();
     }
 
     public async Task<Doctor?> FindByEmailAsync(string email)
     {
         return await DbSet
-            .Where(doctor => doctor.User.Email == email)
             .FirstOrDefaultAsync();
     }
 
@@ -31,7 +29,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
     {
         var query = DbSet
             .Where(doctor => doctor.FirstName.Contains(searchTerm!) || doctor.LastName.Contains(searchTerm!) ||
-                             doctor.User.Email.Contains(searchTerm!))
+                             doctor.Email.Contains(searchTerm!))
             .OrderBy(doctor => doctor.Id)
             .AsQueryable();
 
@@ -55,7 +53,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .Include(doctorClinic => doctorClinic.Clinic)
             .Include(doctorClinic => doctorClinic.Doctor)
             .Where(dc => dc.Doctor.FirstName.ToLower().StartsWith(searchTerm.ToLower()) || dc.Doctor.LastName.ToLower().StartsWith(searchTerm.ToLower()) ||
-                         dc.Doctor.User.Email.ToLower().Contains(searchTerm.ToLower()))
+                         dc.Doctor.Email.ToLower().Contains(searchTerm.ToLower()))
             .Select(dc => dc.Doctor)
             .Distinct()
             .AsQueryable();

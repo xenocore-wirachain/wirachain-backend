@@ -1,12 +1,14 @@
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using wirachain_backend.Auth.Domain.Facades;
 using wirachain_backend.Auth.Domain.Models;
-using wirachain_backend.Auth.Domain.Repositories;
 using wirachain_backend.Auth.Domain.Services;
-using wirachain_backend.Auth.Repositories;
-using wirachain_backend.Auth.Services;
+using wirachain_backend.Auth.Facade;
 using wirachain_backend.Clinics.Domain.Facade;
 using wirachain_backend.Clinics.Domain.Models;
 using wirachain_backend.Clinics.Domain.Repositories;
@@ -49,21 +51,22 @@ using wirachain_backend.Patients.Domain.Services;
 using wirachain_backend.Patients.Facades;
 using wirachain_backend.Patients.Repositories;
 using wirachain_backend.Patients.Services;
-using wirachain_backend.People.Domain.Models;
-using wirachain_backend.People.Domain.Repositories;
-using wirachain_backend.People.Domain.Services;
-using wirachain_backend.People.Repositories;
-using wirachain_backend.People.Services;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Permissions.Domain.Repositories;
 using wirachain_backend.Permissions.Domain.Services;
 using wirachain_backend.Permissions.Repositories;
 using wirachain_backend.Permissions.Services;
+using wirachain_backend.Security.Application.Services;
+using wirachain_backend.Security.Domain.Repositories;
+using wirachain_backend.Security.Domain.Services;
+using wirachain_backend.Security.Repositories;
+using wirachain_backend.Security.Services;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Extensions.Swagger;
 using wirachain_backend.Shared.Middleware;
 using wirachain_backend.Shared.Persistence.Context;
 using wirachain_backend.Shared.Persistence.Repositories;
+using wirachain_backend.Shared.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -82,7 +85,6 @@ builder.Services.AddSwaggerGen(options =>
     options.EnableAnnotations();
     options.SchemaFilter<TimeSpanSchemaFilter>();
 });
-
 
 var connectionString = builder.Configuration.GetConnectionString("WiraChainDbConnection");
 
@@ -119,14 +121,11 @@ builder.Services.AddScoped<IClinicRepository, ClinicRepository>();
 builder.Services.AddScoped<IBaseRepository<Clinic, long>, ClinicRepository>();
 builder.Services.AddScoped<IClinicService, ClinicService>();
 builder.Services.AddScoped<IClinicFacade, ClinicFacade>();
-// -- Person
-builder.Services.AddScoped<IPersonRepository, PersonRepository>();
-builder.Services.AddScoped<IBaseRepository<Person, long>, PersonRepository>();
-builder.Services.AddScoped<IPersonService, PersonService>();
 // -- User
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBaseRepository<User, Guid>, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAccountFacade, AccountFacade>();
 // -- Doctor
 builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IBaseRepository<Doctor, Guid>, DoctorRepository>();
@@ -173,12 +172,41 @@ builder.Services.AddScoped<IBaseRepository<ConsultationMedicalTest, Guid>, Consu
 builder.Services.AddScoped<IConsultationMedicalTestRepository, ConsultationMedicalTestRepository>();
 
 
+// JwtService
+builder.Services.AddScoped<IJwtService, IJwtService>();
+
 // Mapper
 builder.Services.AddAutoMapper(
     typeof(ModelToResourceProfile),
     typeof(ResourceToCommandProfile),
     typeof(ResourceToModelProfile)
 );
+
+// Add JwtSettings
+builder.Services.Configure<JwtSettings>(
+    builder.Configuration.GetSection("JwtSettings"));
+
+// Security
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(
+    options =>
+    {
+        // Get JwtSettings from appsettings.json
+        var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
+        if (jwtSettings != null)
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                ValidateAudience = true,
+                ValidateIssuer = true,
+                ValidateLifetime = true, // Validates expiration
+                ValidIssuer = jwtSettings.Issuer,
+                ValidAudience = jwtSettings.Audience,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
+            };
+        }
+
+    });
 
 var app = builder.Build();
 app.UseStaticFiles(); // In order to use stylesheet.
@@ -191,6 +219,9 @@ using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
     context.Database.EnsureDeleted();
     context.Database.EnsureCreated();
 }
+
+app.UseAuthentication(); // Validating JWT
+app.UseAuthorization();
 
 // Using Swagger
 app.UseSwagger();

@@ -1,5 +1,4 @@
 using AutoMapper;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Auth.Resources.Show;
 using wirachain_backend.Clinics.Application.Requests.Create;
@@ -21,8 +20,6 @@ using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Application.Resources.Basic;
 using wirachain_backend.Patients.Application.Resources.Show;
 using wirachain_backend.Patients.Domain.Models;
-using wirachain_backend.People.Domain.Models;
-using wirachain_backend.People.Resources.Show;
 using wirachain_backend.Permissions.Application.Resources;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Shared.Domain.Services.Communication;
@@ -46,9 +43,6 @@ public class ModelToResourceProfile : Profile
             .ForMember(dc => dc.Address, expression => expression.MapFrom(clinic => clinic.Clinic.Address))
             .ForMember(dc => dc.Ruc, expression => expression.MapFrom(clinic => clinic.Clinic.Ruc));
 
-        // Person
-        CreateMap<Person, PersonResource>();
-
         // MedicalTest
         CreateMap<MedicalTest, MedicalTestResource>();
         CreateMap<MedicalTest, BasicMedicalTestResource>();
@@ -71,11 +65,7 @@ public class ModelToResourceProfile : Profile
         
         // ClinicAdministrator
         CreateMap<ClinicAdministrator, ClinicAdministratorResource>();
-        CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>()
-            .ForMember(resource => resource.Email, opt => opt.MapFrom(entity => entity.User.Email))
-            .ForMember(resource => resource.Phone, opt => opt.MapFrom(entity => entity.User.Phone))
-            .ForMember(resource => resource.UserId, opt => opt.MapFrom(entity => entity.User.Id))
-            .ForMember(resource => resource.Type, opt => opt.MapFrom(entity => entity.User.Type));
+        CreateMap<ClinicAdministrator, BasicClinicAdministratorResource>();
         CreateMap<PageResult<ClinicAdministrator>, PageResult<ClinicAdministratorResource>>();
         CreateMap<PageResult<ClinicAdministrator>, PageResult<BasicClinicAdministratorResource>>();
 

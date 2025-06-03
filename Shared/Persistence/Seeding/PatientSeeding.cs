@@ -16,9 +16,13 @@ public class PatientSeeding : IEntityTypeConfiguration<Patient>
             FirstName = "Nathan",
             LastName = "Jack",
             Gender = Gender.Male,
+            Email = "nathan@gmail.com",
+            Phone = "987654321",
+            HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234"),
             DateOfBirth = new DateTime(1980, 1, 1),
             CreatedAt = DateTime.Now,
             UpdatedAt = DateTime.Now,
+            Type = UserType.Patient
         });
     }
 }

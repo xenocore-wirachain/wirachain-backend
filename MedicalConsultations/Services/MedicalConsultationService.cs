@@ -62,4 +62,5 @@ public class MedicalConsultationService(
         return mapper.Map<PageResult<BasicMedicalConsultationResource>>(
             await medicalConsultationRepository.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm));
     }
+    
 }

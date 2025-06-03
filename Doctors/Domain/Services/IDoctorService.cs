@@ -1,9 +1,9 @@
 using wirachain_backend.Auth.Application.Requests.Patch;
 using wirachain_backend.Auth.Domain.Services.Communication;
+using wirachain_backend.Doctors.Application.Commands.Create;
 using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Services.Communication;
-using wirachain_backend.Doctors.Resources.Request;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Doctors.Domain.Services;

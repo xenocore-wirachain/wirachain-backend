@@ -13,7 +13,6 @@ public class PatientRepository(AppDbContext context) : BaseRepository<Patient, G
     public override async Task<Patient?> FindAsync(Guid id)
     {
         return await DbSet.Where(p => p.Id == id)
-            .Include(p => p.User)
             .FirstOrDefaultAsync();
     }
 
@@ -32,5 +31,4 @@ public class PatientRepository(AppDbContext context) : BaseRepository<Patient, G
             Results = items
         };
     }
-    
 }

@@ -1,6 +1,6 @@
 using wirachain_backend.Shared.Domain.Enumerations;
 
-namespace wirachain_backend.Doctors.Resources.Request;
+namespace wirachain_backend.Doctors.Application.Commands.Create;
 
 public class CreateDoctorCommand
 {

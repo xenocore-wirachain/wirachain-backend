@@ -1,6 +1,9 @@
+using AutoMapper;
 using wirachain_backend.Clinics.Domain.Repositories;
+using wirachain_backend.MedicalConsultations.Domain.Repositories;
 using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
+using wirachain_backend.Patients.Application.Resources.Basic;
 using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Repositories;
@@ -14,10 +17,12 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 namespace wirachain_backend.Patients.Services;
 
 public class PatientService(
+    IMedicalConsultationRepository medicalConsultationRepository,
     IPatientRepository patientRepository,
     IPatientClinicPermissionRepository patientClinicPermissionRepository,
     IPatientFacade patientFacade,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    IMapper mapper)
     : IPatientService
 {
     public async Task<PageResult<Patient>> PageBySearchTermAsync(int pageIndex, int pageSize, string searchTerm)
@@ -97,10 +102,15 @@ public class PatientService(
         }
     }
 
-    public async Task<PageResult<Patient>> PagePatientsByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
+    public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
         string searchTerm)
     {
         return await patientClinicPermissionRepository.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+    }
+
+    public async Task<PageResult<BasicPatientResource>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize, long clinicId, Guid doctorId, string searchTerm)
+    {
+        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId));
     }
 
     public async Task<PatientResponse> CreateAccessToClinicAsync(Guid patientId, long clinicId)
@@ -158,5 +168,10 @@ public class PatientService(
             await unitOfWork.RollbackTrasactionAsync();
             throw new ApplicationException(e.Message);
         }
+    }
+
+    public async Task<PageResult<BasicPatientResource>> PageQueryAsync(int pageIndex, int pageSize, string? searchTerm, Guid? doctorId, long? clinicId)
+    {
+        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId));
     }
 }

@@ -13,13 +13,12 @@ public class ClinicAdministratorRepository(AppDbContext context)
     public override async Task<ClinicAdministrator?> FindAsync(Guid id)
     {
         return await DbSet.Where(c => c.Id == id)
-            .Include(admin => admin.User)
             .FirstOrDefaultAsync();
     }
 
     public async Task<ClinicAdministrator?> FindByEmailAsync(string email)
     {
-        return await DbSet.Where(administrator => administrator.User.Email == email).FirstOrDefaultAsync();
+        return await DbSet.Where(administrator => administrator.Email == email).FirstOrDefaultAsync();
     }
 
     public async Task<PageResult<ClinicAdministrator>> ListByPageAsync(int pageIndex, int pageSize,
@@ -28,7 +27,6 @@ public class ClinicAdministratorRepository(AppDbContext context)
         var query = DbSet
             .Where(administrator => administrator.FirstName.Contains(searchTerm) ||
                                     administrator.LastName.Contains(searchTerm))
-            .Include(administrator => administrator.User)
             .OrderBy(a => a.Id)
             .AsQueryable();
 

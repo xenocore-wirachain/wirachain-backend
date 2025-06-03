@@ -5,7 +5,6 @@ using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
-using wirachain_backend.People.Domain.Models;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
@@ -16,7 +15,6 @@ namespace wirachain_backend.Shared.Persistence.Context;
 public class AppDbContext : DbContext
 {
     public DbSet<Clinic> Clinics { get; set; }
-    public DbSet<Person> People { get; set; }
     public DbSet<DoctorClinic> DoctorClinics { get; set; }
     public DbSet<Doctor> Doctors { get; set; }
     public DbSet<Patient> Patients { get; set; }
@@ -49,15 +47,11 @@ public class AppDbContext : DbContext
             .SetMedicalTestsTableAttributes()
             .SetMedicalSpecialtyTableAttributes()
             .SetMedicalSpecialtyRelations()
-            .SetPeopleTableAttributes()
-            .SetPeopleRelations()
             .SetMedicalConsultationTableAttributes()
             .SetMedicalConsultationRelations();
         
         // Seeding
         modelBuilder
-            .ApplyConfiguration(new UserSeeding())
-            .ApplyConfiguration(new PeopleSeeding())
             .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding())
@@ -66,7 +60,8 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new MedicalSpecialtySeeding())
             .ApplyConfiguration(new MedicalTestClinicSeeding())
             .ApplyConfiguration(new DoctorMedicalSpecialtySeeding())
-            .ApplyConfiguration(new DoctorClinicSeeding());
+            .ApplyConfiguration(new DoctorClinicSeeding())
+            .ApplyConfiguration(new MedicalConsultationSeeding());
         
         // Convert to snake case.
         modelBuilder.ConvertAllToSnakeCase();

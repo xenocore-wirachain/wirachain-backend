@@ -21,8 +21,7 @@ public class PatientFacade(
         existingPatient.LastName = command.LastName;
         existingPatient.DateOfBirth = command.DateOfBirth;
         existingPatient.Gender = command.Gender;
-        existingPatient.User.Name = command.FirstName + " " + command.LastName;
-        existingPatient.User.Email = command.User.Email;
+        existingPatient.Email = command.User.Email;
         existingPatient.UpdatedAt = DateTime.Now;
     }
 
@@ -35,14 +34,10 @@ public class PatientFacade(
             DateOfBirth = command.DateOfBirth,
             Gender = command.Gender,
             UpdatedAt = DateTime.Now,
-            User = new User
-            {
-                Email = command.User.Email,
-                Name = command.FirstName + " " + command.LastName,
-                Phone = command.User.Phone,
-                HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.User.Password),
-                Type = UserType.Patient
-            }
+            Email = command.User.Email,
+            Phone = command.User.Phone,
+            HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.User.Password),
+            Type = UserType.Patient,
         };
         return newPatient;
     }

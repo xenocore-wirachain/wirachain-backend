@@ -42,7 +42,25 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         string? searchTerm = "")
     {
         return mapper.Map<PageResult<Patient>, PageResult<BasicPatientResource>>(
-            await patientService.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
+            await patientService.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
+    }
+
+    [HttpGet("page/query")]
+    public async Task<PageResult<BasicPatientResource>> GetPatientByQueryOptionalAsync([FromQuery] int pageIndex,
+        [FromQuery] int pageSize, [FromQuery] string? searchTerm, [FromQuery] long? clinicId,
+        [FromQuery] Guid? doctorId
+    )
+    {
+        return await patientService.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId);
+    }
+
+    [HttpGet("clinic/{clinicId:long}/doctor/{doctorId:guid}")]
+    public async Task<PageResult<BasicPatientResource>> GetPatientByDoctorIdAndClinicIdAsync([FromQuery] int pageIndex,
+        [FromQuery] int pageSize, [FromRoute] long clinicId,
+        [FromRoute] Guid doctorId, [FromQuery] string? searchTerm = ""
+    )
+    {
+        return await patientService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, clinicId, doctorId, searchTerm!);
     }
 
     [HttpPost]
@@ -68,13 +86,14 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         return Ok(mapper.Map<PatientResource>(result.Data));
     }
 
+
     [HttpPost("{patientId:guid}/clinic/{clinicId:long}")]
     public async Task<IActionResult> CreatePatientToClinicPermission(Guid patientId, long clinicId)
     {
         await patientService.CreateAccessToClinicAsync(patientId, clinicId);
         return Ok(new { Message = "Clinic is allowed to see your profile." });
     }
-    
+
     [HttpPatch("{patientId:guid}/clinic/{clinicId:long}")]
     public async Task<IActionResult> AssignPatientToClinic(Guid patientId, long clinicId)
     {

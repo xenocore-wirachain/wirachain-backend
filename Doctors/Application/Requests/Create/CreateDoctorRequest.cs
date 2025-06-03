@@ -1,4 +1,4 @@
-using wirachain_backend.Auth.Resources.Create;
+using wirachain_backend.Auth.Application.Requests.Create;
 
 namespace wirachain_backend.Doctors.Application.Requests.Create;
 
