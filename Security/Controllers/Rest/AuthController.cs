@@ -1,10 +1,10 @@
 using System.Net.Mime;
 using AutoMapper;
-using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using wirachain_backend.Auth.Application.Requests.Create;
 using wirachain_backend.Auth.Domain.Services;
+using wirachain_backend.Security.Application.Requests.Auth;
 using wirachain_backend.Security.Domain.Services;
 
 namespace wirachain_backend.Security.Controllers.Rest;
@@ -28,7 +28,7 @@ public class AuthController(IUserService userService, IMapper mapper) : Controll
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest loginRequest)
     {
-        throw new NotImplementedException();
+        return Ok(await userService.LoginAsync(loginRequest));
     }
 
 }

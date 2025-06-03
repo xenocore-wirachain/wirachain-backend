@@ -59,6 +59,7 @@ using wirachain_backend.Permissions.Services;
 using wirachain_backend.Security.Application.Services;
 using wirachain_backend.Security.Domain.Repositories;
 using wirachain_backend.Security.Domain.Services;
+using wirachain_backend.Security.Infrastructure.Security;
 using wirachain_backend.Security.Repositories;
 using wirachain_backend.Security.Services;
 using wirachain_backend.Shared.Domain.Repositories;
@@ -173,7 +174,7 @@ builder.Services.AddScoped<IConsultationMedicalTestRepository, ConsultationMedic
 
 
 // JwtService
-builder.Services.AddScoped<IJwtService, IJwtService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
 
 // Mapper
 builder.Services.AddAutoMapper(

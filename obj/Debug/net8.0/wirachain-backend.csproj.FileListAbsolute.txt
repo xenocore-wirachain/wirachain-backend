@@ -542,3 +542,11 @@ D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\wirachain-backend.pdb
 D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\wirachain-backend.genruntimeconfig.cache
 D:\Xenocore\WiraChain\wirachain-backend\obj\Debug\net8.0\ref\wirachain-backend.dll
 D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\wirachain-backend.staticwebassets.runtime.json
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
