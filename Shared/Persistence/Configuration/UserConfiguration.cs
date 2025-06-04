@@ -22,6 +22,9 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<User>().Property(c => c.Phone);
         modelBuilder.Entity<User>().Property(c => c.UserType)
             .HasConversion<EnumConverter<UserType>>();
+        
+        // SystemAdministrator
+        modelBuilder.Entity<SystemAdministrator>().ToTable("SystemAdministrators");
 
         // Role
         modelBuilder.Entity<Role>().ToTable("Roles");

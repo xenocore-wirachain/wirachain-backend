@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "DP/16IL9RuLSnyseX0QVM5OMvui1or/7ZYdfwN0LgOw=",
+  "Hash": "eBhpEYuBDtEGORt0A72oTWobu4smRS4b7QWT4/67Dss=",
   "Source": "wirachain-backend",
   "BasePath": "_content/wirachain-backend",
   "Mode": "Default",
@@ -8,19 +8,19 @@
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [
     {
-      "Name": "wirachain-backend\\wwwroot",
+      "Name": "wirachain-backend/wwwroot",
       "Source": "wirachain-backend",
-      "ContentRoot": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wwwroot\\",
+      "ContentRoot": "/home/devmynuts/Documents/Wirachain/wirachain-backend/wwwroot/",
       "BasePath": "_content/wirachain-backend",
       "Pattern": "**"
     }
   ],
   "Assets": [
     {
-      "Identity": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wwwroot\\swagger-ui\\dark-swagger.css",
+      "Identity": "/home/devmynuts/Documents/Wirachain/wirachain-backend/wwwroot/swagger-ui/dark-swagger.css",
       "SourceId": "wirachain-backend",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Xenocore\\WiraChain\\wirachain-backend\\wwwroot\\",
+      "ContentRoot": "/home/devmynuts/Documents/Wirachain/wirachain-backend/wwwroot/",
       "BasePath": "_content/wirachain-backend",
       "RelativePath": "swagger-ui/dark-swagger.css",
       "AssetKind": "All",
@@ -33,7 +33,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\swagger-ui\\dark-swagger.css"
+      "OriginalItemSpec": "wwwroot/swagger-ui/dark-swagger.css"
     }
   ]
 }

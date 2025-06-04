@@ -27,7 +27,9 @@ public class UserRoleSeeding : IEntityTypeConfiguration<UserRole>
 
             new UserRole { UserId = Guid.Parse("dcf5afba-0960-449f-b967-9972af646ce2"), RoleId = 11 },
             new UserRole { UserId = Guid.Parse("dcf5afba-0960-449f-b967-9972af646ce2"), RoleId = 12 },
-            new UserRole { UserId = Guid.Parse("dcf5afba-0960-449f-b967-9972af646ce2"), RoleId = 15 }
+            new UserRole { UserId = Guid.Parse("dcf5afba-0960-449f-b967-9972af646ce2"), RoleId = 15 },
+            
+            new UserRole { UserId = Guid.Parse("569dd9fa-798d-4876-8d61-4573fea4b01d"), RoleId = 100 }
         );
 
     }

@@ -6,6 +6,7 @@ using wirachain_backend.MedicalSpecialties.Domain.Model;
 using wirachain_backend.MedicalTests.Domain.Models;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Permissions.Domain.Models;
+using wirachain_backend.Security.Domain.Models;
 using wirachain_backend.Shared.Extensions.Builder;
 using wirachain_backend.Shared.Persistence.Configuration;
 using wirachain_backend.Shared.Persistence.Seeding;
@@ -23,6 +24,7 @@ public class AppDbContext : DbContext
     public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
     public DbSet<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; }
     public DbSet<MedicalConsultation> MedicalConsultations { get; set; } 
+    public DbSet<SystemAdministrator> SystemAdministrators { get; set; }
     
     public AppDbContext(DbContextOptions options) : base(options)
     {
@@ -53,6 +55,7 @@ public class AppDbContext : DbContext
         // Seeding
         modelBuilder
             .ApplyConfiguration(new RoleSeeding())
+            .ApplyConfiguration(new SystemAdministratorSeeding())
             .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding())

@@ -12,9 +12,9 @@ public class DoctorSeeding : IEntityTypeConfiguration<Doctor>
         builder.HasData(new Doctor
         {
             Id = new Guid("51ddfd30-d8e3-4df7-905e-07065f2bd440"),
-            FirstName = "Nathan",
+            FirstName = "Paul",
             LastName = "Jones",
-            Email = "nathan@gmail.com",
+            Email = "paul.jones@gmail.com",
             HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234"),
             Phone = "987654321",
             Gender = Gender.Male,
