@@ -45,7 +45,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 Email = doctor.Email,
                 HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
                 Phone = doctor.Phone,
-                Type = doctor.Type
+                UserType = doctor.Type
             };
 
             // Assigning Clinics

@@ -52,6 +52,7 @@ public class AppDbContext : DbContext
         
         // Seeding
         modelBuilder
+            .ApplyConfiguration(new RoleSeeding())
             .ApplyConfiguration(new DoctorSeeding())
             .ApplyConfiguration(new ClinicAdministratorsSeeding())
             .ApplyConfiguration(new ClinicSeeding())
@@ -61,7 +62,8 @@ public class AppDbContext : DbContext
             .ApplyConfiguration(new MedicalTestClinicSeeding())
             .ApplyConfiguration(new DoctorMedicalSpecialtySeeding())
             .ApplyConfiguration(new DoctorClinicSeeding())
-            .ApplyConfiguration(new MedicalConsultationSeeding());
+            .ApplyConfiguration(new MedicalConsultationSeeding())
+            .ApplyConfiguration(new UserRoleSeeding());
         
         // Convert to snake case.
         modelBuilder.ConvertAllToSnakeCase();

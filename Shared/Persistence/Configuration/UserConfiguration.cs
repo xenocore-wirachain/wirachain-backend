@@ -20,7 +20,7 @@ public static partial class AppDbContextConfiguration
         modelBuilder.Entity<User>().Property(c => c.Email);
         modelBuilder.Entity<User>().Property(c => c.HashedPassword);
         modelBuilder.Entity<User>().Property(c => c.Phone);
-        modelBuilder.Entity<User>().Property(c => c.Type)
+        modelBuilder.Entity<User>().Property(c => c.UserType)
             .HasConversion<EnumConverter<UserType>>();
 
         // Role

@@ -19,7 +19,7 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
         return new MedicalConsultation
         {
             VisitReason = command.VisitReason,
-            ConsultationDate = command.ConsultationDate,
+            ConsultationDate = DateTime.Now,
             NextAppointmentDate = command.NextAppointmentDate,
             Notes = command.Notes,
             CheckInTime = command.CheckInTime,

@@ -5,6 +5,8 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using wirachain_backend.Auth.Domain.Models;
 using wirachain_backend.Security.Application.Services;
+using wirachain_backend.Security.Domain.Models;
+using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Settings;
 
 namespace wirachain_backend.Security.Infrastructure.Security;
@@ -21,20 +23,22 @@ public class JwtService : IJwtService
     public string GenerateToken(User user)
     {
         // Initializing claims
+
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}"),
+            new("userType", user.UserType.ToString("D"))
         };
 
         // Get roles
         var roles = user.UserRoles.Select(ur => ur.Role);
-        
+
         // Add roles to claims.
         foreach (var role in roles)
         {
-            claims.Add(new Claim(ClaimTypes.Role, role.Name));
+            claims.Add(new Claim(ClaimTypes.Role, char.ToLower(role.Name[0]) + role.Name.Substring(1)));
         }
 
         // Prepare secret key
@@ -46,7 +50,7 @@ public class JwtService : IJwtService
         // Token object
         var token = new JwtSecurityToken(claims: claims, audience: jwtSettings.Audience,
             expires: DateTime.Now.AddMinutes(double.Parse(jwtSettings.ExpirationMinutes)), signingCredentials: creds);
-        
+
         // Write token
         return new JwtSecurityTokenHandler().WriteToken(token);
     }

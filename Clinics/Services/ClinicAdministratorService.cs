@@ -72,7 +72,7 @@ public class ClinicAdministratorService(
                 Email = admin.User.Email,
                 HashedPassword = BCrypt.Net.BCrypt.HashPassword(admin.User.Password),
                 Phone = admin.User.Phone,
-                Type = UserType.ClinicAdministrator,
+                UserType = UserType.ClinicAdministrator,
             };
 
             await clinicAdministratorRepository.AddAsync(newAdmin);

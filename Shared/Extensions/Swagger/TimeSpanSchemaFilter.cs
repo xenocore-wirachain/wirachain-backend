@@ -13,7 +13,7 @@ public class TimeSpanSchemaFilter : ISchemaFilter
             schema.Type = "string";
             schema.Format = "time-span";
             schema.Example = new OpenApiString("14:30:00");
-            schema.Description = "Formato: HH:mm:ss (ej. 14:30:00)";
+            schema.Description = "Format: HH:mm:ss (ej. 14:30:00)";
         }
     }
 }

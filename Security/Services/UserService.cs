@@ -65,7 +65,7 @@ public class UserService(
             FirstName = existingUser.FirstName,
             LastName = existingUser.LastName,
             UserId = existingUser.Id,
-            ActiveToken = jwtService.GenerateToken(existingUser),
+            AccessToken = jwtService.GenerateToken(existingUser),
             RefreshToken = "not_available", // TO-DO
         };
         

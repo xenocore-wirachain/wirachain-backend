@@ -22,7 +22,7 @@ public class PatientSeeding : IEntityTypeConfiguration<Patient>
             DateOfBirth = new DateTime(1980, 1, 1),
             CreatedAt = DateTime.Now,
             UpdatedAt = DateTime.Now,
-            Type = UserType.Patient
+            UserType = UserType.Patient
         });
     }
 }

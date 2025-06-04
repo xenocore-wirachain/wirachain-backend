@@ -1,6 +1,7 @@
 
 
 using wirachain_backend.Auth.Domain.Models;
+using wirachain_backend.Security.Domain.Models;
 
 namespace wirachain_backend.Clinics.Domain.Models;
 

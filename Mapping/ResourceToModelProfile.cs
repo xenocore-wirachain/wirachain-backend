@@ -12,6 +12,7 @@ using wirachain_backend.Doctors.Application.Commands.Update;
 using wirachain_backend.Doctors.Application.Requests.Create;
 using wirachain_backend.Doctors.Application.Requests.Update;
 using wirachain_backend.Doctors.Domain.Models;
+using wirachain_backend.Security.Domain.Models;
 using CreateClinicAdministratorRequest = wirachain_backend.Clinics.Application.Requests.Create.CreateClinicAdministratorRequest;
 
 namespace wirachain_backend.Mapping;

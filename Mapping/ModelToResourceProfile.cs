@@ -22,6 +22,7 @@ using wirachain_backend.Patients.Application.Resources.Show;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Permissions.Application.Resources;
 using wirachain_backend.Permissions.Domain.Models;
+using wirachain_backend.Security.Domain.Models;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Mapping;

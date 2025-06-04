@@ -1,11 +1,7 @@
-using wirachain_backend.Clinics.Domain.Models;
-using wirachain_backend.Doctors.Domain.Models;
-using wirachain_backend.Patients.Domain.Models;
-using wirachain_backend.Security.Domain.Models;
 using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Domain.Models;
 
-namespace wirachain_backend.Auth.Domain.Models;
+namespace wirachain_backend.Security.Domain.Models;
 
 public class User : AuditModel
 {
@@ -16,7 +12,7 @@ public class User : AuditModel
     public string Phone { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string HashedPassword { get; set; } = string.Empty;
-    public UserType Type { get; set; }
+    public UserType UserType { get; set; }
     public Gender Gender { get; set; }
     public DateTime DateOfBirth { get; set; }
     

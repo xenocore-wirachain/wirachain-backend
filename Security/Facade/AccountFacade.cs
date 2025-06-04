@@ -10,6 +10,7 @@ using wirachain_backend.Doctors.Domain.Models;
 using wirachain_backend.Doctors.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Patients.Domain.Repositories;
+using wirachain_backend.Security.Domain.Models;
 using wirachain_backend.Shared.Domain.Enumerations;
 
 namespace wirachain_backend.Auth.Facade;

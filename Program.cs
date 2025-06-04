@@ -57,6 +57,7 @@ using wirachain_backend.Permissions.Domain.Services;
 using wirachain_backend.Permissions.Repositories;
 using wirachain_backend.Permissions.Services;
 using wirachain_backend.Security.Application.Services;
+using wirachain_backend.Security.Domain.Models;
 using wirachain_backend.Security.Domain.Repositories;
 using wirachain_backend.Security.Domain.Services;
 using wirachain_backend.Security.Infrastructure.Security;

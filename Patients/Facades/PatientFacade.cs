@@ -37,7 +37,7 @@ public class PatientFacade(
             Email = command.User.Email,
             Phone = command.User.Phone,
             HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.User.Password),
-            Type = UserType.Patient,
+            UserType = UserType.Patient,
         };
         return newPatient;
     }
