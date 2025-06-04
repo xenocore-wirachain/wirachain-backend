@@ -29,7 +29,7 @@ public class JwtService : IJwtService
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}"),
-            new("userType", user.UserType.ToString("D"))
+            new("userType", user.UserType.ToString("D") + 1)
         };
 
         // Get roles
