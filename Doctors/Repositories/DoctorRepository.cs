@@ -22,6 +22,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
     public async Task<Doctor?> FindByEmailAsync(string email)
     {
         return await DbSet
+            .Where(c => c.Email == email)
             .FirstOrDefaultAsync();
     }
 

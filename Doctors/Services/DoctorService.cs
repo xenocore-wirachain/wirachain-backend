@@ -13,9 +13,9 @@ using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Doctors.Services;
 
-public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepository, IDoctorFacade doctorFacade) : IDoctorService
+public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepository, IDoctorFacade doctorFacade)
+    : IDoctorService
 {
-    
     public async Task<DoctorResponse> FindAsync(Guid id)
     {
         var existingDoctor = await doctorRepository.FindAsync(id);
@@ -31,8 +31,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             var existingDoctor = await doctorRepository.FindByEmailAsync(doctor.Email);
             if (existingDoctor != null)
                 throw new ApplicationException("Doctor with this email already exists");
-            
-            
+
             await unitOfWork.BeginTransactionAsync();
 
             // Generating New Doctor
@@ -52,7 +51,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             await doctorFacade.AddClinicsAsync(newDoctor, doctor.ClinicIds);
             // Adding Specialty
             await doctorFacade.AddSpecialtiesAsync(newDoctor, doctor.MedicalSpecialtyIds);
-            
+
             await doctorRepository.AddAsync(newDoctor);
 
             await unitOfWork.CommitTransactionAsync();
@@ -74,22 +73,22 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 throw new ApplicationException("Doctor not found");
 
             await unitOfWork.BeginTransactionAsync();
-            
+
             existingDoctor.Email = doctor.User.Email;
             existingDoctor.Phone = doctor.User.Phone;
             existingDoctor.FirstName = doctor.FirstName;
             existingDoctor.LastName = doctor.LastName;
             existingDoctor.UpdatedAt = DateTime.Now;
             existingDoctor.Gender = doctor.Gender;
-            
+
             // Replace clinics
             await doctorFacade.ReplaceClinicsAsync(existingDoctor, doctor.ClinicIds);
-            
+
             // Replace specialties
             await doctorFacade.ReplaceSpecialtiesAsync(existingDoctor, doctor.MedicalSpecialtyIds);
-            
+
             doctorRepository.Update(existingDoctor);
-            
+
             await unitOfWork.CommitTransactionAsync();
             return new DoctorResponse(existingDoctor);
         }
@@ -125,7 +124,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         return await doctorRepository.PageAsync(pageIndex, pageSize, searchTerm);
     }
 
-    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId)
+    public async Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm,
+        Guid adminId)
     {
         return await doctorRepository.PageByAdminIdAsync(pageIndex, pageSize, searchTerm, adminId);
     }
@@ -142,14 +142,14 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
         }
         catch (Exception e)
         {
-           throw new ApplicationException(e.Message);
+            throw new ApplicationException(e.Message);
         }
     }
 
     public async Task ChangePasswordAsync(Guid doctorId, PatchPasswordRequest patchPasswordRequest)
     {
         var existingDoctor = await doctorRepository.FindAsync(doctorId);
-        if(existingDoctor == null)
+        if (existingDoctor == null)
             throw new KeyNotFoundException("Doctor not found");
         try
         {
@@ -167,9 +167,9 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
     public async Task RequestPatientPermissionAsync(Guid doctorId, long clinicId, Guid patientId)
     {
         var existingDoctor = await doctorRepository.FindAsync(doctorId);
-        if(existingDoctor is null)
+        if (existingDoctor is null)
             throw new KeyNotFoundException("Doctor not found");
-       
+
         try
         {
             await unitOfWork.BeginTransactionAsync();
