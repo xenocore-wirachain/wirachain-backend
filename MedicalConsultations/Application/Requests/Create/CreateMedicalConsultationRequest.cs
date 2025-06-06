@@ -5,7 +5,7 @@ public class CreateMedicalConsultationRequest
     public string VisitReason { get; set; } = string.Empty;
     public DateTime NextAppointmentDate { get; set; }
     public string Notes { get; set; } = string.Empty;
-    public DateTime CheckInTime { get; set; }
-    public DateTime CheckOutTime { get; set; }
+    public DateTime CheckInDateTime { get; set; }
+    public DateTime CheckOutDateTime { get; set; }
     public IList<long> MedicalTestIds { get; set; } = new List<long>();
 }
