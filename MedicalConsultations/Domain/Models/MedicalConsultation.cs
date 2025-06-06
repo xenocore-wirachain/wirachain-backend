@@ -13,8 +13,7 @@ public class MedicalConsultation : AuditModel
     public string Notes { get; set; } = string.Empty;
     public DateTime CheckInDateTime { get; set; }
     public DateTime CheckOutDateTime { get; set; }
-    public TimeSpan CheckInTimeSpan => CheckInDateTime - CheckOutDateTime;
-    // Foreign 
+    public TimeSpan DurationTimeSpan => CheckOutDateTime - CheckInDateTime;
     public Doctor DoctorInCharge { get; set; } = null!;
     public Guid DoctorInChargeId { get; set; }
     

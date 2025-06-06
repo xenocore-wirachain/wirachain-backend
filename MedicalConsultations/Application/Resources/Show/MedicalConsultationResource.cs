@@ -8,7 +8,9 @@ public class MedicalConsultationResource
 {
     public Guid Id { get; set; }
     public string Notes { get; set; }
-    public DateTime ConsultationDate { get; set; }
+    public DateTime CheckInDateTime { get; set; }
+    public DateTime CheckOutDateTime { get; set; }
+    public TimeSpan DurationTimeSpan { get; set; }
     public BasicDoctorResource DoctorInCharge { get; set; } = null!;
     public BasicPatientResource Patient { get; set; } = null!;
     public BasicClinicResource Clinic { get; set; } = null!;
