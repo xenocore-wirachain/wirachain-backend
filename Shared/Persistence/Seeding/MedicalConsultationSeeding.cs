@@ -15,13 +15,12 @@ public class MedicalConsultationSeeding : IEntityTypeConfiguration<MedicalConsul
             PatientId = new Guid("dcf5afba-0960-449f-b967-9972af646ce2"),
             VisitReason = "",
             Notes = "",
-            CheckInTime = TimeSpan.FromHours(2000D),
-            CheckOutTime = TimeSpan.FromHours(2000D),
+            CheckInDateTime = DateTime.Today,
+            CheckOutDateTime = DateTime.Today.AddHours(1),
             NextAppointmentDate = DateTime.Today.AddMonths(1),
             CreatedAt = DateTime.Today,
             UpdatedAt = DateTime.Today,
             DoctorInChargeId = new Guid("51ddfd30-d8e3-4df7-905e-07065f2bd440"),
-            ConsultationDate = DateTime.Today,
         });
     }
 }

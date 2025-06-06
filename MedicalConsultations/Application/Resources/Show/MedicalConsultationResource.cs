@@ -7,7 +7,7 @@ namespace wirachain_backend.MedicalConsultations.Application.Resources.Show;
 public class MedicalConsultationResource
 {
     public Guid Id { get; set; }
-    public string Description { get; set; }
+    public string Notes { get; set; }
     public DateTime ConsultationDate { get; set; }
     public BasicDoctorResource DoctorInCharge { get; set; } = null!;
     public BasicPatientResource Patient { get; set; } = null!;

@@ -30,7 +30,7 @@ public class MedicalConsultationRepository(AppDbContext context)
                                    consultation.DoctorInCharge.FirstName.ToLower().StartsWith(searchTerm) ||
                                    consultation.DoctorInCharge.LastName.ToLower().StartsWith(searchTerm) ||
                                    consultation.Clinic.Name.ToLower().StartsWith(searchTerm))
-            .OrderByDescending(consultation => consultation.ConsultationDate)
+            .OrderByDescending(consultation => consultation.CheckInTimeSpan)
             .AsQueryable();
 
         var totalCount = await query.CountAsync();
@@ -53,7 +53,7 @@ public class MedicalConsultationRepository(AppDbContext context)
                                    consultation.DoctorInCharge.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
                                    consultation.DoctorInCharge.LastName.ToLower().StartsWith(lowerSearchTerm) ||
                                    consultation.Clinic.Name.ToLower().StartsWith(lowerSearchTerm))
-            .OrderByDescending(consultation => consultation.ConsultationDate)
+            .OrderByDescending(consultation => consultation.CheckInDateTime)
             .AsQueryable();
 
         var totalCount = await query.CountAsync();

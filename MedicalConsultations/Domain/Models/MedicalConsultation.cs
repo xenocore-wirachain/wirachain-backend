@@ -8,23 +8,23 @@ namespace wirachain_backend.MedicalConsultations.Domain.Models;
 public class MedicalConsultation : AuditModel
 {
     public Guid Id { get; set; }
-    public string VisitReason { get; set; }
+    public string VisitReason { get; set; } = string.Empty;
     public DateTime NextAppointmentDate { get; set; }
-    public string Notes { get; set; }
-    public DateTime ConsultationDate { get; set; }
-    public TimeSpan CheckInTime { get; set; }
-    public TimeSpan CheckOutTime { get; set; }
+    public string Notes { get; set; } = string.Empty;
+    public DateTime CheckInDateTime { get; set; }
+    public DateTime CheckOutDateTime { get; set; }
+    public TimeSpan CheckInTimeSpan => CheckInDateTime - CheckOutDateTime;
     // Foreign 
-    public Doctor DoctorInCharge { get; set; }
+    public Doctor DoctorInCharge { get; set; } = null!;
     public Guid DoctorInChargeId { get; set; }
     
-    public Patient Patient { get; set; }
+    public Patient Patient { get; set; } = null!;
     public Guid PatientId { get; set; }
     
-    public Clinic Clinic { get; set; }
+    public Clinic Clinic { get; set; } = null!;
     public long ClinicId { get; set; }
     
     // Relations
-    public IList<ConsultationMedicalTest> ConsultationMedicalTests { get; set; }
+    public IList<ConsultationMedicalTest> ConsultationMedicalTests { get; set; } = new List<ConsultationMedicalTest>();
    
 }
