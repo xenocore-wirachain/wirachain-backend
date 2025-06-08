@@ -36,15 +36,27 @@ public class MedicalConsultationsController(IMedicalConsultationService medicalC
     }
 
     [HttpGet("doctor/{doctorId:guid}/clinic/{clinicId:long}")]
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync([FromQuery] int pageIndex,
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByDoctorIdAndClinicIdAsync(
+        [FromQuery] int pageIndex,
         [FromQuery] int pageSize, Guid doctorId,
         long clinicId, [FromQuery] string? searchTerm = "")
     {
-        return await medicalConsultationService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, doctorId, clinicId, searchTerm!);
+        return await medicalConsultationService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, doctorId, clinicId,
+            searchTerm!);
+    }
+
+    [HttpGet("clinic_administrator/{clinicAdminId:guid}")]
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByClinicAdministratorIdAsync(
+        [FromQuery] int pageIndex,
+        [FromQuery] int pageSize, [FromRoute] Guid clinicAdminId, [FromQuery] string? searchTerm = "")
+    {
+        return await medicalConsultationService.PageByClinicAdministratorIdAsync(pageIndex, pageSize, clinicAdminId,
+            searchTerm!);
     }
 
     [HttpGet("patient/{patientId:guid}")]
-    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string? searchTerm = "")
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(int pageIndex, int pageSize,
+        Guid patientId, string? searchTerm = "")
     {
         return await medicalConsultationService.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm!);
     }

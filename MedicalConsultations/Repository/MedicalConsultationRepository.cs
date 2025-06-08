@@ -26,10 +26,11 @@ public class MedicalConsultationRepository(AppDbContext context)
         var query = DbSet
             .Where(consultation => consultation.DoctorInChargeId == doctorId && consultation.ClinicId == clinicId &&
                                    (consultation.Patient.FirstName.ToLower().StartsWith(searchTerm) ||
-                                    consultation.Patient.LastName.ToLower().StartsWith(searchTerm)) ||
-                                   consultation.DoctorInCharge.FirstName.ToLower().StartsWith(searchTerm) ||
-                                   consultation.DoctorInCharge.LastName.ToLower().StartsWith(searchTerm) ||
-                                   consultation.Clinic.Name.ToLower().StartsWith(searchTerm))
+                                    consultation.Patient.LastName.ToLower().StartsWith(searchTerm) ||
+                                    consultation.DoctorInCharge.FirstName.ToLower().StartsWith(searchTerm) ||
+                                    consultation.DoctorInCharge.LastName.ToLower().StartsWith(searchTerm) ||
+                                    consultation.Clinic.Name.ToLower().StartsWith(searchTerm))
+            )
             .OrderByDescending(consultation => consultation.CheckInDateTime)
             .AsQueryable();
 
@@ -49,10 +50,11 @@ public class MedicalConsultationRepository(AppDbContext context)
         var query = DbSet
             .Where(consultation => consultation.PatientId == patientId &&
                                    (consultation.Patient.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
-                                    consultation.Patient.LastName.ToLower().StartsWith(lowerSearchTerm)) ||
-                                   consultation.DoctorInCharge.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
-                                   consultation.DoctorInCharge.LastName.ToLower().StartsWith(lowerSearchTerm) ||
-                                   consultation.Clinic.Name.ToLower().StartsWith(lowerSearchTerm))
+                                    consultation.Patient.LastName.ToLower().StartsWith(lowerSearchTerm) ||
+                                    consultation.DoctorInCharge.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
+                                    consultation.DoctorInCharge.LastName.ToLower().StartsWith(lowerSearchTerm) ||
+                                    consultation.Clinic.Name.ToLower().StartsWith(lowerSearchTerm))
+            )
             .OrderByDescending(consultation => consultation.CheckInDateTime)
             .AsQueryable();
 
@@ -106,6 +108,29 @@ public class MedicalConsultationRepository(AppDbContext context)
         {
             Results = items,
             Count = totalCount
+        };
+    }
+
+    public async Task<PageResult<MedicalConsultation>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize,
+        Guid clinicAdministratorId, string searchTerm)
+    {
+        var lowerSearchTerm = searchTerm.ToLower();
+        var query = DbSet.Include(consultation => consultation.Clinic).Where(consultation =>
+                consultation.Clinic.AdministratorId == clinicAdministratorId &&
+                (consultation.Patient.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
+                 consultation.Patient.LastName.ToLower().StartsWith(lowerSearchTerm) ||
+                 consultation.DoctorInCharge.FirstName.ToLower().StartsWith(lowerSearchTerm) ||
+                 consultation.DoctorInCharge.LastName.ToLower().StartsWith(lowerSearchTerm) ||
+                 consultation.Clinic.Name.ToLower().StartsWith(lowerSearchTerm)))
+            .AsQueryable();
+
+        var totalCount = await query.CountAsync();
+        var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return new PageResult<MedicalConsultation>
+        {
+            Count = totalCount,
+            Results = items
         };
     }
 }

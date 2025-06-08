@@ -20,4 +20,7 @@ public interface IMedicalConsultationService
 
     Task<PageResult<BasicMedicalConsultationResource>>
         PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string searchTerm);
+
+    Task<PageResult<BasicMedicalConsultationResource>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize,
+        Guid clinicAdministratorId, string searchTerm);
 }

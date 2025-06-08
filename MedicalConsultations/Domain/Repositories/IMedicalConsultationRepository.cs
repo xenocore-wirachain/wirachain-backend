@@ -12,4 +12,5 @@ public interface IMedicalConsultationRepository : IBaseRepository<MedicalConsult
     Task<PageResult<Patient>> PagePatientsByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize, Guid doctorId, long clinicId, string searchTerm);
     Task<PageResult<Patient>> PageQueryAsync(int pageIndex, int pageSize, string searchTerm,
         Guid? doctorId, long? clinicId);
+    Task<PageResult<MedicalConsultation>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize, Guid clinicAdministratorId, string searchTerm);
 }

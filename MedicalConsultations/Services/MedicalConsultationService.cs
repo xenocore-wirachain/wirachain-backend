@@ -4,6 +4,7 @@ using wirachain_backend.MedicalConsultations.Application.Commands.Create;
 using wirachain_backend.MedicalConsultations.Application.Resources.Basic;
 using wirachain_backend.MedicalConsultations.Application.Resources.Show;
 using wirachain_backend.MedicalConsultations.Domain.Facades;
+using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
 using wirachain_backend.MedicalConsultations.Domain.Services;
 using wirachain_backend.MedicalConsultations.Domain.Services.Communication;
@@ -62,5 +63,12 @@ public class MedicalConsultationService(
         return mapper.Map<PageResult<BasicMedicalConsultationResource>>(
             await medicalConsultationRepository.PageByPatientIdAsync(pageIndex, pageSize, patientId, searchTerm));
     }
-    
+
+    public async Task<PageResult<BasicMedicalConsultationResource>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize,
+        Guid clinicAdministratorId, string searchTerm)
+    {
+        return mapper.Map<PageResult<MedicalConsultation>, PageResult<BasicMedicalConsultationResource>>(
+            await medicalConsultationRepository.PageByClinicAdministratorIdAsync(pageIndex, pageSize, clinicAdministratorId, searchTerm));
+    }
+
 }
