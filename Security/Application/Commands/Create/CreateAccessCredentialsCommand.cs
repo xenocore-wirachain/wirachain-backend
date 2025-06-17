@@ -1,8 +1,6 @@
-using System.ComponentModel.DataAnnotations;
+namespace wirachain_backend.Security.Application.Commands.Create;
 
-namespace wirachain_backend.Auth.Application.Requests.Create;
-
-public class CreateUserRequest
+public class CreateAccessCredentialsCommand
 {
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;

@@ -7,13 +7,19 @@ using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Permissions.Domain.Repositories;
+using wirachain_backend.Shared.Application.Requests.Blockchain;
 using wirachain_backend.Shared.Domain.Enumerations;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Factory;
+using wirachain_backend.Shared.Integration.Fhir.Adapters;
+using wirachain_backend.Shared.Integration.Fhir.Domain.Services;
 
 namespace wirachain_backend.Patients.Facades;
 
 public class PatientFacade(
     IClinicRepository clinicRepository,
-    IPatientClinicPermissionRepository patientClinicPermissionRepository) : IPatientFacade
+    IEventEmitterFactory eventEmitterFactory,
+    IPatientClinicPermissionRepository patientClinicPermissionRepository, IFhirPatientService fhirPatientService) : IPatientFacade
 {
     public void UpdatePatientFromCommand(Patient existingPatient, UpdatePatientCommand command)
     {
@@ -44,8 +50,8 @@ public class PatientFacade(
 
     public async Task CreateAccessToClinicAsync(Patient patient, long clinicId)
     {
-        var existingClient = await clinicRepository.FindAsync(clinicId);
-        if (existingClient is null)
+        var existingClinic = await clinicRepository.FindAsync(clinicId);
+        if (existingClinic is null)
             throw new KeyNotFoundException($"Clinic with id {clinicId} does not exist");
 
         // var existingClinicPermission = await patientClinicPermissionRepository.
@@ -67,12 +73,21 @@ public class PatientFacade(
             }
         }
         
+        
         patient.PatientClinicPermissions.Add(new PatientClinicPermission
         {
-            Clinic = existingClient,
+            Clinic = existingClinic,
             IsRequired = false, // Just when doctors requires it.
             IsActive = true,
             PermissionStatus = PermissionStatus.Approved
+        });
+        
+        // Emit event to blockchain server.
+        IEventEmitter<GrantPermissionRequest> emitter = eventEmitterFactory.Create<GrantPermissionRequest>("GrantPermission");
+        await emitter.EmitEventAsync(0, new GrantPermissionRequest
+        {
+            PatientId = patient.Id,
+            ClinicId = existingClinic.Id,
         });
     }
 
@@ -121,5 +136,10 @@ public class PatientFacade(
                 $"Permission associated with clinic with ID {clinicId} and patient with ID {patient.Id} does not exist");
 
         patientClinicPermissionRepository.Remove(existingPatientClinicPermission);
+    }
+
+    public async Task CreatePatientFhirAsync(Patient patient)
+    {
+        await fhirPatientService.CreateAsync(patient.ToFhirPatient());
     }
 }

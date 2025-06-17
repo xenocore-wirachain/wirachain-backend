@@ -48,6 +48,7 @@ public class PatientService(
             var newPatient = patientFacade.BuildPatientFromCommand(command);
 
             await patientRepository.AddAsync(newPatient);
+            await patientFacade.CreatePatientFhirAsync(newPatient);
             
             await unitOfWork.CommitTransactionAsync();
             return new PatientResponse(newPatient);

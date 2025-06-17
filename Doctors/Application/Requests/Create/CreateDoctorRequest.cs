@@ -1,4 +1,5 @@
 using wirachain_backend.Auth.Application.Requests.Create;
+using wirachain_backend.Security.Application.Requests.Create;
 
 namespace wirachain_backend.Doctors.Application.Requests.Create;
 
@@ -11,5 +12,5 @@ public class CreateDoctorRequest
     public IList<long> ClinicIds { get; set; } = new List<long>();
     public IList<long> MedicalSpecialtyIds { get; set; } = new List<long>();
     public DateTime DateOfBirth { get; set; }
-    public CreateUserRequest User { get; set; } = null!;
+    public CreateAccessCredentialsRequest AccessCredentials { get; set; } = null!;
 }

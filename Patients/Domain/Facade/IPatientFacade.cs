@@ -13,5 +13,6 @@ public interface IPatientFacade
     Task GrantAccessToClinicAsync(Guid permissionId);
     Task GrantAccessToClinicAsync(Patient patient, long clinicId);
     Task RevokeAccessToClinicAsync(Patient patient, long clinicId);
+    Task CreatePatientFhirAsync(Patient patient);
     
 }

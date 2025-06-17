@@ -51,6 +51,10 @@
               "target": "Package",
               "version": "[4.0.3, )"
             },
+            "Hl7.Fhir.R4": {
+              "target": "Package",
+              "version": "[5.11.7, )"
+            },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
               "version": "[8.0.16, )"
@@ -76,6 +80,14 @@
             "MySqlConnector": {
               "target": "Package",
               "version": "[2.4.0, )"
+            },
+            "Nethereum.Contracts": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
+            "Nethereum.Web3": {
+              "target": "Package",
+              "version": "[5.0.0, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",

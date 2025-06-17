@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Hl7.Fhir.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -63,11 +64,24 @@ using wirachain_backend.Security.Domain.Services;
 using wirachain_backend.Security.Infrastructure.Security;
 using wirachain_backend.Security.Repositories;
 using wirachain_backend.Security.Services;
+using wirachain_backend.Shared.Application.Requests.Blockchain;
+using wirachain_backend.Shared.Domain.Managers;
 using wirachain_backend.Shared.Domain.Repositories;
+using wirachain_backend.Shared.Domain.Services;
+using wirachain_backend.Shared.Domain.Services.Blockchain;
 using wirachain_backend.Shared.Extensions.Swagger;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Factory;
+using wirachain_backend.Shared.Integration.Ethereum.Events;
+using wirachain_backend.Shared.Integration.Ethereum.Factory;
+using wirachain_backend.Shared.Integration.Ethereum.Managers;
+using wirachain_backend.Shared.Integration.Fhir.Domain.Services;
+using wirachain_backend.Shared.Integration.Fhir.Service;
+using wirachain_backend.Shared.Integration.Fhir.Settings;
 using wirachain_backend.Shared.Middleware;
 using wirachain_backend.Shared.Persistence.Context;
 using wirachain_backend.Shared.Persistence.Repositories;
+using wirachain_backend.Shared.Services;
 using wirachain_backend.Shared.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -111,11 +125,16 @@ builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         // Parse enum to string in camelcase format.
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(namingPolicy: JsonNamingPolicy.CamelCase));
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter(namingPolicy: JsonNamingPolicy.CamelCase));
     });
 
 // CORS
 builder.Services.AddCors();
+
+// HttpClient. Important for connecting to other api's
+builder.Services.AddHttpClient();
+
 
 // Services and Dependency Injection
 // -- Clinic --
@@ -172,10 +191,32 @@ builder.Services.AddScoped<IMedicalConsultationRepository, MedicalConsultationRe
 // -- ConsultationMedicalTest
 builder.Services.AddScoped<IBaseRepository<ConsultationMedicalTest, Guid>, ConsultationMedicalTestRepository>();
 builder.Services.AddScoped<IConsultationMedicalTestRepository, ConsultationMedicalTestRepository>();
+// -- Ethereum Service
+builder.Services.AddScoped<IEthereumService, EthereumService>();
+// -- FHIR Patient Service
+builder.Services.AddScoped<IFhirPatientService, FhirPatientService>();
 
 
 // JwtService
 builder.Services.AddScoped<IJwtService, JwtService>();
+
+//  Generate every time is need it.
+// -- GrantPermissionEmitter
+builder.Services.AddTransient<GrantPermissionEventEmitter>();
+// -- EventEmitter
+builder.Services.AddTransient<IEventEmitter, GrantPermissionEventEmitter>();
+
+// Just one
+// -- EventEmitterFactory
+builder.Services.AddSingleton<IEventEmitterFactory, EventEmitterFactory>();
+// -- Wallet Manager
+builder.Services.AddSingleton<IWalletManager, WalletManager>();
+
+// FHIR Serializers
+// -- FhirJsonSerializer
+builder.Services.AddScoped<FhirJsonSerializer>();
+// -- FhirJsonParser
+builder.Services.AddScoped<FhirJsonParser>();
 
 // Mapper
 builder.Services.AddAutoMapper(
@@ -187,6 +228,14 @@ builder.Services.AddAutoMapper(
 // Add JwtSettings
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection("JwtSettings"));
+
+// Add EthereumSettings
+builder.Services.Configure<EthereumSettings>(
+    builder.Configuration.GetSection("EthereumSettings"));
+
+// Add FhirSettings
+builder.Services.Configure<FhirSettings>(
+    builder.Configuration.GetSection("FhirSettings"));
 
 // Security
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(
@@ -207,7 +256,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
                 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
             };
         }
-
     });
 
 var app = builder.Build();

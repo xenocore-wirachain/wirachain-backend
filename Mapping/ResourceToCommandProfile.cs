@@ -25,6 +25,8 @@ using wirachain_backend.Patients.Application.Commands.Create;
 using wirachain_backend.Patients.Application.Commands.Update;
 using wirachain_backend.Patients.Application.Requests.Create;
 using wirachain_backend.Patients.Application.Requests.Update;
+using wirachain_backend.Security.Application.Commands.Create;
+using wirachain_backend.Security.Application.Requests.Create;
 
 namespace wirachain_backend.Mapping;
 
@@ -38,6 +40,7 @@ public class ResourceToCommandProfile : Profile
         // User
         CreateMap<UpdateUserRequest, UpdateUserCommand>();
         CreateMap<RegisterUserRequest, RegisterUserCommand>();
+        CreateMap<CreateAccessCredentialsRequest, CreateAccessCredentialsCommand>();
         
         // Patient
         CreateMap<UpdatePatientRequest, UpdatePatientCommand>();

@@ -27,19 +27,19 @@ public class ResourceToModelProfile : Profile
 
         // Doctor
         CreateMap<CreateDoctorRequest, CreateDoctorCommand>()
-            .ForMember(request => request.Email, expression => expression.MapFrom(resource => resource.User.Email))
+            .ForMember(request => request.Email, expression => expression.MapFrom(resource => resource.AccessCredentials.Email))
             .ForMember(request => request.Password,
-                expression => expression.MapFrom(resource => resource.User.Password))
-            .ForMember(request => request.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
+                expression => expression.MapFrom(resource => resource.AccessCredentials.Password))
+            .ForMember(request => request.Phone, expression => expression.MapFrom(resource => resource.AccessCredentials.Phone));
         CreateMap<UpdateDoctorRequest, Doctor>();
         CreateMap<UpdateDoctorRequest, UpdateDoctorCommand>();
 
         // ClinicAdministrator
         CreateMap<CreateClinicAdministratorRequest, CreateClinicAdministratorCommand>()
-            .ForPath(request => request.User.Email, expression => expression.MapFrom(resource => resource.User.Email))
+            .ForPath(request => request.User.Email, expression => expression.MapFrom(resource => resource.AccessCredentials.Email))
             .ForPath(request => request.User.Password,
-                expression => expression.MapFrom(resource => resource.User.Password))
-            .ForPath(request => request.User.Phone, expression => expression.MapFrom(resource => resource.User.Phone));
+                expression => expression.MapFrom(resource => resource.AccessCredentials.Password))
+            .ForPath(request => request.User.Phone, expression => expression.MapFrom(resource => resource.AccessCredentials.Phone));
         CreateMap<UpdateClinicAdministratorRequest, ClinicAdministrator>();
 
         // User

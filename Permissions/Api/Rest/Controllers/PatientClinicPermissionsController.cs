@@ -5,6 +5,8 @@ using wirachain_backend.Permissions.Application.Requests.Patch;
 using wirachain_backend.Permissions.Application.Resources;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Permissions.Domain.Services;
+using wirachain_backend.Shared.Domain.Services;
+using wirachain_backend.Shared.Domain.Services.Blockchain;
 using wirachain_backend.Shared.Domain.Services.Communication;
 
 namespace wirachain_backend.Permissions.Api.Rest.Controllers;
@@ -12,7 +14,9 @@ namespace wirachain_backend.Permissions.Api.Rest.Controllers;
 [ApiController]
 [Route("api/v0/[controller]")]
 [SwaggerTag("Patient Clinic Permissions")]
-public class PatientClinicPermissionsController(IPatientClinicPermissionService patientClinicPermissionService)
+public class PatientClinicPermissionsController(
+    IPatientClinicPermissionService patientClinicPermissionService,
+    IEthereumService ethereumService)
     : ControllerBase
 {
     [HttpGet("page/clinic/{clinicId:long}")]
@@ -32,19 +36,27 @@ public class PatientClinicPermissionsController(IPatientClinicPermissionService 
     }
 
     [HttpPatch("{patientId:guid}/clinic/{clinicId:long}/permission-status")]
-    public async Task<IActionResult> PatchPermissionStatusByPatientIdAndClinicIdAsync([FromRoute] Guid patientId, [FromRoute] long clinicId,
+    public async Task<IActionResult> PatchPermissionStatusByPatientIdAndClinicIdAsync([FromRoute] Guid patientId,
+        [FromRoute] long clinicId,
         PatchPermissionStatusRequest request)
     {
         await patientClinicPermissionService.PatchPatientClinicPermissionStatusByPatientIdAndClinicIdAsync(patientId,
             clinicId, request.PermissionStatus);
         return Ok(new { message = "Updated permission status" });
     }
-    
+
     [HttpPatch("{permissionId:guid}/permission-status")]
     public async Task<IActionResult> PatchPermissionStatusAsync([FromRoute] Guid permissionId,
         PatchPermissionStatusRequest request)
     {
-        await patientClinicPermissionService.PatchPatientClinicPermissionStatusByIdAsync(permissionId, request.PermissionStatus);
+        await patientClinicPermissionService.PatchPatientClinicPermissionStatusByIdAsync(permissionId,
+            request.PermissionStatus);
         return Ok(new { message = "Updated permission status" });
+    }
+
+    [HttpGet("ethereum/{contractName}")]
+    public async Task<IActionResult> GetEthereumAsync(string contractName)
+    {
+        return Ok(await ethereumService.GetContractByName(contractName));
     }
 }
