@@ -2,7 +2,7 @@ using Microsoft.Extensions.Options;
 using Nethereum.Contracts;
 using Nethereum.Web3;
 using wirachain_backend.Shared.Domain.Services;
-using wirachain_backend.Shared.Domain.Services.Blockchain;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Service;
 using wirachain_backend.Shared.Settings;
 
 namespace wirachain_backend.Shared.Services;

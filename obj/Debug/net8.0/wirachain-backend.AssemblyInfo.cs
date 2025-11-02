@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wirachain-backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63da5623d4ac5f5062fb57d006015b4b6126739d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ff57f66cfe83fa8b31ba45bea9959340ae4b9df")]
 [assembly: System.Reflection.AssemblyProductAttribute("wirachain-backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wirachain-backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

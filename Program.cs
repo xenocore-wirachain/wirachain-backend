@@ -64,14 +64,13 @@ using wirachain_backend.Security.Domain.Services;
 using wirachain_backend.Security.Infrastructure.Security;
 using wirachain_backend.Security.Repositories;
 using wirachain_backend.Security.Services;
-using wirachain_backend.Shared.Application.Requests.Blockchain;
-using wirachain_backend.Shared.Domain.Managers;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services;
-using wirachain_backend.Shared.Domain.Services.Blockchain;
 using wirachain_backend.Shared.Extensions.Swagger;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Factory;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Managers;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Service;
 using wirachain_backend.Shared.Integration.Ethereum.Events;
 using wirachain_backend.Shared.Integration.Ethereum.Factory;
 using wirachain_backend.Shared.Integration.Ethereum.Managers;
@@ -203,8 +202,10 @@ builder.Services.AddScoped<IJwtService, JwtService>();
 //  Generate every time is need it.
 // -- GrantPermissionEmitter
 builder.Services.AddTransient<GrantPermissionEventEmitter>();
-// -- EventEmitter
-builder.Services.AddTransient<IEventEmitter, GrantPermissionEventEmitter>();
+// -- RevokePermissionEmitter
+builder.Services.AddTransient<RevokePermissionEventEmitter>();
+
+
 
 // Just one
 // -- EventEmitterFactory

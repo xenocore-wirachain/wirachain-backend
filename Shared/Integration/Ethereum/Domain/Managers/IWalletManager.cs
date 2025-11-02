@@ -1,6 +1,6 @@
 using Nethereum.Web3.Accounts;
 
-namespace wirachain_backend.Shared.Domain.Managers;
+namespace wirachain_backend.Shared.Integration.Ethereum.Domain.Managers;
 
 public interface IWalletManager
 {

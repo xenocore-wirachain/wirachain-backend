@@ -6,8 +6,8 @@ using wirachain_backend.Permissions.Application.Resources;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Permissions.Domain.Services;
 using wirachain_backend.Shared.Domain.Services;
-using wirachain_backend.Shared.Domain.Services.Blockchain;
 using wirachain_backend.Shared.Domain.Services.Communication;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Service;
 
 namespace wirachain_backend.Permissions.Api.Rest.Controllers;
 

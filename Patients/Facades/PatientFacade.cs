@@ -7,8 +7,8 @@ using wirachain_backend.Patients.Domain.Facade;
 using wirachain_backend.Patients.Domain.Models;
 using wirachain_backend.Permissions.Domain.Models;
 using wirachain_backend.Permissions.Domain.Repositories;
-using wirachain_backend.Shared.Application.Requests.Blockchain;
 using wirachain_backend.Shared.Domain.Enumerations;
+using wirachain_backend.Shared.Integration.Ethereum.Application.Requests;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Factory;
 using wirachain_backend.Shared.Integration.Fhir.Adapters;
@@ -83,8 +83,8 @@ public class PatientFacade(
         });
         
         // Emit event to blockchain server.
-        IEventEmitter<GrantPermissionRequest> emitter = eventEmitterFactory.Create<GrantPermissionRequest>("GrantPermission");
-        await emitter.EmitEventAsync(0, new GrantPermissionRequest
+        IEventEmitter<PermissionRequest> emitter = eventEmitterFactory.Create<PermissionRequest>("GrantPermission");
+        await emitter.EmitEventAsync(0, new PermissionRequest
         {
             PatientId = patient.Id,
             ClinicId = existingClinic.Id,

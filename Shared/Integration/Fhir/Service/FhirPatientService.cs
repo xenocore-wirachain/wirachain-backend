@@ -30,7 +30,6 @@ public class FhirPatientService : IFhirPatientService
         var strJson = await _fhirSerializer.SerializeToStringAsync(patient);
         var content = new StringContent(strJson);
         content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json+fhir");
-        Console.WriteLine($"JASDJASD: {_settings.BaseUrl}/Patient");
         var response = await _httpClient.PostAsync($"{_settings.BaseUrl}/Patient", content);
         response.EnsureSuccessStatusCode();
         

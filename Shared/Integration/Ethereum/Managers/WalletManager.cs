@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 using Nethereum.Web3.Accounts;
-using wirachain_backend.Shared.Domain.Managers;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Managers;
 using wirachain_backend.Shared.Settings;
 
 namespace wirachain_backend.Shared.Integration.Ethereum.Managers;

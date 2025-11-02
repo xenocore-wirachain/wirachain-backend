@@ -11,6 +11,7 @@ public class EthereumSettings
     public List<string> PrivateKeys { get; set; } = new();
     public string RpcUrl { get; set; } = string.Empty;
     public string AbiDispatcherUrl { get; set; } = string.Empty;
+    public string SmartContractManagerUrl { get; set; } = string.Empty;
     public Dictionary<string, ContractSettings> Contracts { get; set; } = new();
     public List<string> AllPrivateKeys => MergedPrivateKeys();
 

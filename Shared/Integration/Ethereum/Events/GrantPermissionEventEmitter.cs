@@ -1,48 +1,53 @@
+using System.Numerics;
+using System.Text.Json;
 using Microsoft.Extensions.Options;
 using Nethereum.Contracts;
+using Nethereum.Hex.HexTypes;
+using Nethereum.RPC.Eth.DTOs;
 using Nethereum.Web3;
 using Nethereum.Web3.Accounts;
-using wirachain_backend.Shared.Application.Requests.Blockchain;
-using wirachain_backend.Shared.Domain.Managers;
+using wirachain_backend.Shared.Integration.Ethereum.Application.Requests;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Managers;
+using wirachain_backend.Shared.Integration.Ethereum.Domain.Models;
 using wirachain_backend.Shared.Settings;
 
 namespace wirachain_backend.Shared.Integration.Ethereum.Events;
 
-public class GrantPermissionEventEmitter : IEventEmitter<GrantPermissionRequest>, IEventEmitter
+public class GrantPermissionEventEmitter : IEventEmitter<PermissionRequest>
 {
     private readonly EthereumSettings _settings;
-    private readonly IWalletManager _walletManager;
     private readonly HttpClient _httpClient;
-    private readonly ILogger<GrantPermissionEventEmitter> _logger;
+    private readonly IWalletManager _walletManager;
 
-    public GrantPermissionEventEmitter(IOptions<EthereumSettings> options, IWalletManager walletManager,
-        HttpClient httpClient, ILogger<GrantPermissionEventEmitter> logger)
+    public GrantPermissionEventEmitter(IOptions<EthereumSettings> options, HttpClient httpClient,
+        IWalletManager walletManager)
     {
         _settings = options.Value;
-        _walletManager = walletManager;
         _httpClient = httpClient;
-        _logger = logger;
+        _walletManager = walletManager;
     }
 
-    public async Task EmitEventAsync(int signerIndex, GrantPermissionRequest request)
+    public async Task EmitEventAsync(int signerIndex, PermissionRequest request)
     {
-        var privateKey = _walletManager.GetAccountByIndex(signerIndex).PrivateKey;
-        var account = new Account(privateKey);
-        var blockchainBaseUrl = _settings.RpcUrl;
-        var abiDispatcherUrl = _settings.AbiDispatcherUrl;
+        HttpResponseMessage response = await _httpClient.GetAsync($"{_settings.SmartContractManagerUrl}/contract/1");
+        response.EnsureSuccessStatusCode();
 
-        // Port to enter to the blockchain node
-        var web3 = new Web3(account, blockchainBaseUrl);
-        
-        var contractInSettings = _settings.Contracts["EventPermissions"];
-        var contractAddress = contractInSettings.Address;
-        
-        // Retrieving ABI.
-        var abiFromContract = await _httpClient.GetStringAsync($"{abiDispatcherUrl}/{contractInSettings.Path}");
+        var account = new Account("0x8fcfc18a4bb9212fd9c0811c96f58c4200420fd836f8af03066df130b2baee05");
+        var web3 = new Web3(account, _settings.RpcUrl);
 
-        var contract = web3.Eth.GetContract(abiFromContract, contractAddress);
+        var responseString = await response.Content.ReadAsStringAsync();
+        Console.WriteLine(responseString);
+        var contractData = JsonSerializer.Deserialize<SmartContract>(responseString,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
 
+        var contract = web3.Eth.GetContract(contractData?.Abi, contractData?.Address);
+        Console.WriteLine($"Contract Address: {contractData?.Address}");
+        Console.WriteLine($"Contract ABI: {contractData?.Abi}");
+        // Get Function from Contract
         Function function = contract.GetFunction("grantPatientPermission");
 
         // Transform GUID to String
@@ -56,8 +61,10 @@ public class GrantPermissionEventEmitter : IEventEmitter<GrantPermissionRequest>
         // Send transaction
         var txHash = await function.SendTransactionAsync(from: account.Address, gas: gasEstimate, value: null,
             functionInput: [patientGuidString, request.ClinicId]);
+
+        Console.WriteLine($"Sent Transaction: {txHash}");
     }
 
-    async Task IEventEmitter.EmitEventAsync(int signerIndex, object request) =>
-        await EmitEventAsync(signerIndex, (GrantPermissionRequest)request);
+    public async Task EmitEventAsync(int signerIndex, object request) =>
+        await EmitEventAsync(signerIndex, (PermissionRequest)request);
 }

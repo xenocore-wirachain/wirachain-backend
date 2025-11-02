@@ -1,6 +1,6 @@
 using Nethereum.Contracts;
 
-namespace wirachain_backend.Shared.Domain.Services.Blockchain;
+namespace wirachain_backend.Shared.Integration.Ethereum.Domain.Service;
 
 public interface IEthereumService
 {

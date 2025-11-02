@@ -592,3 +592,9 @@ D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Fhir.Metrics.dll
 D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Hl7.Fhir.Base.dll
 D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Hl7.Fhir.Conformance.dll
 D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Hl7.Fhir.R4.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Castle.Core.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\Moq.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\xunit.abstractions.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\xunit.assert.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\xunit.core.dll
+D:\Xenocore\WiraChain\wirachain-backend\bin\Debug\net8.0\xunit.execution.dotnet.dll

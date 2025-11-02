@@ -5,7 +5,7 @@ public interface IEventEmitter
     Task EmitEventAsync(int signerIndex, object request);
 }
 
-public interface IEventEmitter<in T>
+public interface IEventEmitter<in T> : IEventEmitter
 {
     Task EmitEventAsync(int signerIndex, T request);
 }

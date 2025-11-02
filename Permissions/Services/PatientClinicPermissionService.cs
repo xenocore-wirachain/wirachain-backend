@@ -2,10 +2,10 @@ using AutoMapper;
 using wirachain_backend.Permissions.Application.Resources;
 using wirachain_backend.Permissions.Domain.Repositories;
 using wirachain_backend.Permissions.Domain.Services;
-using wirachain_backend.Shared.Application.Requests.Blockchain;
 using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Domain.Repositories;
 using wirachain_backend.Shared.Domain.Services.Communication;
+using wirachain_backend.Shared.Integration.Ethereum.Application.Requests;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Events;
 using wirachain_backend.Shared.Integration.Ethereum.Domain.Factory;
 using wirachain_backend.Shared.Integration.Ethereum.Factory;
@@ -66,9 +66,9 @@ public class PatientClinicPermissionService(
             existingPatientClinicPermission.PermissionStatus = PermissionStatus.Approved;
         }
 
-        IEventEmitter<GrantPermissionRequest> emitter = eventEmitterFactory.Create<GrantPermissionRequest>("GrantPermission");
+        IEventEmitter<PermissionRequest> emitter = eventEmitterFactory.Create<PermissionRequest>("GrantPermission");
 
-        await emitter.EmitEventAsync(0, new GrantPermissionRequest
+        await emitter.EmitEventAsync(0, new PermissionRequest
         {
             PatientId = existingPatientClinicPermission.PatientId,
             ClinicId = existingPatientClinicPermission.ClinicId,
