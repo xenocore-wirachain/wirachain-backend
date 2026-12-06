@@ -84,6 +84,15 @@ public class DoctorsController(IDoctorService doctorService, IMapper mapper) : C
         return Ok(mapper.Map<DoctorResource>(response.Data));
     }
 
+    [HttpPatch("{doctorId:guid}/activate")]
+    public async Task<IActionResult> ActivateDoctorAsync(Guid doctorId)
+    {
+        var response = await doctorService.ActivateAsync(doctorId);
+        if (!response.Success)
+            return BadRequest(response);
+        return Ok(mapper.Map<DoctorResource>(response.Data));
+    }
+
     [HttpPatch("{id:guid}/password")]
     public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordRequest passwordRequest)
     {

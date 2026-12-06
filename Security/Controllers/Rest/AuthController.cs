@@ -31,4 +31,18 @@ public class AuthController(IUserService userService, IMapper mapper) : Controll
         return Ok(await userService.LoginAsync(loginRequest));
     }
 
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request)
+    {
+        await userService.ForgotPasswordAsync(request);
+        return Ok(new { message = "If the email is registered, a reset link has been sent." });
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request)
+    {
+        await userService.ResetPasswordAsync(request);
+        return Ok(new { message = "Password updated successfully." });
+    }
+
 }

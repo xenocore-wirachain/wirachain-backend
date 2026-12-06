@@ -14,6 +14,7 @@ public interface IDoctorService
     Task<DoctorResponse> AddAsync(CreateDoctorCommand doctor);
     Task<DoctorResponse> UpdateAsync(Guid doctorId, UpdateDoctorCommand doctor);
     Task<DoctorResponse> RemoveAsync(Guid doctorId);
+    Task<DoctorResponse> ActivateAsync(Guid doctorId);
     Task<PageResult<Doctor>> FindByPageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<PageResult<Doctor>> PageByAdminIdAsync(int pageIndex, int pageSize, string searchTerm, Guid adminId);
     Task<DoctorResponse> AssignDoctorToClinicAsync(Guid doctorId, long clinicId);

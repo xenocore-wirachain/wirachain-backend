@@ -192,6 +192,8 @@ builder.Services.AddScoped<IBaseRepository<ConsultationMedicalTest, Guid>, Consu
 builder.Services.AddScoped<IConsultationMedicalTestRepository, ConsultationMedicalTestRepository>();
 // -- Ethereum Service
 builder.Services.AddScoped<IEthereumService, EthereumService>();
+// -- Email (password recovery)
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 // -- FHIR Patient Service
 builder.Services.AddScoped<IFhirPatientService, FhirPatientService>();
 
@@ -233,6 +235,10 @@ builder.Services.Configure<JwtSettings>(
 // Add EthereumSettings
 builder.Services.Configure<EthereumSettings>(
     builder.Configuration.GetSection("EthereumSettings"));
+
+// Add EmailSettings
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
 
 // Add FhirSettings
 builder.Services.Configure<FhirSettings>(

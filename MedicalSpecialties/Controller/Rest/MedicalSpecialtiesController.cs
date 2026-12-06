@@ -54,4 +54,11 @@ public class MedicalSpecialtiesController(IMedicalSpecialtyService medicalSpecia
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
     }
 
+    [HttpPatch("{medicalSpecialtyId:long}/activate")]
+    public async Task<IActionResult> ActivateMedicalSpecialistAsync(long medicalSpecialtyId)
+    {
+        var result = await medicalSpecialtyService.ActivateAsync(medicalSpecialtyId);
+        return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
+    }
+
 }

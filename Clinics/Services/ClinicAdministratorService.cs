@@ -41,7 +41,33 @@ public class ClinicAdministratorService(
 
             await unitOfWork.BeginTransactionAsync();
 
-            clinicAdministratorRepository.Remove(existingAdmin);
+            // The account is deactivated, not deleted, so it can be reactivated later.
+            existingAdmin.IsActive = false;
+            existingAdmin.UpdatedAt = DateTime.Now;
+            clinicAdministratorRepository.Update(existingAdmin);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new ClinicAdministratorResponse(existingAdmin);
+        }
+        catch (Exception e)
+        {
+            return new ClinicAdministratorResponse(e.Message);
+        }
+    }
+
+    public async Task<ClinicAdministratorResponse> ActivateAsync(Guid id)
+    {
+        try
+        {
+            var existingAdmin = await clinicAdministratorRepository.FindAsync(id);
+            if (existingAdmin == null)
+                throw new ApplicationException("Admin not found");
+
+            await unitOfWork.BeginTransactionAsync();
+
+            existingAdmin.IsActive = true;
+            existingAdmin.UpdatedAt = DateTime.Now;
+            clinicAdministratorRepository.Update(existingAdmin);
 
             await unitOfWork.CommitTransactionAsync();
             return new ClinicAdministratorResponse(existingAdmin);

@@ -7,6 +7,7 @@ public class CreateDoctorCommand
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public Gender Gender { get; set; }
+    public string DocumentNumber { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
     public string Phone { get; set; }
     public string Email { get; set; }

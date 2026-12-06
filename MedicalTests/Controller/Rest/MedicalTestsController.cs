@@ -57,6 +57,13 @@ public class MedicalTestsController(IMedicalTestService medicalTestService, IMap
         return Ok(mapper.Map<MedicalTestResource>(result.Data));
     }
 
+    [HttpPatch("{medicalTestId:long}/activate")]
+    public async Task<IActionResult> ActivateMedicalTestAsync(long medicalTestId)
+    {
+        var result = await medicalTestService.ActivateAsync(medicalTestId);
+        return Ok(mapper.Map<MedicalTestResource>(result.Data));
+    }
+
     [HttpGet("administrator/{administratorId:guid}")]
     public async Task<IEnumerable<BasicMedicalTestResource>> GetMedicalTestAdministratorAsync(Guid administratorId)
     {

@@ -1,3 +1,4 @@
+using wirachain_backend.Shared.Domain.Enumerations;
 using AutoMapper;
 using wirachain_backend.Clinics.Domain.Repositories;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
@@ -104,14 +105,14 @@ public class PatientService(
     }
 
     public async Task<PageResult<Patient>> PageByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
-        string searchTerm)
+        string searchTerm, PatientStatus? status = null, string? diagnosis = null)
     {
-        return await patientClinicPermissionRepository.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm);
+        return await patientClinicPermissionRepository.PagePatientsByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm, status, diagnosis);
     }
 
-    public async Task<PageResult<BasicPatientResource>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize, long clinicId, Guid doctorId, string searchTerm)
+    public async Task<PageResult<BasicPatientResource>> PageByDoctorIdAndClinicIdAsync(int pageIndex, int pageSize, long clinicId, Guid doctorId, string searchTerm, PatientStatus? status = null, string? diagnosis = null)
     {
-        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId));
+        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId, status, diagnosis));
     }
 
     public async Task<PatientResponse> CreateAccessToClinicAsync(Guid patientId, long clinicId)
@@ -171,8 +172,8 @@ public class PatientService(
         }
     }
 
-    public async Task<PageResult<BasicPatientResource>> PageQueryAsync(int pageIndex, int pageSize, string? searchTerm, Guid? doctorId, long? clinicId)
+    public async Task<PageResult<BasicPatientResource>> PageQueryAsync(int pageIndex, int pageSize, string? searchTerm, Guid? doctorId, long? clinicId, PatientStatus? status = null, string? diagnosis = null)
     {
-        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId));
+        return mapper.Map<PageResult<BasicPatientResource>>(await medicalConsultationRepository.PageQueryAsync(pageIndex, pageSize, searchTerm!, doctorId, clinicId, status, diagnosis));
     }
 }

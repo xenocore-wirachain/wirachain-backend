@@ -70,7 +70,29 @@ public class MedicalSpecialtyService(
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            medicalSpecialtyRepository.Remove(existingMedicalSpecialty); 
+            // Deactivating (the record is kept so it can be activated again)
+            existingMedicalSpecialty.IsActive = false;
+            medicalSpecialtyRepository.Update(existingMedicalSpecialty);
+            await unitOfWork.CommitTransactionAsync();
+            return new MedicalSpecialtyResponse(existingMedicalSpecialty);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task<MedicalSpecialtyResponse> ActivateAsync(long medicalSpecialtyId)
+    {
+        var existingMedicalSpecialty = await medicalSpecialtyRepository.FindAsync(medicalSpecialtyId);
+        if (existingMedicalSpecialty is null)
+            throw new KeyNotFoundException("MedicalSpecialty not found");
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            existingMedicalSpecialty.IsActive = true;
+            medicalSpecialtyRepository.Update(existingMedicalSpecialty);
             await unitOfWork.CommitTransactionAsync();
             return new MedicalSpecialtyResponse(existingMedicalSpecialty);
         }

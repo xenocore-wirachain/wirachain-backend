@@ -70,6 +70,15 @@ public class ClinicAdministratorsController(IClinicAdministratorService clinicAd
         return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
     }
 
+    [HttpPatch("{id:guid}/activate")]
+    public async Task<IActionResult> ActivateClinicAdministratorById([FromRoute] Guid id)
+    {
+        var result = await clinicAdministratorService.ActivateAsync(id);
+        if (!result.Success)
+            return BadRequest(result.Message);
+        return Ok(mapper.Map<ClinicAdministrator, ClinicAdministratorResource>(result.Data!));
+    }
+
     [HttpPatch("{id:guid}/password")]
     public async Task<IActionResult> ChangePasswordAsync(Guid id, PatchPasswordRequest passwordRequest)
     {

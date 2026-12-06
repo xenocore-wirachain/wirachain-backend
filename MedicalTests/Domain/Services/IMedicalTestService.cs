@@ -14,6 +14,7 @@ public interface IMedicalTestService
     Task<MedicalTestResponse> AddAsync(CreateMedicalTestCommand command);
     Task<MedicalTestResponse> UpdateAsync(long id, UpdateMedicalTestCommand command);
     Task<MedicalTestResponse> RemoveAsync(long id);
+    Task<MedicalTestResponse> ActivateAsync(long id);
     Task<IEnumerable<MedicalTest>> ListMedicalTestsByAdministratorIdAsync(Guid administratorId);
     Task<PageResult<MedicalTest>> PageByAdministratorIdAndClinicIdAsync(long clinicId, Guid administratorId, int pageIndex, int pageSize, string searchTerm);
 }

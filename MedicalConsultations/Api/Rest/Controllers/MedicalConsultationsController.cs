@@ -54,6 +54,14 @@ public class MedicalConsultationsController(IMedicalConsultationService medicalC
             searchTerm!);
     }
 
+    [SwaggerOperation(Summary = "Statistics of a clinic",
+        Description = "Attendance, new patients, most frequent diagnoses and visits per patient of a clinic.")]
+    [HttpGet("clinic/{clinicId:long}/statistics")]
+    public async Task<IActionResult> GetClinicStatisticsAsync(long clinicId)
+    {
+        return Ok(await medicalConsultationService.GetClinicStatisticsAsync(clinicId));
+    }
+
     [HttpGet("patient/{patientId:guid}")]
     public async Task<PageResult<BasicMedicalConsultationResource>> PageByPatientIdAsync(int pageIndex, int pageSize,
         Guid patientId, string? searchTerm = "")

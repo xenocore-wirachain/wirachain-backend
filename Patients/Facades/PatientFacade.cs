@@ -42,6 +42,7 @@ public class PatientFacade(
             UpdatedAt = DateTime.Now,
             Email = command.User.Email,
             Phone = command.User.Phone,
+            DocumentNumber = command.DocumentNumber,
             HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.User.Password),
             UserType = UserType.Patient,
         };

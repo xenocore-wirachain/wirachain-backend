@@ -15,10 +15,25 @@ public class PatientClinicPermissionRepository(AppDbContext context)
     : BaseRepository<PatientClinicPermission, Guid>(context), IPatientClinicPermissionRepository
 {
     public async Task<PageResult<Patient>> PagePatientsByClinicIdAsync(int pageIndex, int pageSize, long clinicId,
-        string searchTerm)
+        string searchTerm, PatientStatus? status = null, string? diagnosis = null)
     {
+        var term = (searchTerm ?? string.Empty).ToLower();
+        var diagnosisTerm = (diagnosis ?? string.Empty).ToLower();
         var query = DbSet.Where(patientClinic => patientClinic.ClinicId == clinicId)
-            .Include(patientClinic => patientClinic.Patient).AsQueryable();
+            .Include(patientClinic => patientClinic.Patient)
+            .Where(patientClinic => term == "" ||
+                                    patientClinic.Patient.FirstName.ToLower().StartsWith(term) ||
+                                    patientClinic.Patient.LastName.ToLower().StartsWith(term) ||
+                                    patientClinic.Patient.DocumentNumber.StartsWith(term))
+            // Filters by the status or the diagnosis recorded in the consultations of the clinic.
+            .Where(patientClinic => (status == null && diagnosisTerm == "") ||
+                                    context.MedicalConsultations.Any(consultation =>
+                                        consultation.PatientId == patientClinic.PatientId &&
+                                        consultation.ClinicId == clinicId &&
+                                        (status == null || consultation.PatientStatus == status) &&
+                                        (diagnosisTerm == "" ||
+                                         consultation.Diagnosis.ToLower().Contains(diagnosisTerm))))
+            .AsQueryable();
         var totalCount = await query.CountAsync();
         var items = await query.Skip((pageIndex - 1) * pageSize).Take(pageSize).Select(p => p.Patient).ToListAsync();
         return new PageResult<Patient>

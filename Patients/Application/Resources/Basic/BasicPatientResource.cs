@@ -6,5 +6,6 @@ public class BasicPatientResource
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string Gender { get; set; }
+    public string DocumentNumber { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
 }

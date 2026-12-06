@@ -14,6 +14,7 @@ public interface IClinicAdministratorService
     Task<PageResult<ClinicAdministrator>> PageAsync(int pageIndex, int pageSize, string searchTerm);
     Task<ClinicAdministratorResponse> FindAsync(Guid id);
     Task<ClinicAdministratorResponse> RemoveAsync(Guid id);
+    Task<ClinicAdministratorResponse> ActivateAsync(Guid id);
     Task<ClinicAdministratorResponse> AddAsync(CreateClinicAdministratorCommand admin);
     Task<ClinicAdministratorResponse> UpdateAsync(Guid id, ClinicAdministrator admin);
     Task ChangePasswordAsync(Guid id, PatchPasswordRequest patchPasswordRequest);
