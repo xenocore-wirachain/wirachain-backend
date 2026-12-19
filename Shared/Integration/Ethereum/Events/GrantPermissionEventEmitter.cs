@@ -30,6 +30,7 @@ public class GrantPermissionEventEmitter : IEventEmitter<PermissionRequest>
 
     public async Task EmitEventAsync(int signerIndex, PermissionRequest request)
     {
+        Console.WriteLine("Emitting Event");
         HttpResponseMessage response = await _httpClient.GetAsync($"{_settings.SmartContractManagerUrl}/contract/1");
         response.EnsureSuccessStatusCode();
 

@@ -8,7 +8,5 @@ namespace wirachain_backend.Patients.Domain.Models;
 
 public class Patient : User
 {
-    // Foreign Key
-    public Guid UserId { get; set; }
     public IList<PatientClinicPermission> PatientClinicPermissions { get; set; } = new List<PatientClinicPermission>();
 }

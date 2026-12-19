@@ -11,7 +11,6 @@ public class PatientSeeding : IEntityTypeConfiguration<Patient>
     {
         builder.HasData(new Patient
         {
-            UserId = new Guid("362b79cc-fc06-4300-87ef-623e94ce7865"),
             Id = new Guid("dcf5afba-0960-449f-b967-9972af646ce2"),
             FirstName = "Nathan",
             LastName = "Jack",

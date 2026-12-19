@@ -30,9 +30,10 @@ public class RevokePermissionEventEmitter : IEventEmitter<PermissionRequest>
 
     public async Task EmitEventAsync(int signerIndex, PermissionRequest request)
     {
+        Console.WriteLine("Emitting Event");
         HttpResponseMessage response = await _httpClient.GetAsync($"{_settings.SmartContractManagerUrl}/contract/1");
         response.EnsureSuccessStatusCode();
-
+        Console.WriteLine("Got Response, but wait...");
         var account = new Account("0x8fcfc18a4bb9212fd9c0811c96f58c4200420fd836f8af03066df130b2baee05");
         var web3 = new Web3(account, _settings.RpcUrl);
 
