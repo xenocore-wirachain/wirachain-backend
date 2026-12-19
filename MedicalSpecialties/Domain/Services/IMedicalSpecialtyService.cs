@@ -12,5 +12,6 @@ public interface IMedicalSpecialtyService
     Task<MedicalSpecialtyResponse> AddAsync(CreateMedicalSpecialtyCommand command);
     Task<MedicalSpecialtyResponse> UpdateAsync(long medicalSpecialtyId, UpdateMedicalSpecialtyCommand command);
     Task<MedicalSpecialtyResponse> RemoveAsync(long id);
+    Task<MedicalSpecialtyResponse> ActivateAsync(long id);
     Task<PageResult<MedicalSpecialty>> PageAsync(int pageIndex, int pageSize, string searchTerm);
 }

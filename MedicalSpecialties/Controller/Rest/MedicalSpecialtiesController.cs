@@ -36,7 +36,7 @@ public class MedicalSpecialtiesController(IMedicalSpecialtyService medicalSpecia
     {
         var mappedResult = mapper.Map<CreateMedicalSpecialtyCommand>(request);
         var result = await medicalSpecialtyService.AddAsync(mappedResult);
-        return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data)); 
+        return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
     }
 
     [HttpPut("{medicalSpecialtyId:long}")]
@@ -46,11 +46,18 @@ public class MedicalSpecialtiesController(IMedicalSpecialtyService medicalSpecia
         var result = await medicalSpecialtyService.UpdateAsync(medicalSpecialtyId, mappedResult);
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
     }
-    
+
     [HttpDelete("{medicalSpecialtyId:long}")]
     public async Task<IActionResult> RemoveMedicalSpecialistAsync(long medicalSpecialtyId)
     {
         var result = await medicalSpecialtyService.RemoveAsync(medicalSpecialtyId);
+        return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
+    }
+
+    [HttpPatch("{medicalSpecialtyId:long}/activate")]
+    public async Task<IActionResult> ActivateMedicalSpecialistAsync(long medicalSpecialtyId)
+    {
+        var result = await medicalSpecialtyService.ActivateAsync(medicalSpecialtyId);
         return Ok(mapper.Map<MedicalSpecialtyResource>(result.Data));
     }
 

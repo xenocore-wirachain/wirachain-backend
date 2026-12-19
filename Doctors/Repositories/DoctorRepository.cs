@@ -30,7 +30,7 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
     {
         var query = DbSet
             .Where(doctor => doctor.FirstName.Contains(searchTerm!) || doctor.LastName.Contains(searchTerm!) ||
-                             doctor.Email.Contains(searchTerm!))
+                             doctor.Email.Contains(searchTerm!) || doctor.DocumentNumber.Contains(searchTerm!))
             .OrderBy(doctor => doctor.Id)
             .AsQueryable();
 
@@ -54,7 +54,8 @@ public class DoctorRepository(AppDbContext context) : BaseRepository<Doctor, Gui
             .Include(doctorClinic => doctorClinic.Clinic)
             .Include(doctorClinic => doctorClinic.Doctor)
             .Where(dc => dc.Doctor.FirstName.ToLower().StartsWith(searchTerm.ToLower()) || dc.Doctor.LastName.ToLower().StartsWith(searchTerm.ToLower()) ||
-                         dc.Doctor.Email.ToLower().Contains(searchTerm.ToLower()))
+                         dc.Doctor.Email.ToLower().Contains(searchTerm.ToLower()) ||
+                         dc.Doctor.DocumentNumber.Contains(searchTerm))
             .Select(dc => dc.Doctor)
             .Distinct()
             .AsQueryable();

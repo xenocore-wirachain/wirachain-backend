@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using wirachain_backend.MedicalConsultations.Domain.Models;
+using wirachain_backend.Shared.Domain.Enumerations;
 
 namespace wirachain_backend.Shared.Persistence.Seeding;
 
@@ -13,11 +14,13 @@ public class MedicalConsultationSeeding : IEntityTypeConfiguration<MedicalConsul
             Id = new Guid("06b4c3bc-6724-49b6-bc32-94bc1a47a481"),
             ClinicId = 1,
             PatientId = new Guid("dcf5afba-0960-449f-b967-9972af646ce2"),
-            VisitReason = "Annual physical check-up",
-            Notes =
-                "Patient reports mild headache over the past week. Blood pressure slightly elevated. Recommended follow-up in one month.",
-            CheckInDateTime = DateTime.Today.AddHours(9),
-            CheckOutDateTime = DateTime.Today.AddHours(10),
+            VisitReason = "Dolor de cabeza frecuente",
+            Notes = "Control de rutina.",
+            Diagnosis = "Hipertensión arterial",
+            Treatment = "Dieta baja en sal y control mensual de la presión.",
+            PatientStatus = PatientStatus.InTreatment,
+            CheckInDateTime = DateTime.Today,
+            CheckOutDateTime = DateTime.Today.AddHours(1),
             NextAppointmentDate = DateTime.Today.AddMonths(1),
             CreatedAt = DateTime.Today,
             UpdatedAt = DateTime.Today,

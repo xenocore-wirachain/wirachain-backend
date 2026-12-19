@@ -42,6 +42,7 @@ public class PatientFacade(
             UpdatedAt = DateTime.Now,
             Email = command.User.Email,
             Phone = command.User.Phone,
+            DocumentNumber = command.DocumentNumber,
             HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.User.Password),
             UserType = UserType.Patient,
         };
@@ -72,8 +73,8 @@ public class PatientFacade(
                         $"Permission with clinic ID {clinicId} already exist with pending permission. Please wait for confirmation.");
             }
         }
-        
-        
+
+
         patient.PatientClinicPermissions.Add(new PatientClinicPermission
         {
             Clinic = existingClinic,
@@ -81,7 +82,7 @@ public class PatientFacade(
             IsActive = true,
             PermissionStatus = PermissionStatus.Approved
         });
-        
+
         // Emit event to blockchain server.
         IEventEmitter<PermissionRequest> emitter = eventEmitterFactory.Create<PermissionRequest>("GrantPermission");
         await emitter.EmitEventAsync(0, new PermissionRequest

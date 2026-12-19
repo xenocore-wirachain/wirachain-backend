@@ -21,6 +21,8 @@ public interface IMedicalConsultationService
     Task<PageResult<BasicMedicalConsultationResource>>
         PageByPatientIdAsync(int pageIndex, int pageSize, Guid patientId, string searchTerm);
 
+    Task<ClinicStatisticsResource> GetClinicStatisticsAsync(long clinicId);
+
     Task<PageResult<BasicMedicalConsultationResource>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize,
         Guid clinicAdministratorId, string searchTerm);
 }

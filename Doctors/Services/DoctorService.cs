@@ -44,6 +44,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 Email = doctor.Email,
                 HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
                 Phone = doctor.Phone,
+                DocumentNumber = doctor.DocumentNumber,
                 UserType = doctor.Type
             };
 
@@ -108,7 +109,33 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
 
             await unitOfWork.BeginTransactionAsync();
 
-            doctorRepository.Remove(existingDoctor);
+            // The account is deactivated, not deleted, so it can be reactivated later.
+            existingDoctor.IsActive = false;
+            existingDoctor.UpdatedAt = DateTime.Now;
+            doctorRepository.Update(existingDoctor);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new DoctorResponse(existingDoctor);
+        }
+        catch (Exception e)
+        {
+            return new DoctorResponse(e.Message);
+        }
+    }
+
+    public async Task<DoctorResponse> ActivateAsync(Guid doctorId)
+    {
+        try
+        {
+            var existingDoctor = await doctorRepository.FindAsync(doctorId);
+            if (existingDoctor == null)
+                throw new ApplicationException("Doctor not found");
+
+            await unitOfWork.BeginTransactionAsync();
+
+            existingDoctor.IsActive = true;
+            existingDoctor.UpdatedAt = DateTime.Now;
+            doctorRepository.Update(existingDoctor);
 
             await unitOfWork.CommitTransactionAsync();
             return new DoctorResponse(existingDoctor);

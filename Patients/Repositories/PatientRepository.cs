@@ -19,7 +19,8 @@ public class PatientRepository(AppDbContext context) : BaseRepository<Patient, G
     public async Task<PageResult<Patient>> PageAsync(int pageIndex, int pageSize, string searchTerm)
     {
         var query = DbSet.Where(patient =>
-                patient.FirstName.Contains(searchTerm) || patient.LastName.Contains(searchTerm))
+                patient.FirstName.Contains(searchTerm) || patient.LastName.Contains(searchTerm) ||
+                patient.DocumentNumber.Contains(searchTerm))
             .OrderBy(p => p.Id)
             .Distinct();
 

@@ -37,7 +37,7 @@ public class MedicalTestService(
 
             // Building MedicalTest
             var newMedicalTest = medicalTestFacade.BuildMedicalTestFromCommand(command);
-            
+
             await medicalTestRepository.AddAsync(newMedicalTest);
             await unitOfWork.CommitTransactionAsync();
             return new MedicalTestResponse(newMedicalTest);
@@ -54,16 +54,16 @@ public class MedicalTestService(
         var existingMedicalTest = await medicalTestRepository.FindAsync(id);
         if (existingMedicalTest is null)
             throw new KeyNotFoundException("Medical test not found");
-        
+
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            
+
             // Updating
             medicalTestFacade.UpdateMedicalTestFromCommand(existingMedicalTest, command);
             medicalTestRepository.Update(existingMedicalTest);
-            
-            await unitOfWork.CommitTransactionAsync(); 
+
+            await unitOfWork.CommitTransactionAsync();
             return new MedicalTestResponse(existingMedicalTest);
         }
         catch (Exception e)
@@ -78,15 +78,37 @@ public class MedicalTestService(
         var existingMedicalTest = await medicalTestRepository.FindAsync(id);
         if (existingMedicalTest is null)
             throw new KeyNotFoundException("Medical test not found");
-        
+
         try
         {
             await unitOfWork.BeginTransactionAsync();
-            
-            // Removing
-            medicalTestRepository.Remove(existingMedicalTest);
-            
-            await unitOfWork.CommitTransactionAsync(); 
+
+            // Deactivating (the record is kept so it can be activated again)
+            existingMedicalTest.IsActive = false;
+            medicalTestRepository.Update(existingMedicalTest);
+
+            await unitOfWork.CommitTransactionAsync();
+            return new MedicalTestResponse(existingMedicalTest);
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.RollbackTrasactionAsync();
+            throw new ApplicationException(e.Message);
+        }
+    }
+
+    public async Task<MedicalTestResponse> ActivateAsync(long id)
+    {
+        var existingMedicalTest = await medicalTestRepository.FindAsync(id);
+        if (existingMedicalTest is null)
+            throw new KeyNotFoundException("Medical test not found");
+
+        try
+        {
+            await unitOfWork.BeginTransactionAsync();
+            existingMedicalTest.IsActive = true;
+            medicalTestRepository.Update(existingMedicalTest);
+            await unitOfWork.CommitTransactionAsync();
             return new MedicalTestResponse(existingMedicalTest);
         }
         catch (Exception e)

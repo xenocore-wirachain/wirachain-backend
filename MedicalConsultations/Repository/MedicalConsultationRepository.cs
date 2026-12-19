@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using wirachain_backend.MedicalConsultations.Domain.Models;
 using wirachain_backend.MedicalConsultations.Domain.Repositories;
 using wirachain_backend.Patients.Domain.Models;
+using wirachain_backend.Shared.Domain.Enumerations;
 using wirachain_backend.Shared.Domain.Services.Communication;
 using wirachain_backend.Shared.Persistence.Context;
 using wirachain_backend.Shared.Persistence.Repositories;
@@ -27,6 +28,7 @@ public class MedicalConsultationRepository(AppDbContext context)
             .Where(consultation => consultation.DoctorInChargeId == doctorId && consultation.ClinicId == clinicId &&
                                    (consultation.Patient.FirstName.ToLower().StartsWith(searchTerm) ||
                                     consultation.Patient.LastName.ToLower().StartsWith(searchTerm) ||
+                                    consultation.Patient.DocumentNumber.StartsWith(searchTerm) ||
                                     consultation.DoctorInCharge.FirstName.ToLower().StartsWith(searchTerm) ||
                                     consultation.DoctorInCharge.LastName.ToLower().StartsWith(searchTerm) ||
                                     consultation.Clinic.Name.ToLower().StartsWith(searchTerm))
@@ -90,15 +92,22 @@ public class MedicalConsultationRepository(AppDbContext context)
     }
 
     public async Task<PageResult<Patient>> PageQueryAsync(int pageIndex, int pageSize, string searchTerm,
-        Guid? doctorId, long? clinicId)
+        Guid? doctorId, long? clinicId, PatientStatus? status = null, string? diagnosis = null)
     {
+        var term = (searchTerm ?? string.Empty).ToLower();
+        var diagnosisTerm = (diagnosis ?? string.Empty).ToLower();
         var query = DbSet
             .Where(consultation => (doctorId == null || consultation.DoctorInChargeId == doctorId) &&
-                                   (clinicId == null || consultation.ClinicId == clinicId))
+                                   (clinicId == null || consultation.ClinicId == clinicId) &&
+                                   (status == null || consultation.PatientStatus == status) &&
+                                   (diagnosisTerm == "" || consultation.Diagnosis.ToLower().Contains(diagnosisTerm)))
             .Include(c => c.Patient)
-            .Where(c => c.Patient.FirstName.ToLower().StartsWith(searchTerm.ToLower()) ||
-                        c.Patient.LastName.ToLower().StartsWith(searchTerm.ToLower()))
+            .Where(c => c.Patient.FirstName.ToLower().StartsWith(term) ||
+                        c.Patient.LastName.ToLower().StartsWith(term) ||
+                        c.Patient.DocumentNumber.StartsWith(term))
             .Select(consultation => consultation.Patient)
+            .Distinct()
+            .OrderBy(patient => patient.Id)
             .AsQueryable();
 
         var totalCount = await query.CountAsync();
@@ -109,6 +118,21 @@ public class MedicalConsultationRepository(AppDbContext context)
             Results = items,
             Count = totalCount
         };
+    }
+
+    public async Task<IList<MedicalConsultation>> ListSummaryByClinicIdAsync(long clinicId)
+    {
+        // Only the fields needed to compute statistics are loaded.
+        return await DbSet
+            .Where(consultation => consultation.ClinicId == clinicId)
+            .Select(consultation => new MedicalConsultation
+            {
+                Id = consultation.Id,
+                PatientId = consultation.PatientId,
+                CheckInDateTime = consultation.CheckInDateTime,
+                Diagnosis = consultation.Diagnosis
+            })
+            .ToListAsync();
     }
 
     public async Task<PageResult<MedicalConsultation>> PageByClinicAdministratorIdAsync(int pageIndex, int pageSize,

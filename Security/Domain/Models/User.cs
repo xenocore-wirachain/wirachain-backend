@@ -15,7 +15,13 @@ public class User : AuditModel
     public UserType UserType { get; set; }
     public Gender Gender { get; set; }
     public DateTime DateOfBirth { get; set; }
-    
+    public string DocumentNumber { get; set; } = string.Empty;
+    public bool IsActive { get; set; } = true;
+
+    // Password recovery (token is stored hashed)
+    public string? PasswordResetTokenHash { get; set; }
+    public DateTime? PasswordResetExpiresAt { get; set; }
+
     // Relations
     public IList<UserRole> UserRoles { get; set; } = new List<UserRole>();
 }

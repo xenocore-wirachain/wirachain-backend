@@ -7,11 +7,12 @@ public class CreateDoctorCommand
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public Gender Gender { get; set; }
+    public string DocumentNumber { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
     public string Phone { get; set; }
     public string Email { get; set; }
     public string Password { get; set; }
-    // public long ClinicId { get; set; } 
+    // public long ClinicId { get; set; }
     public IList<long> ClinicIds { get; set; } = new List<long>();
     public IList<long> MedicalSpecialtyIds { get; set; } = new List<long>();
     public UserType Type { get; set; }

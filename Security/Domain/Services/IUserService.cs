@@ -9,4 +9,6 @@ public interface IUserService
 {
     Task<RegisterResponse> RegisterAsync(RegisterUserRequest request);
     Task<LoginResponse> LoginAsync(LoginRequest loginRequest);
+    Task ForgotPasswordAsync(ForgotPasswordRequest request);
+    Task ResetPasswordAsync(ResetPasswordRequest request);
 }

@@ -17,6 +17,7 @@ public class DoctorSeeding : IEntityTypeConfiguration<Doctor>
             Email = "paul.jones@gmail.com",
             HashedPassword = BCrypt.Net.BCrypt.HashPassword("1234"),
             Phone = "987654321",
+            DocumentNumber = "70000002",
             Gender = Gender.Male,
             UserType = UserType.Doctor
         });

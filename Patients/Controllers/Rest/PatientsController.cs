@@ -1,3 +1,4 @@
+using wirachain_backend.Shared.Domain.Enumerations;
 using System.Net.Mime;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
@@ -39,28 +40,29 @@ public class PatientsController(IPatientService patientService, IMapper mapper) 
         Summary = "Retrieving patients from a clinic.")]
     [HttpGet("clinic/{clinicId:long}")]
     public async Task<PageResult<BasicPatientResource>> GetClinicByIdAsync(int pageIndex, int pageSize, long clinicId,
-        string? searchTerm = "")
+        string? searchTerm = "", PatientStatus? status = null, string? diagnosis = null)
     {
         return mapper.Map<PageResult<Patient>, PageResult<BasicPatientResource>>(
-            await patientService.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!));
+            await patientService.PageByClinicIdAsync(pageIndex, pageSize, clinicId, searchTerm!, status, diagnosis));
     }
 
     [HttpGet("page/query")]
     public async Task<PageResult<BasicPatientResource>> GetPatientByQueryOptionalAsync([FromQuery] int pageIndex,
         [FromQuery] int pageSize, [FromQuery] string? searchTerm, [FromQuery] long? clinicId,
-        [FromQuery] Guid? doctorId
+        [FromQuery] Guid? doctorId, [FromQuery] PatientStatus? status, [FromQuery] string? diagnosis
     )
     {
-        return await patientService.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId);
+        return await patientService.PageQueryAsync(pageIndex, pageSize, searchTerm, doctorId, clinicId, status, diagnosis);
     }
 
     [HttpGet("clinic/{clinicId:long}/doctor/{doctorId:guid}")]
     public async Task<PageResult<BasicPatientResource>> GetPatientByDoctorIdAndClinicIdAsync([FromQuery] int pageIndex,
         [FromQuery] int pageSize, [FromRoute] long clinicId,
-        [FromRoute] Guid doctorId, [FromQuery] string? searchTerm = ""
+        [FromRoute] Guid doctorId, [FromQuery] string? searchTerm = "", [FromQuery] PatientStatus? status = null,
+        [FromQuery] string? diagnosis = null
     )
     {
-        return await patientService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, clinicId, doctorId, searchTerm!);
+        return await patientService.PageByDoctorIdAndClinicIdAsync(pageIndex, pageSize, clinicId, doctorId, searchTerm!, status, diagnosis);
     }
 
     [HttpPost]

@@ -21,6 +21,9 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
             VisitReason = command.VisitReason,
             NextAppointmentDate = command.NextAppointmentDate,
             Notes = command.Notes,
+            Diagnosis = command.Diagnosis,
+            Treatment = command.Treatment,
+            PatientStatus = command.PatientStatus,
             CheckInDateTime = command.CheckInDateTime,
             CheckOutDateTime = command.CheckOutDateTime,
         };
@@ -32,15 +35,15 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
         var existingPatient = await patientRepository.FindAsync(patientId);
         if (existingPatient is null)
             throw new KeyNotFoundException("Patient not found");
-        
+
         var existingDoctor = await doctorRepository.FindAsync(doctorId);
         if(existingDoctor is null)
             throw new KeyNotFoundException("Doctor not found");
-        
+
         var existingClinic = await clinicRepository.FindAsync(clinicId);
         if (existingClinic is null)
             throw new KeyNotFoundException("Clinic not found");
-        
+
         medicalConsultation.Patient = existingPatient;
         medicalConsultation.DoctorInCharge = existingDoctor;
         medicalConsultation.Clinic = existingClinic;
@@ -55,7 +58,7 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
             MedicalTest = mt,
             MedicalConsultation = medicalConsultation
         });
-        
+
         await consultationMedicalTestRepository.AddRangeAsync(newAdditionalMedicalTest);
     }
 }

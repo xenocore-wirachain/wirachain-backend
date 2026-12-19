@@ -36,6 +36,7 @@ public class AccountFacade(
                     Email = command.Email,
                     HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.Password),
                     Phone = command.Phone,
+                    DocumentNumber = command.DocumentNumber,
                     Gender = command.Gender,
                 };
                 await patientRepository.AddAsync(patient);
@@ -52,6 +53,7 @@ public class AccountFacade(
                     Email = command.Email,
                     HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.Password),
                     Phone = command.Phone,
+                    DocumentNumber = command.DocumentNumber,
                     Gender = command.Gender
                 };
                 await doctorRepository.AddAsync(doctor);
@@ -68,6 +70,7 @@ public class AccountFacade(
                     Email = command.Email,
                     HashedPassword = BCrypt.Net.BCrypt.HashPassword(command.Password),
                     Phone = command.Phone,
+                    DocumentNumber = command.DocumentNumber,
                     Gender = command.Gender
                 };
                 await clinicAdministratorRepository.AddAsync(clinicAdministrator);
