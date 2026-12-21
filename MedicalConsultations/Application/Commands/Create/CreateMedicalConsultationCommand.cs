@@ -1,4 +1,5 @@
 using wirachain_backend.Shared.Domain.Enumerations;
+using wirachain_backend.MedicalConsultations.Application.Requests.Create;
 
 namespace wirachain_backend.MedicalConsultations.Application.Commands.Create;
 
@@ -13,5 +14,6 @@ public class CreateMedicalConsultationCommand
     public DateTime CheckInDateTime { get; set; }
     public DateTime CheckOutDateTime { get; set; }
     public IList<long> MedicalTestIds { get; set; } = new List<long>();
+    public IList<PrescriptionItemRequest> PrescriptionItems { get; set; } = new List<PrescriptionItemRequest>();
 
 }

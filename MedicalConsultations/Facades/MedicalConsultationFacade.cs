@@ -26,6 +26,18 @@ public class MedicalConsultationFacade(IPatientRepository patientRepository, IDo
             PatientStatus = command.PatientStatus,
             CheckInDateTime = command.CheckInDateTime,
             CheckOutDateTime = command.CheckOutDateTime,
+            Prescription = command.PrescriptionItems.Count == 0 ? null : new Prescription
+            {
+                Items = command.PrescriptionItems.Select(item => new PrescriptionItem
+                {
+                    Medication = item.Medication,
+                    Dose = item.Dose,
+                    Route = item.Route,
+                    Frequency = item.Frequency,
+                    Duration = item.Duration,
+                    Instructions = item.Instructions
+                }).ToList()
+            }
         };
     }
 

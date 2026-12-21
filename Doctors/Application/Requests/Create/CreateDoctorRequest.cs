@@ -9,6 +9,7 @@ public class CreateDoctorRequest
     public string LastName { get; set; } = string.Empty;
     public string Gender { get; set; } = string.Empty;
     public string DocumentNumber { get; set; } = string.Empty;
+    public string? MedicalRegistrationNumber { get; set; }
     // public long ClinicId { get; set; }
     public IList<long> ClinicIds { get; set; } = new List<long>();
     public IList<long> MedicalSpecialtyIds { get; set; } = new List<long>();

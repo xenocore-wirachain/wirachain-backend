@@ -13,4 +13,5 @@ public class CreateMedicalConsultationRequest
     public DateTime CheckInDateTime { get; set; }
     public DateTime CheckOutDateTime { get; set; }
     public IList<long> MedicalTestIds { get; set; } = new List<long>();
+    public IList<PrescriptionItemRequest> PrescriptionItems { get; set; } = new List<PrescriptionItemRequest>();
 }

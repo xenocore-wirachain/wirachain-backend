@@ -30,6 +30,7 @@ public class ClinicFacade(
             Name = clinic.Name,
             Address = clinic.Address,
             Ruc = clinic.Ruc,
+            IpressCode = clinic.IpressCode,
         };
     }
 

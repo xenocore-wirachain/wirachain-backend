@@ -76,6 +76,8 @@ public class ClinicService(IClinicRepository clinicRepository, IUnitOfWork unitO
             existingClinic.Address = updateClinic.Address;
             existingClinic.Name = updateClinic.Name;
             existingClinic.Ruc = updateClinic.Ruc;
+            if (updateClinic.IpressCode != null)
+                existingClinic.IpressCode = updateClinic.IpressCode;
 
             await clinicFacade.ReplaceMedicalTestsAsync(existingClinic, updateClinic.MedicalTestIds);
 

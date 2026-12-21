@@ -29,5 +29,6 @@ public class MedicalConsultation : AuditModel
 
     // Relations
     public IList<ConsultationMedicalTest> ConsultationMedicalTests { get; set; } = new List<ConsultationMedicalTest>();
+    public Prescription? Prescription { get; set; }
 
 }

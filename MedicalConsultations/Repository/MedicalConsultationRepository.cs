@@ -18,6 +18,7 @@ public class MedicalConsultationRepository(AppDbContext context)
             .Include(consultation => consultation.Patient)
             .Include(c => c.Clinic)
             .Include(c => c.DoctorInCharge)
+            .Include(c => c.Prescription).ThenInclude(p => p!.Items)
             .FirstOrDefaultAsync();
     }
 

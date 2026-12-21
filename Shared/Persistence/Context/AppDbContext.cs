@@ -23,7 +23,9 @@ public class AppDbContext : DbContext
     public DbSet<MedicalTest> MedicalTests { get; set; }
     public DbSet<MedicalSpecialty> MedicalSpecialties { get; set; }
     public DbSet<DoctorMedicalSpecialty> DoctorMedicalSpecialties { get; set; }
-    public DbSet<MedicalConsultation> MedicalConsultations { get; set; } 
+    public DbSet<MedicalConsultation> MedicalConsultations { get; set; }
+    public DbSet<Prescription> Prescriptions { get; set; }
+    public DbSet<PrescriptionItem> PrescriptionItems { get; set; }
     public DbSet<SystemAdministrator> SystemAdministrators { get; set; }
     
     public AppDbContext(DbContextOptions options) : base(options)
@@ -34,6 +36,21 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<MedicalConsultation>()
+            .HasOne(c => c.Prescription)
+            .WithOne(p => p.MedicalConsultation)
+            .HasForeignKey<Prescription>(p => p.MedicalConsultationId);
+        modelBuilder.Entity<Prescription>()
+            .HasMany(p => p.Items)
+            .WithOne(i => i.Prescription)
+            .HasForeignKey(i => i.PrescriptionId);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Medication).HasMaxLength(200);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Dose).HasMaxLength(100);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Route).HasMaxLength(100);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Frequency).HasMaxLength(100);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Duration).HasMaxLength(100);
+        modelBuilder.Entity<PrescriptionItem>().Property(i => i.Instructions).HasMaxLength(1000);
         
         // ModelBuilder
         modelBuilder

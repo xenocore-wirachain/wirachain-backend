@@ -12,6 +12,7 @@ public class MedicalConsultationResource
     public string VisitReason { get; set; } = string.Empty;
     public string Diagnosis { get; set; } = string.Empty;
     public string Treatment { get; set; } = string.Empty;
+    public IList<PrescriptionItemResource> PrescriptionItems { get; set; } = new List<PrescriptionItemResource>();
     public PatientStatus PatientStatus { get; set; }
     public DateTime CheckInDateTime { get; set; }
     public DateTime CheckOutDateTime { get; set; }

@@ -35,7 +35,13 @@ Configure `appsettings.json` (or environment variables) with:
 - `FhirSettings:BaseUrl`
 - `EthereumSettings` (RPC URL, ABI dispatcher URL and contract address)
 
-> Note: `Program.cs` currently calls `EnsureDeleted()` / `EnsureCreated()` at startup, so the database is recreated on every run.
+> `Program.cs` no longer deletes the database at startup. `EnsureCreated()` creates a missing schema but **does not update an existing one**; a reviewed migration and backup are required before using the new fields and tables with an existing database. Do not use real patient data with this prototype.
+
+### Experimental clinical model
+
+- Clinic requests/responses support optional `ipressCode`; doctor requests/responses support optional `medicalRegistrationNumber`. Neither is checked against an official registry.
+- A medical consultation creation request may include `prescriptionItems`, each containing `medication`, `dose`, `route`, `frequency`, `duration`, and optional `instructions`. The consultation detail response returns the items. An empty list creates no prescription.
+- This is a prototype record, not a signed or legally valid prescription. The current frontend does not provide these fields. End-to-end persistence, authorization and consent enforcement need further verification before any clinical use.
 
 ```bash
 dotnet restore

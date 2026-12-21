@@ -45,6 +45,7 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
                 HashedPassword = BCrypt.Net.BCrypt.HashPassword(doctor.Password),
                 Phone = doctor.Phone,
                 DocumentNumber = doctor.DocumentNumber,
+                MedicalRegistrationNumber = doctor.MedicalRegistrationNumber,
                 UserType = doctor.Type
             };
 
@@ -81,6 +82,8 @@ public class DoctorService(IUnitOfWork unitOfWork, IDoctorRepository doctorRepos
             existingDoctor.LastName = doctor.LastName;
             existingDoctor.UpdatedAt = DateTime.Now;
             existingDoctor.Gender = doctor.Gender;
+            if (doctor.MedicalRegistrationNumber != null)
+                existingDoctor.MedicalRegistrationNumber = doctor.MedicalRegistrationNumber;
 
             // Replace clinics
             await doctorFacade.ReplaceClinicsAsync(existingDoctor, doctor.ClinicIds);

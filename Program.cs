@@ -273,7 +273,7 @@ using (var scope = app.Services.CreateScope())
 using (var context = scope.ServiceProvider.GetRequiredService<AppDbContext>())
 {
     Console.WriteLine("Development");
-    context.Database.EnsureDeleted();
+    // Never delete the database on startup. EnsureCreated does not upgrade an existing schema.
     context.Database.EnsureCreated();
 }
 

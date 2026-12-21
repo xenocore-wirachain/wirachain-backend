@@ -95,7 +95,12 @@ public class ModelToResourceProfile : Profile
         // MedicalConsultations
         CreateMap<MedicalConsultation, BasicMedicalConsultationResource>();
         CreateMap<PageResult<MedicalConsultation>, PageResult<BasicMedicalConsultationResource>>();
-        CreateMap<MedicalConsultation, MedicalConsultationResource>();
+        CreateMap<PrescriptionItem, PrescriptionItemResource>();
+        CreateMap<MedicalConsultation, MedicalConsultationResource>()
+            .ForMember(resource => resource.PrescriptionItems,
+                opt => opt.MapFrom(entity => entity.Prescription == null
+                    ? new List<PrescriptionItem>()
+                    : entity.Prescription.Items));
         CreateMap<PageResult<MedicalConsultation>, PageResult<MedicalConsultationResource>>();
     }
 }
