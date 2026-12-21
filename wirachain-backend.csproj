@@ -38,6 +38,13 @@
       <Folder Include="Tests\Unit\" />
     </ItemGroup>
 
+    <!-- Integration tests live in their own test project (IntegrationTests/WiraChain.IntegrationTests.csproj). -->
+    <ItemGroup>
+      <Compile Remove="IntegrationTests\**" />
+      <Content Remove="IntegrationTests\**" />
+      <None Remove="IntegrationTests\**" />
+    </ItemGroup>
+
     <ItemGroup>
       <Content Include="..\.dockerignore">
         <Link>.dockerignore</Link>

@@ -6,6 +6,8 @@ namespace wirachain_backend.Shared.Integration.Fhir.Adapters;
 
     public static class FhirPatientAdapter
     {
+        public const string DocumentNumberSystem = "http://wirachain.org/fhir/sid/document-number";
+
         public static Hl7.Fhir.Model.Patient ToFhirPatient(this Patient patient)
         {
             var fhirPatient = new Hl7.Fhir.Model.Patient
@@ -47,6 +49,13 @@ namespace wirachain_backend.Shared.Integration.Fhir.Adapters;
                     {
                         System = "http://wirachain.org/patients",
                         Value = patient.Id.ToString()
+                    },
+                    // National identity document: lets other institutions locate the patient
+                    // with a standard FHIR search (Patient?identifier=system|value).
+                    new()
+                    {
+                        System = DocumentNumberSystem,
+                        Value = patient.DocumentNumber
                     }
                 }
             };
